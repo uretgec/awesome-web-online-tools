@@ -1,0 +1,8 @@
+name: "UI Names"
+url: https://uinames.com/
+category: fake-data-generators
+description: "Random fake names for designs and mockups, 50+ regions."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

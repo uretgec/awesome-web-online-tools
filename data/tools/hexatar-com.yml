@@ -1,0 +1,8 @@
+name: "Hexatar"
+url: http://www.hexatar.com/
+category: avatar-generator
+description: "Create a scalable vector avatar and save it as SVG, PDF or PNG."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

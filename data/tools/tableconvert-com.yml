@@ -1,0 +1,8 @@
+name: "TableConvert"
+url: https://tableconvert.com/
+category: online-editor
+description: "Table editor that converts between CSV, HTML, Markdown, SQL, JSON and XML."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

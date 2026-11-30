@@ -1,0 +1,8 @@
+name: "The Online Compiler"
+url: https://theonlinecompiler.com/ide
+category: online-ide
+description: "Online compiler and IDE for C, C++, Java, Python and more."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

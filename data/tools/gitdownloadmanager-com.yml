@@ -1,0 +1,8 @@
+name: "Git Download Manager"
+url: https://gitdownloadmanager.com
+category: git-download
+description: "Download selected files and folders from public GitHub, Bitbucket and GitLab repos as a zip."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

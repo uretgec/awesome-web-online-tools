@@ -1,0 +1,8 @@
+name: "JSONPath Tester (rdtoc)"
+url: https://www.rdtoc.com/tools/jsonpath
+category: json-viewer
+description: "Extract JSON text with JSONPath syntax."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

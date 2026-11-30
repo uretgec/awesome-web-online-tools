@@ -1,0 +1,69 @@
+# group: tools | services
+- id: crontab
+  name: "Crontab"
+  group: tools
+
+- id: json-viewer
+  name: "Json Viewer"
+  group: tools
+
+- id: online-editor
+  name: "Online Editor"
+  group: tools
+
+- id: regexp
+  name: "Regexp"
+  group: tools
+
+- id: online-ide
+  name: "Online IDE - Online Compiler"
+  group: tools
+
+- id: git-download
+  name: "Git Download"
+  group: tools
+
+- id: cron-jobs
+  name: "Cron Jobs"
+  group: services
+
+- id: fake-data-generators
+  name: "Fake Data Generators"
+  group: services
+
+- id: json-generators
+  name: "Json Generators"
+  group: services
+
+- id: dns-check
+  name: "Dns Check"
+  group: services
+
+- id: image-optimizer
+  name: "Image Optimizer"
+  group: services
+
+- id: avatar-generator
+  name: "Avatar Generator"
+  group: services
+
+- id: font-generator
+  name: "Font Generator"
+  group: services
+
+- id: sketch-photoshop-alternatives
+  name: "Online Sketch&Photoshop Alternatives"
+  group: services
+
+- id: localhost-tunneling
+  name: "Localhost Tunneling"
+  group: services
+
+- id: virus-check
+  name: "Virus Check"
+  group: services
+
+- id: fake-email-service
+  name: "Fake Email Service"
+  group: services
+

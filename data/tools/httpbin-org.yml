@@ -1,0 +1,8 @@
+name: "httpbin"
+url: https://httpbin.org/
+category: fake-data-generators
+description: "HTTP request and response testing service."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

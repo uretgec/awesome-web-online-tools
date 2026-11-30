@@ -1,0 +1,8 @@
+name: "JS Bin"
+url: http://jsbin.com
+category: online-editor
+description: "Live pastebin for HTML, CSS and JavaScript with several preprocessors."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

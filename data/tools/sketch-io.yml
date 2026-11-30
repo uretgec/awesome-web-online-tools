@@ -1,0 +1,9 @@
+name: "Sketch.io"
+url: https://sketch.io/sketchpad/
+category: sketch-photoshop-alternatives
+description: "Online drawing app with export to JPEG, PNG, SVG and PDF."
+pricing: freemium        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

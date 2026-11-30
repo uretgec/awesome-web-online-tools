@@ -1,0 +1,9 @@
+name: "What's My DNS"
+url: https://www.whatsmydns.net/
+category: dns-check
+description: "Check DNS records and propagation against name servers around the world."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

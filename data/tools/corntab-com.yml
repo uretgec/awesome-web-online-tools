@@ -1,0 +1,8 @@
+name: "Corntab"
+url: http://corntab.com
+category: crontab
+description: "Crontab GUI for building cron expressions."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

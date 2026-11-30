@@ -1,0 +1,8 @@
+name: "Pixlr X"
+url: https://pixlr.com/x/
+category: sketch-photoshop-alternatives
+description: "Browser-based photo editor, no installation or registration required."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

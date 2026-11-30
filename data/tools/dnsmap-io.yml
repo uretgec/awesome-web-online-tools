@@ -1,0 +1,8 @@
+name: "DNSMap"
+url: https://dnsmap.io/
+category: dns-check
+description: "Check the current IP of a domain from many DNS resolvers worldwide."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

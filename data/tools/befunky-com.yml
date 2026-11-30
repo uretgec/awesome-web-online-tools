@@ -1,0 +1,8 @@
+name: "BeFunky"
+url: https://www.befunky.com/create/photo-editor/
+category: sketch-photoshop-alternatives
+description: "Online photo editor with effects, frames, graphics and text."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

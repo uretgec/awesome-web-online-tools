@@ -1,0 +1,8 @@
+name: "ViewDNS.info"
+url: http://www.viewdns.info/
+category: dns-check
+description: "Collection of DNS-related tools."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

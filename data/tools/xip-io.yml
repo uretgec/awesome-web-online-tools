@@ -1,0 +1,9 @@
+name: "xip.io"
+url: http://xip.io/
+category: localhost-tunneling
+description: "Magic domain name that provides wildcard DNS for any IP address."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

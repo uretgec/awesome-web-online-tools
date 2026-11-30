@@ -1,0 +1,8 @@
+name: "Crontab Generator"
+url: https://crontab-generator.org/
+category: crontab
+description: "Generate your crontab line easily."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
