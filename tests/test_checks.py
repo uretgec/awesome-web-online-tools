@@ -12,6 +12,8 @@ PAGES = {
     "/miner": ("text/html", "<html><body>" + "x " * 200 + "<script src='x/coinhive.min.js'></script></body></html>", {}),
     "/obf": ("text/html", "<html><body>" + "x " * 200 + "<script>eval(atob('AAAA'))</script></body></html>", {}),
     "/zip": ("application/zip", "PK", {}),
+    "/gtm": ("text/html", "<html><body>" + "x " * 200 + "<iframe src='https://www.googletagmanager.com/ns.html?id=G' height='0' width='0'></iframe></body></html>", {}),
+    "/hidden": ("text/html", "<html><body>" + "x " * 200 + "<iframe src='https://evil.test/a' width='0' height='0'></iframe></body></html>", {}),
     "/empty": ("text/html", "<html></html>", {}),
 }
 
@@ -71,6 +73,10 @@ class Local(unittest.TestCase):
         self.assertTrue(self.run_check("/miner").security_flag)
         r = self.run_check("/obf"); self.assertFalse(r.security_flag); self.assertTrue(find(r, "content", "warn"))
 
+    def test_gtm_iframe_ignored_but_real_hidden_iframe_warns(self):
+        self.assertFalse([f for f in self.run_check("/gtm").findings if f.check == "content" and f.level == "warn" and "iframe" in f.message])
+        self.assertTrue([f for f in self.run_check("/hidden").findings if "iframe" in f.message])
+
     def test_empty_page_warns(self):
         self.assertTrue(find(self.run_check("/empty"), "content", "warn"))
 
@@ -100,6 +106,20 @@ class Tls(unittest.TestCase):
         srv = serve((f"{d}/c.pem", f"{d}/k.pem"))
         r = C.check_basic(f"https://localhost:{srv.server_port}/ok", requests.Session())
         self.assertTrue(find(r, "tls", "fail")); self.assertTrue(r.security_flag)
+        self.assertIn("self-signed", find(r, "tls", "fail")[0].message)
+
+
+class Upgrade(unittest.TestCase):
+    def test_http_url_gets_https_suggestion(self):
+        d = tempfile.mkdtemp()
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", f"{d}/k.pem",
+                        "-out", f"{d}/c.pem", "-days", "2", "-subj", "/CN=localhost"], check=True, capture_output=True)
+        srv = serve((f"{d}/c.pem", f"{d}/k.pem"))
+        s = requests.Session(); s.verify = False; s.trust_env = False  # self-signed test cert; ignore REQUESTS_CA_BUNDLE
+        C.domain_age_days = lambda host, session: 4000
+        r = C.check_basic(f"http://localhost:{srv.server_port}/ok", s)
+        self.assertEqual(r.suggested_url, f"https://localhost:{srv.server_port}/ok")
+        self.assertTrue(find(r, "https", "warn"))
 
 
 class Fake:
@@ -137,6 +157,12 @@ class Apis(unittest.TestCase):
         f = Fake({("GET", f"/urls/{uid}"): (200, stale), ("POST", "/urls"): (200, {"data": {"id": "A1"}}),
                   ("GET", "/analyses/A1"): (200, {"data": {"attributes": {"status": "completed", "stats": {"malicious": 0}}}})})
         self.assertEqual(C.VirusTotal("k", f, sleep=lambda s: None).stats("https://x.test/"), {"malicious": 0})
+
+    def test_report_groups_redirects(self):
+        import check_all
+        h = {"a": {"verdict": "warn", "fail_streak": 0, "security_flag": False, "final_url": "https://other.test/", "title": "",
+                   "issues": [{"check": "redirects", "level": "warn", "message": "redirects to a different domain (a.test to other.test)", "kind": "security"}]}}
+        self.assertIn("Redirects to another domain", check_all.report(h, ["a"], 2))
 
     def test_helpers(self):
         self.assertEqual(C.registrable("www.foo.co.uk"), "foo.co.uk"); self.assertEqual(C.registrable("a.b.example.com"), "example.com")

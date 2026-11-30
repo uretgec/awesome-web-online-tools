@@ -34,7 +34,7 @@ def issues(res):
 
 
 def report(health, ids, alert_after):
-    sec, down, once, policy, warn = [], [], [], [], 0
+    sec, down, once, redir, policy, warn = [], [], [], [], [], 0
     for i in ids:
         h = health[i]
         if h["security_flag"]:
@@ -43,26 +43,30 @@ def report(health, ids, alert_after):
             down.append(i)
         elif h["fail_streak"] >= 1:
             once.append(i)
+        elif any(x["check"] == "redirects" for x in h["issues"]):
+            redir.append(i)
         elif h["verdict"] == "fail":
             policy.append(i)
         elif h["verdict"] == "warn":
             warn += 1
 
-    def lines(group):
+    def lines(group, only=None):
         out = []
         for i in group:
             h = health[i]
-            probs = "; ".join(x["message"] for x in h["issues"] if x["level"] == "fail") or "see health.json"
+            probs = "; ".join(x["message"] for x in h["issues"] if (x["check"] == only if only else x["level"] == "fail")) or "see health.json"
             out.append(f"- `{i}` ({h['final_url'] or 'unreachable'}): {probs}")
         return out
 
-    if not (sec or down or policy):
+    if not (sec or down or redir or policy):
         return ""
     out = ["# Weekly tool health report", ""]
     if sec:
         out += ["## 🚨 Possible security problems (review now)", *lines(sec), ""]
     if down:
         out += [f"## ❌ Failing {alert_after}+ checks in a row (probably dead)", *lines(down), ""]
+    if redir:
+        out += ["## ↪️ Redirects to another domain (tool moved, or domain taken over?)", *lines(redir, "redirects"), ""]
     if policy:
         out += ["## ⚠️ Policy problems (for example http only)", *lines(policy), ""]
     if once:
@@ -84,11 +88,11 @@ def summary(health):
     n = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in order}
     out = ["# Tool health check", "",
            f"{len(health)} tools: ✅ {n['pass']} · ⚠️ {n['warn']} · ❌ {n['fail']}", "",
-           "| Tool | | HTTP | Final URL | Notes |", "|---|---|---|---|---|"]
+           "| Tool | | HTTP | Final URL | Page title | Notes |", "|---|---|---|---|---|---|"]
     for i, h in sorted(health.items(), key=lambda kv: (order[kv[1]["verdict"]], kv[0])):
         notes = "; ".join(x["message"] for x in h["issues"])
         final = f"`{clean(h['final_url'], 80)}`" if h["final_url"] else "-"
-        out.append(f"| {i} | {icon[h['verdict']]} | {h['status'] or '-'} | {final} | {clean(notes)} |")
+        out.append(f"| {i} | {icon[h['verdict']]} | {h['status'] or '-'} | {final} | {clean(h.get('title', ''), 60)} | {clean(notes)} |")
     return "\n".join(out) + "\n"
 
 

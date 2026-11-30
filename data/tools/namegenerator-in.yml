@@ -1,5 +1,5 @@
 name: "Name Generator"
-url: http://namegenerator.in/
+url: https://namegenerator.in/
 category: fake-data-generators
 description: "Simple tool that creates pretend business cards."
 pricing: free        # free | freemium

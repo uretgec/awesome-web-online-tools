@@ -1,5 +1,5 @@
 name: "Fake Inbox"
-url: http://www.fakeinbox.com/
+url: https://www.fakeinbox.com/
 category: fake-email-service
 description: "Disposable temporary email address."
 pricing: free        # free | freemium

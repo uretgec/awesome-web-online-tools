@@ -1,5 +1,5 @@
 name: "ViewDNS.info"
-url: http://www.viewdns.info/
+url: https://viewdns.info/
 category: dns-check
 description: "Collection of DNS-related tools."
 pricing: free        # free | freemium

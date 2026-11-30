@@ -1,5 +1,5 @@
 name: "20 Minute Mail"
-url: http://www.20minutemail.com
+url: https://20minutemail.com/
 category: fake-email-service
 description: "Disposable email address that expires after 20 minutes."
 pricing: free        # free | freemium

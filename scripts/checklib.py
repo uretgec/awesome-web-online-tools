@@ -24,7 +24,9 @@ TWO_LEVEL = {"co.uk", "org.uk", "com.tr", "org.tr", "net.tr", "gen.tr", "com.au"
 
 MINER_RE = re.compile(r"coinhive|coin-hive|cryptonight|crypto-?loot|webminepool|minero\.cc|authedmine|jsecoin|deepminer", re.I)
 OBFUSC_RE = re.compile(r"eval\(\s*(?:atob|unescape|String\.fromCharCode)|document\.write\(\s*unescape", re.I)
-HIDDEN_IFRAME_RE = re.compile(r"<iframe[^>]+(?:width|height)\s*=\s*[\"']?0[\"' >][^>]*src\s*=|<iframe[^>]+src\s*=[^>]+(?:width|height)\s*=\s*[\"']?0[\"' >]", re.I)
+IFRAME_RE = re.compile(r"<iframe\b[^>]*>", re.I)
+ZERO_SIZE_RE = re.compile(r"(?:width|height)\s*=\s*[\"']?0(?![\d%.])", re.I)
+BENIGN_FRAME_RE = re.compile(r"googletagmanager\.com", re.I)  # standard analytics noscript frame
 META_REFRESH_RE = re.compile(r"<meta[^>]+http-equiv\s*=\s*[\"']?refresh[\"']?[^>]*content\s*=\s*[\"'][^\"']*url\s*=\s*([^\"'>\s]+)", re.I)
 ADNET_RE = re.compile(r"popads\.net|popcash|propellerads|adcash|exoclick|juicyads|clickadu|hilltopads", re.I)
 PARKED_RE = re.compile(r"this domain (?:is|may be) for sale|buy this domain|domain (?:is )?parked|sedoparking|parkingcrew", re.I)
@@ -78,6 +80,17 @@ def registrable(host):
     return ".".join(parts[-2:])
 
 
+def tls_reason(err):
+    low = str(err).lower()
+    for needle, label in (("expired", "expired"), ("hostname mismatch", "hostname mismatch"),
+                          ("not valid for", "hostname mismatch"), ("self-signed", "self-signed"),
+                          ("self signed", "self-signed"), ("local issuer", "unknown or incomplete issuer chain"),
+                          ("unable to get issuer", "unknown or incomplete issuer chain")):
+        if needle in low:
+            return label
+    return "other TLS error"
+
+
 def validate(url):
     """Returns (ok, kind, reason). Blocks raw IPs, odd ports and non-public addresses."""
     p = urlparse(url)
@@ -124,18 +137,25 @@ def fetch(session, url, res):
         if not ok:
             res.add("reachable", "fail", why, kind)
             return None
-        try:
-            r = session.get(cur, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.8"},
-                            allow_redirects=False, stream=True, timeout=(5, 15))
-        except requests.exceptions.SSLError:
-            res.add("tls", "fail", "TLS certificate could not be verified", "security")
-            return None
-        except requests.exceptions.Timeout:
-            res.add("reachable", "fail", "request timed out", "availability")
-            return None
-        except requests.exceptions.RequestException as e:
-            res.add("reachable", "fail", f"connection failed ({type(e).__name__})", "availability")
-            return None
+        r = None
+        for attempt in (0, 1):
+            try:
+                r = session.get(cur, headers={"User-Agent": UA, "Accept": "text/html,*/*;q=0.8"},
+                                allow_redirects=False, stream=True, timeout=(5, 15))
+                break
+            except requests.exceptions.SSLError as e:
+                res.add("tls", "fail", f"TLS certificate could not be verified ({tls_reason(e)})", "security")
+                return None
+            except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
+                if attempt == 0:
+                    time.sleep(2)  # one retry: runners and sites have transient hiccups
+                    continue
+                what = "request timed out" if isinstance(e, requests.exceptions.Timeout) else f"connection failed ({type(e).__name__})"
+                res.add("reachable", "fail", what, "availability")
+                return None
+            except requests.exceptions.RequestException as e:
+                res.add("reachable", "fail", f"connection failed ({type(e).__name__})", "availability")
+                return None
         if r.status_code in (301, 302, 303, 307, 308):
             loc = r.headers.get("Location")
             r.close()
@@ -174,7 +194,8 @@ def check_body(res, text, final_host):
         res.add("content", "fail", "contains a known in-browser crypto miner signature", "security")
     if OBFUSC_RE.search(text):
         res.add("content", "warn", "contains obfuscated script patterns (eval/atob/unescape); review the source", "security")
-    if HIDDEN_IFRAME_RE.search(text):
+    if any(ZERO_SIZE_RE.search(t) and "src" in t.lower() and not BENIGN_FRAME_RE.search(t)
+           for t in IFRAME_RE.findall(text)):
         res.add("content", "warn", "contains a zero-size (hidden) iframe", "security")
     m = META_REFRESH_RE.search(text)
     if m:
@@ -202,15 +223,14 @@ def check_basic(url, session=None):
         res.add("reachable", "fail", why, kind)
         return res
 
-    target, out = url, None
+    target, out, upgraded = url, None, False
     if p.scheme == "http":
         https_url = urlunparse(p._replace(scheme="https"))
         probe = Result(url=https_url)
         out = fetch(session, https_url, probe)
         if out and out[0].status_code < 500:
             target = https_url
-            res.suggested_url = https_url
-            res.add("https", "warn", f"URL is http but https works; update it to {https_url}", "policy")
+            upgraded = True
         else:
             out = None
     if out is None:
@@ -221,6 +241,13 @@ def check_basic(url, session=None):
     final = hops[-1]
     fp = urlparse(final)
     res.final_url, res.status = final, r.status_code
+    if upgraded:
+        if fp.scheme == "https" and registrable(fp.hostname) == registrable(p.hostname):
+            port = f":{fp.port}" if fp.port not in (None, 443) else ""
+            res.suggested_url = urlunparse(p._replace(scheme="https", netloc=fp.hostname + port))
+            res.add("https", "warn", f"URL is http but https works; update it to {res.suggested_url}", "policy")
+        else:
+            res.add("https", "warn", "https works but the site ends up on another domain; do not just switch the URL", "policy")
 
     # status
     code = r.status_code

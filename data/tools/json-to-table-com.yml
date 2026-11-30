@@ -1,5 +1,5 @@
 name: "JSON to Table"
-url: http://json-to-table.com/
+url: https://json-to-table.com/
 category: json-viewer
 description: "Convert JSON data to a table."
 pricing: free        # free | freemium

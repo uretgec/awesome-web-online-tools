@@ -1,5 +1,5 @@
 name: "nip.io"
-url: http://nip.io/
+url: https://nip.io/
 category: localhost-tunneling
 description: "Map any IP address to a wildcard DNS entry."
 pricing: free        # free | freemium
