@@ -1,0 +1,48 @@
+name: Tool health check
+
+# First-run version: runs the tests, checks every tool on a disposable GitHub runner and
+# shows the result in the job summary. Nothing is committed or changed.
+# Runs on pushes to the feat/data-driven branch (only when scripts/data change) and on demand.
+on:
+  workflow_dispatch:
+  push:
+    branches: [feat/data-driven]
+    paths: ["scripts/**", "data/**", "tests/**", ".github/workflows/health-check.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Unit tests
+        run: python tests/test_checks.py
+      - name: Validate data
+        run: python scripts/build.py --check
+      - name: Check all tools
+        env:
+          # Optional. If the secrets are not set, these checks are skipped.
+          GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+        run: python scripts/check_all.py --health health.json --report report.md --summary summary.md
+      - name: Job summary
+        if: always()
+        run: |
+          for f in summary.md report.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: health
+          path: |
+            health.json
+            summary.md
+            report.md
+          if-no-files-found: ignore
