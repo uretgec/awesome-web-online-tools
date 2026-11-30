@@ -10,7 +10,7 @@
 - Nothing is ever removed or changed in data/tools/. The report only tells a human what to look at.
 - The report file is written only when something needs attention.
 """
-import argparse, json, os
+import argparse, json, os, re
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 import requests, yaml
@@ -73,10 +73,30 @@ def report(health, ids, alert_after):
     return "\n".join(out)
 
 
+def clean(text, n=220):
+    """Strip characters that could break or inject markdown (text may come from remote redirects)."""
+    return re.sub(r"[|`<>\[\]\n\r]", " ", str(text))[:n]
+
+
+def summary(health):
+    order = {"fail": 0, "warn": 1, "pass": 2}
+    icon = {"fail": "❌", "warn": "⚠️", "pass": "✅"}
+    n = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in order}
+    out = ["# Tool health check", "",
+           f"{len(health)} tools: ✅ {n['pass']} · ⚠️ {n['warn']} · ❌ {n['fail']}", "",
+           "| Tool | | HTTP | Final URL | Notes |", "|---|---|---|---|---|"]
+    for i, h in sorted(health.items(), key=lambda kv: (order[kv[1]["verdict"]], kv[0])):
+        notes = "; ".join(x["message"] for x in h["issues"])
+        final = f"`{clean(h['final_url'], 80)}`" if h["final_url"] else "-"
+        out.append(f"| {i} | {icon[h['verdict']]} | {h['status'] or '-'} | {final} | {clean(notes)} |")
+    return "\n".join(out) + "\n"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--health", default=str(ROOT / "data" / "health.json"))
     ap.add_argument("--report")
+    ap.add_argument("--summary", help="write a full markdown table of every tool")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vt-limit", type=int, default=20)
@@ -136,6 +156,8 @@ def main():
                              indent=1, sort_keys=True) + "\n", encoding="utf-8")
     counts = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in ("pass", "warn", "fail")}
     print(f"checked {len(health)} tools: {counts}; virustotal: {len(vt_done)}")
+    if a.summary:
+        Path(a.summary).write_text(summary(health), encoding="utf-8")
     text = "" if outage else report(health, list(health), a.alert_after)
     if text and a.report:
         Path(a.report).write_text(text, encoding="utf-8")
