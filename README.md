@@ -1,131 +1,157 @@
-# AWESOME WEBONLINETOOLS
-> Start best web online tools [webonlinetools](#webonlinetools) and [webonlineresources](#webonlineresources).
+<!-- GENERATED FILE. Do not edit by hand. Edit data/ and run: python scripts/build.py -->
+# Awesome Web Online Tools
+
+> Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
+
+**62 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+
+Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
 ## Contents
-- [AWESOME WEBONLINETOOLS](#awesome-webonlinetools)
-	- [Contents](#contents)
-	- [WEBONLINETOOLS](#webonlinetools)
-		- [Crontab](#crontab)
-		- [Json Viewer](#json-viewer)
-		- [Online Editor](#online-editor)
-		- [Regexp](#regexp)
-		- [Online IDE - Online Compiler](#online-ide---online-compiler)
-		- [Git Download](#git-download)
-	- [WEBONLINESERVICES](#webonlineservices)
-		- [Cron Jobs](#cron-jobs)
-		- [Fake Data Generators](#fake-data-generators)
-		- [Json Generators](#json-generators)
-		- [Dns Check](#dns-check)
-		- [Image Optimizer](#image-optimizer)
-		- [Avatar Generator](#avatar-generator)
-		- [Font Generator](#font-generator)
-		- [Online Sketch\&Photoshop Alternatives](#online-sketchphotoshop-alternatives)
-		- [Localhost Tunneling](#localhost-tunneling)
-		- [Virus Check](#virus-check)
-		- [Fake Email Service](#fake-email-service)
-	- [License](#license)
 
-## WEBONLINETOOLS
+- [Web Online Tools](#web-online-tools)
+  - [Crontab](#crontab) (4)
+  - [Git Download](#git-download) (3)
+  - [Json Viewer](#json-viewer) (7)
+  - [Online Editor](#online-editor) (5)
+  - [Online IDE - Online Compiler](#online-ide---online-compiler) (1)
+  - [Regexp](#regexp) (3)
+- [Web Online Services](#web-online-services)
+  - [Avatar Generator](#avatar-generator) (4)
+  - [Cron Jobs](#cron-jobs) (1)
+  - [Dns Check](#dns-check) (5)
+  - [Fake Data Generators](#fake-data-generators) (6)
+  - [Fake Email Service](#fake-email-service) (4)
+  - [Font Generator](#font-generator) (1)
+  - [Image Optimizer](#image-optimizer) (3)
+  - [Json Generators](#json-generators) (2)
+  - [Localhost Tunneling](#localhost-tunneling) (3)
+  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (9)
+  - [Virus Check](#virus-check) (1)
+
+## Web Online Tools
 
 ### Crontab
-- [crontab.guru](https://crontab.guru/) - An easy to use editor for crontab schedules. (Best)
-- [crontab.com](http://corntab.com) - The crontab GUI
-- [crontab-generator.org](https://crontab-generator.org/) - Generate your crontab line easily.
-- [openjs.com](http://www.openjs.com/scripts/jslibrary/demos/crontab.php) - Crontab Generator is a GUI application that can be used to create new crontab entries easily.
 
-### Json Viewer
-- [jsoneditoronline.org](https://jsoneditoronline.org/) - JSON Editor Online is a web-based tool to view, edit, and format JSON. It shows your data side by side in a clear, editable treeview and in a code editor. (Best)
-- [codebeautify.org](https://codebeautify.org/jsonviewer) - Online JSON Viewer, Beautifier, Formatter, Analyser, Minify, Converter.
-- [jsonparseronline.com](http://jsonparseronline.com/) - a tool which lets you parse json string into a preety and colorful json tree view. JSON Parser Online converts JSON Strings to a friendly readable format.
-- [jsonformatter.org](https://jsonformatter.org/json-editor) - Secure JSON Editor is online JSON editor tool to Edit, Validate and Format JSON data. Support JSON File, URL.
-- [json-to-table.com](http://json-to-table.com/) - convert JSON data to a table representation.
-- [json-JMESPath](https://www.rdtoc.com/tools/jmespath) - Extract json text by JMESPath syntax
-- [json-JSONPath](https://www.rdtoc.com/tools/jsonpath) - Extract json text by JSONPath syntax
-
-### Online Editor
-- [jsoneditoronline.org](https://jsfiddle.net/) - Test your JavaScript, CSS, HTML or CoffeeScript online with JSFiddle code editor. (Best - Favourite)
-- [codepen.io](https://codepen.io/pen/) - A front end web development playground.
-- [jsbin.com](http://jsbin.com) - A live pastebin for HTML, CSS & JavaScript and a range of processors, including SCSS, CoffeeScript, Jade and more...
-- [sqlfiddle.com](http://sqlfiddle.com/) - A tool for easy online testing and sharing of database problems and their solutions.
-- [tableConvert.com](https://tableconvert.com/) - A powerful online table editor that converts between CSV, HTML and Markdown. Easy to convert html tables to SQL, JSON, XML and Text, Makes it easier to work with tables.
-
-### Regexp
-- [regexr.com](https://regexr.com/) - Regular expression tester with syntax highlighting, PHP / PCRE & JS Support, contextual help, cheat sheet, reference, and searchable community patterns.. (Best)
-- [regex101.com](https://regex101.com/) - Online regex tester, debugger with highlighting for PHP, PCRE, Python, Golang and JavaScript.
-- [regexpal.com](https://www.regexpal.com/) - Test your Javascript and PCRE regular expressions online.
-
-### Online IDE - Online Compiler
-- [theonlinecompiler.com](https://theonlinecompiler.com/ide) - Program online in Online Compiler and IDE with C, C++, Java, Python, and more languages. Our cloud based application and beautiful UI gives seamless Experience.
+- [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
+- [Corntab](http://corntab.com) - Crontab GUI for building cron expressions. 🆓
+- [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
+- [OpenJS Crontab Generator](http://www.openjs.com/scripts/jslibrary/demos/crontab.php) - GUI for creating new crontab entries. 🆓
 
 ### Git Download
-- [DownGit](https://minhaskamal.github.io/DownGit/#/home) - With this tool you can directly download or create download link to any GitHub public directory or file.
-- [gitzip.org](https://kinolien.github.io/gitzip/) - It can make sub-folder/sub-directory of github repository as zip and download it.
-- [gitdownloadmanager.com](https://gitdownloadmanager.com) - Github.com, Bitbucket.org, Gitlab.com provides all of the public repos in git services to download selected files and folders as a zip files with a single click, without the need for any API key or token.
 
-## WEBONLINESERVICES
+- [DownGit](https://minhaskamal.github.io/DownGit/#/home) - Download or create a download link for any public GitHub directory or file. 🆓 [🔓](https://github.com/MinhasKamal/DownGit)
+- [Git Download Manager](https://gitdownloadmanager.com) - Download selected files and folders from public GitHub, Bitbucket and GitLab repos as a zip. 🆓
+- [GitZip](https://kinolien.github.io/gitzip/) - Download a sub-folder of a GitHub repository as a zip. 🆓 [🔓](https://github.com/KinoLien/gitzip)
 
-### Cron Jobs
-- [cron-job.org](https://cron-job.org/en/) - Free cronjobs - from minutely to once a year.
-- [setcronjob.com](https://www.setcronjob.com/) - Reliable Web Cron service. (Commercial)
+### Json Viewer
 
-### Fake Data Generators
-- [fakenamegenerator.com](https://www.fakenamegenerator.com/) - Get a whole new identity at the Fake Name Generator. (Best)
-- [namegenerator.in](http://namegenerator.in/) - This is a simple tool that creates pretend business cards.
-- [uinames.com](https://uinames.com/) - Generate random fake names for use in designs and mockups. Supports 50+ regions with more than 1.2 million possible combinations. Completely open-source.
-- [httpbin.org](https://httpbin.org/) - HTTP Client Testing Service.
-- [mockaroo.com](https://www.mockaroo.com/) - Random realistic test data in CSV, JSON, SQL, and Excel formats.
-- [extendsclass.com](https://extendsclass.com/csv-generator.html) - Random test data in CSV, JSON and SQL. A REST API is available to generate data. 
+- [JSON Editor Online](https://jsoneditoronline.org/) - View, edit and format JSON side by side in a tree view and a code editor. 💰 ⭐
+- [Code Beautify JSON Viewer](https://codebeautify.org/jsonviewer) - Online JSON viewer, beautifier, formatter, minifier and converter. 🆓
+- [JMESPath Tester (rdtoc)](https://www.rdtoc.com/tools/jmespath) - Extract JSON text with JMESPath syntax. 🆓
+- [JSON Formatter](https://jsonformatter.org/json-editor) - Edit, validate and format JSON from text, files or URLs. 🆓
+- [JSON Parser Online](http://jsonparseronline.com/) - Parse a JSON string into a readable, colorful tree view. 🆓
+- [JSON to Table](http://json-to-table.com/) - Convert JSON data to a table. 🆓
+- [JSONPath Tester (rdtoc)](https://www.rdtoc.com/tools/jsonpath) - Extract JSON text with JSONPath syntax. 🆓
 
-### Json Generators
-- [next.json-generator.com](https://next.json-generator.com/) - JSON Generator generates data according to the template and saves it. Data can be requested from server using ajax with jsonp. (Best)
-- [next.json-generator.com](http://jsongen.pykaso.net/) - Nice sample data generator.
+### Online Editor
 
-### Dns Check
-- [whatsmydns.net](https://www.whatsmydns.net/) - Instantly check your domain names current IP address and DNS record information against multiple name servers located in different parts of the world. (Best)
-- [dnsmap.io](https://dnsmap.io/) - Check the current IP of your domain name or hostname from multiple DNS nameservers and resolvers from all around the world. Instant propagation check.
-- [intodns.com](https://intodns.com/) - intoDNS checks the health and configuration of DNS and mail servers. (My favourite)
-- [dnscheck.co](https://www.dnscheck.co/) - Monitor DNS records. Request DNS updates by sharing reports that show the pass/fail status of each record. Troubleshoot DNS issues. DNS records are automatically re-checked, and reports updated. DNS records can be imported from a zone file, or added individually. (Commercial)
-- [dns.google.com](https://dns.google.com) - Google Public Dns (Simple)
-- [viewdns.info](http://www.viewdns.info/) - Your one source for DNS related tools.
+- [JSFiddle](https://jsfiddle.net/) - Test JavaScript, CSS and HTML online in a live code editor. 🆓 ⭐
+- [CodePen](https://codepen.io/pen/) - Front-end playground for HTML, CSS and JavaScript. 💰
+- [JS Bin](http://jsbin.com) - Live pastebin for HTML, CSS and JavaScript with several preprocessors. 🆓
+- [SQL Fiddle](http://sqlfiddle.com/) - Test and share database problems and their solutions online. 🆓
+- [TableConvert](https://tableconvert.com/) - Table editor that converts between CSV, HTML, Markdown, SQL, JSON and XML. 🆓
 
-### Image Optimizer
-- [tinypng.com](https://tinypng.com/) - Make your website faster and save bandwidth. TinyPNG optimizes your PNG images by 50-80% while preserving full transparency! (Best)
-- [compressor.io](https://compressor.io/compress) - Compress and optimize your images Up to 90% file size reduction.
-- [optimizilla.com](http://optimizilla.com/) - This online image optimizer uses a smart combination of the best optimization and lossy compression algorithms to shrink JPEG and PNG images to the minimum possible size while keeping the required level of quality.
+### Online IDE - Online Compiler
+
+- [The Online Compiler](https://theonlinecompiler.com/ide) - Online compiler and IDE for C, C++, Java, Python and more. 🆓
+
+### Regexp
+
+- [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
+- [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
+- [RegexPal](https://www.regexpal.com/) - Test JavaScript and PCRE regular expressions online. 🆓
+
+## Web Online Services
 
 ### Avatar Generator
-- [avatars.adorable.io](http://avatars.adorable.io/) - Adorable Avatars is an avatar placeholder service for web developers and designers. (Best)
-- [hexatar.com](http://www.hexatar.com/) - Create your own unique scalable vector avatar or cartoon profile picture in easy steps. Save it in vector PDF/SVG or high resolution PNG file for free.
-- [getavataaars.com](https://getavataaars.com/) - A free online avatar generator for anyone to make their beautiful personal avatar easily!
-- [habox.org](http://labs.habox.org/generator-avatar) - A free online avatar generator.
 
-### Font Generator
-- [fontello.com](http://fontello.com/) - Fontello is a tool to quickly pack vector images into webfonts.
+- [Adorable Avatars](http://avatars.adorable.io/) - Avatar placeholder service for web developers and designers. 🆓 ⭐
+- [Avataaars Generator](https://getavataaars.com/) - Free online avatar generator. 🆓
+- [Habox Avatar Generator](http://labs.habox.org/generator-avatar) - Free online avatar generator. 🆓
+- [Hexatar](http://www.hexatar.com/) - Create a scalable vector avatar and save it as SVG, PDF or PNG. 🆓
 
-### Online Sketch&Photoshop Alternatives
-- [sketch.io](https://sketch.io/sketchpad/) - Free online drawing application for all ages. Create digital artwork to share online and export to popular image formats JPEG, PNG, SVG, and PDF. (Best)
-- [pixilart.com](https://www.pixilart.com/draw) - free online pixel drawing tool - This drawing tool allows you to make pixel art, game sprites and animated GIFs online for free.
-- [awwapp.com](https://awwapp.com) - A collaborative online whiteboard for business and education. Be more productive - have your ideas, sketches, and concepts on any device, anytime, anywhere.
-- [kleki.com](http://kleki.com/) - Kleki is a modern painting and image editing tool for your browser. No plug-ins required.
-- [vectr.com](https://vectr.com/new) - free graphics software used to create vector graphics easily and intuitively.
-- [photopea.com](https://www.photopea.com/) - Photopea Online Photo Editor lets you edit photos, apply effects, filters, add text, crop or resize pictures. Do Online Photo Editing in your browser for free!
-- [pixlr.com](https://pixlr.com/x/) - Looking for advanced photo editing capabilities right in your browser, Pixlr X is the next generation photo editor! No installation and registration required. Use for free on desktop, tablets&phones.
-- [fotor.com](https://www.fotor.com/photo-editor-app/) - Fotor is a free online photo editor and graphic designer, allowing you to use online photo editing tools, such as add filters, frames, text, stickers and effects…and apply design tools to make creative photo designs and graphics. Online photoshop and graphic design software has never been so easy!
-- [befunky.com](https://www.befunky.com/create/photo-editor/) - BeFunky's Online Photo Editor lets you edit photos, apply photo effects, and add frames, graphics, and text. Online Photo Editing has never been easier.
+### Cron Jobs
 
-### Localhost Tunneling
-- [xip.io](http://xip.io/) - is a magic domain name that provides wildcard DNS for any IP address. (Best) 
-- [ngrok.com](https://ngrok.com/) - ngrok secure introspectable tunnels to localhost webhook development tool and debugging tool.
-- [nip.io](http://nip.io/) - allows you to map any IP Address in the following all DNS wildcard entries.
+- [cron-job.org](https://cron-job.org/en/) - Free cron jobs, from every minute to once a year. 🆓
 
-### Virus Check
-- [virustotal.com](https://www.virustotal.com/) - Analyze suspicious files and URLs to detect types of malware including viruses, worms, and trojans. (Best) 
+### Dns Check
+
+- [intoDNS](https://intodns.com/) - Check the health and configuration of DNS and mail servers. 🆓 ⭐
+- [What's My DNS](https://www.whatsmydns.net/) - Check DNS records and propagation against name servers around the world. 🆓 ⭐
+- [DNSMap](https://dnsmap.io/) - Check the current IP of a domain from many DNS resolvers worldwide. 🆓
+- [Google Public DNS](https://dns.google.com) - Google Public DNS lookup. 🆓
+- [ViewDNS.info](http://www.viewdns.info/) - Collection of DNS-related tools. 🆓
+
+### Fake Data Generators
+
+- [Fake Name Generator](https://www.fakenamegenerator.com/) - Generate a complete fake identity for testing and mockups. 💰 ⭐
+- [ExtendsClass CSV Generator](https://extendsclass.com/csv-generator.html) - Random test data in CSV, JSON and SQL, with a REST API. 🆓
+- [httpbin](https://httpbin.org/) - HTTP request and response testing service. 🆓
+- [Mockaroo](https://www.mockaroo.com/) - Random realistic test data in CSV, JSON, SQL and Excel formats. 💰
+- [Name Generator](http://namegenerator.in/) - Simple tool that creates pretend business cards. 🆓
+- [UI Names](https://uinames.com/) - Random fake names for designs and mockups, 50+ regions. 🆓
 
 ### Fake Email Service
-- [temp-mail.org](https://temp-mail.org/en/) - Keep spam out of your mail and stay safe - just use a disposable temporary email address! Protect your personal email address from spam with Temp-mail (Best) 
-- [fakemailgenerator.com](http://www.fakemailgenerator.com) - The Fake Mail Generator is an absolutely free disposable email system. By simply visiting this site the above address has already been activated. Use it instead of your regular email address to avoid spam. When an email is received it will pop up instantly on this page. 
-- [fakeinbox.com](http://www.fakeinbox.com/) - Disposable Temporary E-Mail Address. 
-- [20minutemail.com](http://www.20minutemail.com) - 20 minute temp mail is a disposable email service to beat spam.  Avoid spam with a free secure temporary email.
+
+- [Temp Mail](https://temp-mail.org/en/) - Disposable temporary email address to keep spam out. 💰 ⭐
+- [20 Minute Mail](http://www.20minutemail.com) - Disposable email address that expires after 20 minutes. 🆓
+- [Fake Inbox](http://www.fakeinbox.com/) - Disposable temporary email address. 🆓
+- [Fake Mail Generator](http://www.fakemailgenerator.com) - Free disposable email system, mail shows up instantly on the page. 🆓
+
+### Font Generator
+
+- [Fontello](http://fontello.com/) - Quickly pack vector icons into webfonts. 🆓
+
+### Image Optimizer
+
+- [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
+- [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [Optimizilla](http://optimizilla.com/) - Shrink JPEG and PNG images with lossy compression while keeping quality. 🆓
+
+### Json Generators
+
+- [JSON Generator](https://next.json-generator.com/) - Generate JSON data from a template and request it over ajax. 🆓 ⭐
+- [JSON Generator (Pykaso)](http://jsongen.pykaso.net/) - Sample data generator. 🆓
+
+### Localhost Tunneling
+
+- [xip.io](http://xip.io/) - Magic domain name that provides wildcard DNS for any IP address. 🆓 ⭐
+- [ngrok](https://ngrok.com/) - Secure tunnels to localhost for webhook development and debugging. 💰
+- [nip.io](http://nip.io/) - Map any IP address to a wildcard DNS entry. 🆓
+
+### Online Sketch&Photoshop Alternatives
+
+- [Sketch.io](https://sketch.io/sketchpad/) - Online drawing app with export to JPEG, PNG, SVG and PDF. 💰 ⭐
+- [AWW App](https://awwapp.com) - Collaborative online whiteboard for sketches and ideas. 💰
+- [BeFunky](https://www.befunky.com/create/photo-editor/) - Online photo editor with effects, frames, graphics and text. 💰
+- [Fotor](https://www.fotor.com/photo-editor-app/) - Online photo editor and graphic design tool. 💰
+- [Kleki](http://kleki.com/) - Browser-based painting and image editing tool, no plug-ins required. 🆓
+- [Photopea](https://www.photopea.com/) - Browser-based photo editor with effects, filters and layers. 💰
+- [Pixilart](https://www.pixilart.com/draw) - Online pixel art tool for sprites and animated GIFs. 💰
+- [Pixlr X](https://pixlr.com/x/) - Browser-based photo editor, no installation or registration required. 💰
+- [Vectr](https://vectr.com/new) - Free vector graphics software that runs in the browser. 🆓
+
+### Virus Check
+
+- [VirusTotal](https://www.virustotal.com/) - Analyze suspicious files and URLs for viruses, worms and trojans. 🆓 ⭐
+
+## Contributing
+
+Know a good tool? [Submit it here](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml). Please do not edit this file, it is generated from the files in `data/`. See [CONTRIBUTING.md](CONTRIBUTING.md) for the rules.
+
+Every submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically.
 
 ## License
+
 No License.
