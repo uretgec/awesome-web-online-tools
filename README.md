@@ -38,6 +38,7 @@
 - [codebeautify.org](https://codebeautify.org/jsonviewer) - Online JSON Viewer, Beautifier, Formatter, Analyser, Minify, Converter.
 - [jsonparseronline.com](http://jsonparseronline.com/) - a tool which lets you parse json string into a preety and colorful json tree view. JSON Parser Online converts JSON Strings to a friendly readable format.
 - [jsonformatter.org](https://jsonformatter.org/json-editor) - Secure JSON Editor is online JSON editor tool to Edit, Validate and Format JSON data. Support JSON File, URL.
+- [azweb.tools](https://azweb.tools/json-formatter) - Privacy-first JSON formatter, validator, and minifier that runs locally in the browser.
 - [json-to-table.com](http://json-to-table.com/) - convert JSON data to a table representation.
 - [json-JMESPath](https://www.rdtoc.com/tools/jmespath) - Extract json text by JMESPath syntax
 - [json-JSONPath](https://www.rdtoc.com/tools/jsonpath) - Extract json text by JSONPath syntax
