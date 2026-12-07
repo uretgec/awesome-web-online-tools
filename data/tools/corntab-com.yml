@@ -3,6 +3,8 @@ url: http://corntab.com
 category: crontab
 description: "Crontab GUI for building cron expressions."
 pricing: free        # free | freemium
-status: active      # active | archived
+status: archived    # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "domain no longer resolves (confirmed in two runs)"

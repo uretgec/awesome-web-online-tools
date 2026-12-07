@@ -3,6 +3,8 @@ url: https://www.rdtoc.com/tools/jmespath
 category: json-viewer
 description: "Extract JSON text with JMESPath syntax."
 pricing: free        # free | freemium
-status: active      # active | archived
+status: archived    # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "domain no longer resolves (confirmed in two runs)"

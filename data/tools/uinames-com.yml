@@ -3,6 +3,8 @@ url: https://uinames.com/
 category: fake-data-generators
 description: "Random fake names for designs and mockups, 50+ regions."
 pricing: free        # free | freemium
-status: active      # active | archived
+status: archived    # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "TLS certificate does not match the hostname"

@@ -31,6 +31,9 @@ META_REFRESH_RE = re.compile(r"<meta[^>]+http-equiv\s*=\s*[\"']?refresh[\"']?[^>
 ADNET_RE = re.compile(r"popads\.net|popcash|propellerads|adcash|exoclick|juicyads|clickadu|hilltopads", re.I)
 PARKED_RE = re.compile(r"this domain (?:is|may be) for sale|buy this domain|domain (?:is )?parked|sedoparking|parkingcrew", re.I)
 SCRIPT_SRC_RE = re.compile(r"<script[^>]+src\s*=\s*[\"']([^\"']+)", re.I)
+OFFLINE_TITLE_RE = re.compile(r"temporarily offline|under maintenance|maintenance mode|coming soon|account suspended|site not found|"
+                              r"domain expired|domain for sale|default web ?site|welcome to nginx|apache2 .*default page|index of /|"
+                              r"404 not found|page not found|service unavailable|be right back", re.I)
 TITLE_RE = re.compile(r"<title[^>]*>(.*?)</title>", re.I | re.S)
 
 
@@ -88,6 +91,9 @@ def tls_reason(err):
                           ("unable to get issuer", "unknown or incomplete issuer chain")):
         if needle in low:
             return label
+    m = re.search(r"\[SSL: ([A-Z0-9_]+)\]([^)']*)", str(err))
+    if m:
+        return re.sub(r"[^A-Za-z0-9 _:.-]", "", f"{m.group(1)} {m.group(2).strip()}")[:90]
     return "other TLS error"
 
 
@@ -291,6 +297,8 @@ def check_basic(url, session=None):
         m = TITLE_RE.search(text)
         if m:
             res.title = html.unescape(re.sub(r"\s+", " ", m.group(1))).strip()[:120]
+            if OFFLINE_TITLE_RE.search(res.title):
+                res.add("content", "warn", "page title suggests the site is offline, parked or a default page", "availability")
         check_body(res, text, fp.hostname)
 
     # domain age

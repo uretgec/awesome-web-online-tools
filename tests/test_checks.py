@@ -14,6 +14,7 @@ PAGES = {
     "/zip": ("application/zip", "PK", {}),
     "/gtm": ("text/html", "<html><body>" + "x " * 200 + "<iframe src='https://www.googletagmanager.com/ns.html?id=G' height='0' width='0'></iframe></body></html>", {}),
     "/hidden": ("text/html", "<html><body>" + "x " * 200 + "<iframe src='https://evil.test/a' width='0' height='0'></iframe></body></html>", {}),
+    "/offline": ("text/html", "<html><title>RegExr: Temporarily Offline</title><body>" + "x " * 200 + "</body></html>", {}),
     "/empty": ("text/html", "<html></html>", {}),
 }
 
@@ -76,6 +77,14 @@ class Local(unittest.TestCase):
     def test_gtm_iframe_ignored_but_real_hidden_iframe_warns(self):
         self.assertFalse([f for f in self.run_check("/gtm").findings if f.check == "content" and f.level == "warn" and "iframe" in f.message])
         self.assertTrue([f for f in self.run_check("/hidden").findings if "iframe" in f.message])
+
+    def test_offline_title_warns(self):
+        r = self.run_check("/offline")
+        self.assertTrue([f for f in r.findings if "offline" in f.message])
+
+    def test_tls_reason_fallback_shows_code(self):
+        e = Exception("(Caused by SSLError(SSLError(1, '[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] handshake failure (_ssl.c:1010)')))")
+        self.assertIn("SSLV3_ALERT_HANDSHAKE_FAILURE", C.tls_reason(e))
 
     def test_empty_page_warns(self):
         self.assertTrue(find(self.run_check("/empty"), "content", "warn"))

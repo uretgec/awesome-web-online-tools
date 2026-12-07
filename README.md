@@ -3,24 +3,23 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**58 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**53 tools in 16 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
 ## Contents
 
 - [Web Online Tools](#web-online-tools)
-  - [Crontab](#crontab) (4)
+  - [Crontab](#crontab) (3)
   - [Git Download](#git-download) (3)
-  - [Json Viewer](#json-viewer) (6)
+  - [Json Viewer](#json-viewer) (4)
   - [Online Editor](#online-editor) (5)
-  - [Online IDE - Online Compiler](#online-ide---online-compiler) (1)
   - [Regexp](#regexp) (3)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (2)
   - [Cron Jobs](#cron-jobs) (1)
   - [Dns Check](#dns-check) (5)
-  - [Fake Data Generators](#fake-data-generators) (6)
+  - [Fake Data Generators](#fake-data-generators) (5)
   - [Fake Email Service](#fake-email-service) (4)
   - [Font Generator](#font-generator) (1)
   - [Image Optimizer](#image-optimizer) (3)
@@ -34,7 +33,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Crontab
 
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
-- [Corntab](http://corntab.com) - Crontab GUI for building cron expressions. 🆓
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
 - [OpenJS Crontab Generator](http://www.openjs.com/scripts/jslibrary/demos/crontab.php) - GUI for creating new crontab entries. 🆓
 
@@ -48,10 +46,8 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [JSON Editor Online](https://jsoneditoronline.org/) - View, edit and format JSON side by side in a tree view and a code editor. 💰 ⭐
 - [Code Beautify JSON Viewer](https://codebeautify.org/jsonviewer) - Online JSON viewer, beautifier, formatter, minifier and converter. 🆓
-- [JMESPath Tester (rdtoc)](https://www.rdtoc.com/tools/jmespath) - Extract JSON text with JMESPath syntax. 🆓
 - [JSON Formatter](https://jsonformatter.org/json-editor) - Edit, validate and format JSON from text, files or URLs. 🆓
 - [JSON to Table](https://json-to-table.com/) - Convert JSON data to a table. 🆓
-- [JSONPath Tester (rdtoc)](https://www.rdtoc.com/tools/jsonpath) - Extract JSON text with JSONPath syntax. 🆓
 
 ### Online Editor
 
@@ -60,10 +56,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [JS Bin](https://jsbin.com) - Live pastebin for HTML, CSS and JavaScript with several preprocessors. 🆓
 - [SQL Fiddle](https://sqlfiddle.com/) - Test and share database problems and their solutions online. 🆓
 - [TableConvert](https://tableconvert.com/) - Table editor that converts between CSV, HTML, Markdown, SQL, JSON and XML. 🆓
-
-### Online IDE - Online Compiler
-
-- [The Online Compiler](https://theonlinecompiler.com/ide) - Online compiler and IDE for C, C++, Java, Python and more. 🆓
 
 ### Regexp
 
@@ -97,7 +89,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [httpbin](https://httpbin.org/) - HTTP request and response testing service. 🆓
 - [Mockaroo](https://www.mockaroo.com/) - Random realistic test data in CSV, JSON, SQL and Excel formats. 💰
 - [Name Generator](https://namegenerator.in/) - Simple tool that creates pretend business cards. 🆓
-- [UI Names](https://uinames.com/) - Random fake names for designs and mockups, 50+ regions. 🆓
 
 ### Fake Email Service
 
