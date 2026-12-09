@@ -67,3 +67,7 @@
   name: "Fake Email Service"
   group: services
 
+
+- id: education-tools
+  name: "Education Tools"
+  group: tools
