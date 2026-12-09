@@ -18,3 +18,9 @@ Use the **Report a broken or unsafe tool** issue form. The list is also re-check
 `README.md` and the website are generated from `data/` by `python scripts/build.py`. Do not edit `README.md` by hand.
 - `data/tools/<id>.yml`: one file per tool
 - `data/categories.yml`: categories
+
+## For maintainers
+- Every Monday the whole list is re-checked. Findings land in **one** issue labelled `health`; it is updated in place and closes itself when everything is fine. Results are kept on the `health-data` branch.
+- Nothing is removed automatically. To drop a tool set `status: archived` (optionally with `archived_reason`).
+- A warning you reviewed and accept can be silenced per tool with `accepted_warnings: [check, ...]` in its file (for example `[content]`). Failures cannot be accepted.
+- Tool sites that block GitHub's network (HTTP 403, timeouts) are cross-checked through VirusTotal's own visit when the `VT_API_KEY` secret is set.
