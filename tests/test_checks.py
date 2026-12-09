@@ -134,7 +134,10 @@ class Upgrade(unittest.TestCase):
 class Fake:
     def __init__(self, routes): self.routes, self.calls = routes, []
     def _r(self, key):
-        status, data = self.routes[key]
+        entry = self.routes[key]
+        if isinstance(entry, list):
+            entry = entry.pop(0) if len(entry) > 1 else entry[0]
+        status, data = entry
         o = type("R", (), {})(); o.status_code = status; o.json = lambda: data
         o.raise_for_status = lambda: None if status < 400 else (_ for _ in ()).throw(requests.HTTPError(str(status)))
         return o
@@ -151,21 +154,62 @@ class Apis(unittest.TestCase):
         r = C.Result(url="https://bad.test/"); C.apply_gsb(r, m); self.assertTrue(r.security_flag)
         r = C.Result(url="https://good.test/"); C.apply_gsb(r, m); self.assertEqual(r.verdict, "pass")
 
+    def vt(self, flagged=(), stats=None, **extra):
+        results = {n: {"category": c} for n, c in flagged}
+        base = {"stats": stats or {"harmless": 60}, "results": results}
+        base.update(extra)
+        return base
+
     def test_vt_levels(self):
-        for stats, want in [({"malicious": 0, "suspicious": 0, "harmless": 60}, "pass"),
-                            ({"malicious": 1, "harmless": 60}, "warn"), ({"malicious": 4, "harmless": 60}, "fail")]:
-            r = C.Result(url="u"); C.apply_vt(r, stats, "https://x.test/"); self.assertEqual(r.verdict, want)
+        cases = [
+            (self.vt(), "pass"),
+            (self.vt([("Obscure AV", "malicious")], {"malicious": 1, "harmless": 60}), "pass"),   # single unknown engine: info only
+            (self.vt([("Obscure AV", "malicious"), ("Other AV", "suspicious")], {"malicious": 1, "suspicious": 1}), "warn"),
+            (self.vt([("Kaspersky", "malicious")], {"malicious": 1}), "warn"),                    # single reliable engine
+            (self.vt([("Google Safebrowsing", "malicious")], {"malicious": 1}), "fail"),
+            (self.vt([("A", "malicious"), ("B", "malicious"), ("C", "malicious")], {"malicious": 3}), "fail"),
+        ]
+        for rep, want in cases:
+            r = C.Result(url="u"); C.apply_vt(r, rep, "https://x.test/"); self.assertEqual(r.verdict, want, rep)
+        r = C.Result(url="u"); C.apply_vt(r, cases[1][0], "https://x.test/")
+        self.assertIn("Obscure AV", [f.message for f in r.findings][0])  # engine names are shown
+
+    def test_vt_second_opinion_downgrades_bot_blocks(self):
+        r = C.Result(url="https://a.test/"); r.add("reachable", "warn", "HTTP 403: blocks automated checks", "availability")
+        C.apply_vt(r, self.vt(code=200, title="Hello"), "https://a.test/")
+        self.assertEqual(r.verdict, "pass"); self.assertFalse(r.availability_fail)
+        r = C.Result(url="https://a.test/"); r.add("reachable", "fail", "request timed out", "availability")
+        C.apply_vt(r, self.vt(code=503), "https://a.test/"); self.assertTrue(r.availability_fail)   # VT cannot open it either
+
+    def test_vt_cloaking_and_categories(self):
+        r = C.Result(url="https://a.test/", final_url="https://a.test/")
+        C.apply_vt(r, self.vt(code=200, final_url="https://spam.example.net/x", categories={"Forcepoint": "gambling", "X": "business"}), "https://a.test/")
+        self.assertTrue(find(r, "cloaking", "warn")); self.assertTrue(find(r, "categories", "warn"))
+        r = C.Result(url="https://a.test/", final_url="https://www.a.test/")
+        C.apply_vt(r, self.vt(code=200, final_url="https://a.test/home"), "https://a.test/"); self.assertEqual(r.verdict, "pass")
 
     def test_vt_fresh_report_used_and_stale_resubmitted(self):
         import time
         uid = C.VirusTotal.uid("https://x.test/")
-        fresh = {"data": {"attributes": {"last_analysis_date": time.time() - 100, "last_analysis_stats": {"malicious": 0}}}}
-        f = Fake({("GET", f"/urls/{uid}"): (200, fresh)})
-        self.assertEqual(C.VirusTotal("k", f, sleep=lambda s: None).stats("https://x.test/"), {"malicious": 0})
-        stale = {"data": {"attributes": {"last_analysis_date": 1, "last_analysis_stats": {"malicious": 9}}}}
-        f = Fake({("GET", f"/urls/{uid}"): (200, stale), ("POST", "/urls"): (200, {"data": {"id": "A1"}}),
+        attrs = lambda age, mal: {"data": {"attributes": {"last_analysis_date": time.time() - age, "last_analysis_stats": {"malicious": mal},
+                                                           "last_analysis_results": {}, "last_http_response_code": 200, "title": "T"}}}
+        f = Fake({("GET", f"/urls/{uid}"): (200, attrs(100, 0))})
+        rep = C.VirusTotal("k", f, sleep=lambda s: None).report("https://x.test/")
+        self.assertEqual(rep["stats"], {"malicious": 0}); self.assertEqual(rep["code"], 200); self.assertEqual(len(f.calls), 1)
+        f = Fake({("GET", f"/urls/{uid}"): [(200, attrs(10**9, 9)), (200, attrs(5, 0))], ("POST", "/urls"): (200, {"data": {"id": "A1"}}),
                   ("GET", "/analyses/A1"): (200, {"data": {"attributes": {"status": "completed", "stats": {"malicious": 0}}}})})
-        self.assertEqual(C.VirusTotal("k", f, sleep=lambda s: None).stats("https://x.test/"), {"malicious": 0})
+        rep = C.VirusTotal("k", f, sleep=lambda s: None).report("https://x.test/")
+        self.assertEqual(rep["stats"], {"malicious": 0}); self.assertEqual(rep["title"], "T")
+
+    def test_markdown_is_sanitized(self):
+        r = C.Result(url="https://a.test/", title="[click](http://evil) @everyone `x`")
+        r.add("content", "warn", "redirects to @admin | bad", "security")
+        md = C.markdown(r)
+        self.assertNotIn("[click]", md); self.assertNotIn("@everyone", md); self.assertNotIn("@admin", md)
+
+    def test_tls_handshake_is_availability_not_security(self):
+        e = Exception("[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] handshake failure")
+        self.assertNotIn("CERTIFICATE", C.tls_reason(e).upper()); self.assertNotIn(C.tls_reason(e), C.CERT_REASONS)
 
     def test_report_groups_redirects(self):
         import check_all

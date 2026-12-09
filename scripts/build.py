@@ -9,6 +9,7 @@ import argparse, html, json, re, sys
 from pathlib import Path
 from urllib.parse import urlparse
 import yaml
+import formspec
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, TPL = ROOT / "data", ROOT / "templates"
@@ -37,8 +38,11 @@ def norm_url(url):
 def load():
     errors, warnings = [], []
     cats = yaml.safe_load((DATA / "categories.yml").read_text(encoding="utf-8")) or []
-    cat_ids = set()
+    cat_ids, cat_names = set(), set()
     for c in cats:
+        if c.get("name", "").casefold() in cat_names:
+            errors.append(f"categories.yml: duplicate name {c.get('name')!r}")
+        cat_names.add(c.get("name", "").casefold())
         if not SLUG_RE.match(c.get("id", "")):
             errors.append(f"categories.yml: bad id {c.get('id')!r}")
         if c.get("group") not in dict(GROUPS):
@@ -143,6 +147,9 @@ def render_site(cats, tools):
     return page.replace("{{DATA_JSON}}", data).replace("{{ISSUE_URL}}", html.escape(ISSUE_URL)), payload
 
 
+FORM = ROOT / ".github" / "ISSUE_TEMPLATE" / "add-tool.yml"
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
@@ -155,14 +162,20 @@ def main():
             print("error:", e)
         sys.exit(1)
     readme = render_readme(cats, tools)
+    form = formspec.render([c["name"] for c in cats])
     target = ROOT / "README.md"
     if args.check:
         if not target.exists() or target.read_text(encoding="utf-8") != readme:
             print("error: README.md is out of date. Run: python scripts/build.py")
             sys.exit(1)
+        if not FORM.exists() or FORM.read_text(encoding="utf-8") != form:
+            print("error: .github/ISSUE_TEMPLATE/add-tool.yml is out of date. Run: python scripts/build.py")
+            sys.exit(1)
         print(f"ok: {len(tools)} tools valid, README.md up to date")
         return
     target.write_text(readme, encoding="utf-8")
+    FORM.parent.mkdir(parents=True, exist_ok=True)
+    FORM.write_text(form, encoding="utf-8")
     page, payload = render_site(cats, tools)
     site = ROOT / "site"
     site.mkdir(exist_ok=True)

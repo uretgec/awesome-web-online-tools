@@ -3,18 +3,18 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**53 tools in 16 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**51 tools in 16 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
 ## Contents
 
 - [Web Online Tools](#web-online-tools)
-  - [Crontab](#crontab) (3)
+  - [Crontab](#crontab) (2)
   - [Git Download](#git-download) (3)
   - [Json Viewer](#json-viewer) (4)
   - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (3)
+  - [Regexp](#regexp) (2)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (2)
   - [Cron Jobs](#cron-jobs) (1)
@@ -34,7 +34,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
-- [OpenJS Crontab Generator](http://www.openjs.com/scripts/jslibrary/demos/crontab.php) - GUI for creating new crontab entries. 🆓
 
 ### Git Download
 
@@ -61,7 +60,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
-- [RegexPal](https://www.regexpal.com/) - Test JavaScript and PCRE regular expressions online. 🆓
 
 ## Web Online Services
 

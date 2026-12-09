@@ -22,9 +22,9 @@ def run(url, use_gsb=True, use_vt=True, session=None):
         else:
             res.add("safe-browsing", "skip", "GSB_API_KEY not set")
     if use_vt:
-        if vkey and not res.availability_fail:
+        if vkey and not res.dns_fail:  # VT's second opinion matters most when our own visit failed
             try:
-                C.apply_vt(res, C.VirusTotal(vkey, session).stats(res.final_url or url), res.final_url or url)
+                C.apply_vt(res, C.VirusTotal(vkey, session).report(res.final_url or url), res.final_url or url)
             except Exception as e:
                 res.add("virustotal", "info", f"lookup failed ({type(e).__name__})")
         elif not vkey:

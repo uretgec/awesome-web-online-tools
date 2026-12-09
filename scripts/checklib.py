@@ -68,6 +68,10 @@ class Result:
         return any(f.level == "fail" and f.kind == "security" for f in self.findings)
 
     @property
+    def dns_fail(self):
+        return any("does not resolve" in f.message for f in self.findings)
+
+    @property
     def availability_fail(self):
         return any(f.level == "fail" and f.kind == "availability" for f in self.findings)
 
@@ -81,6 +85,9 @@ def registrable(host):
     if len(parts) >= 3 and ".".join(parts[-2:]) in TWO_LEVEL:
         return ".".join(parts[-3:])
     return ".".join(parts[-2:])
+
+
+CERT_REASONS = {"expired", "hostname mismatch", "self-signed", "unknown or incomplete issuer chain"}
 
 
 def tls_reason(err):
@@ -150,7 +157,12 @@ def fetch(session, url, res):
                                 allow_redirects=False, stream=True, timeout=(5, 15))
                 break
             except requests.exceptions.SSLError as e:
-                res.add("tls", "fail", f"TLS certificate could not be verified ({tls_reason(e)})", "security")
+                why = tls_reason(e)
+                cert = why in CERT_REASONS or "CERTIFICATE" in why.upper()
+                if cert:
+                    res.add("tls", "fail", f"TLS certificate could not be verified ({why})", "security")
+                else:
+                    res.add("tls", "fail", f"TLS connection failed ({why})", "availability")
                 return None
             except (requests.exceptions.Timeout, requests.exceptions.ConnectionError) as e:
                 if attempt == 0:
@@ -350,6 +362,19 @@ def apply_gsb(res, matches):
 
 
 # ---------- VirusTotal (public API: 4 req/min, 500/day) ----------
+# Engines whose single verdict we trust enough to raise a warning. One flag from any other engine is
+# shown but does not change the verdict (single-engine hits are often false positives).
+RELIABLE_ENGINES = {"google safebrowsing", "kaspersky", "bitdefender", "eset", "sophos", "avira", "fortinet",
+                    "netcraft", "phishtank", "openphish", "yandex safebrowsing", "spamhaus", "emsisoft"}
+POLICY_CAT_RE = re.compile(r"adult|porn|nudity|gambl|casino|malicious|malware|phishing|scam|fraud|parked|suspicious|spam|warez|piracy", re.I)
+
+
+def md_cell(text, n=200):
+    """Make remote or user supplied text safe for a markdown table cell (no links, mentions, HTML)."""
+    t = re.sub(r"[|`<>\[\]\r\n]", " ", str(text)).replace("@", "(at)")
+    return t[:n]
+
+
 class VirusTotal:
     BASE = "https://www.virustotal.com/api/v3"
     GAP = 15.5
@@ -374,17 +399,24 @@ class VirusTotal:
     def uid(url):
         return base64.urlsafe_b64encode(url.encode()).decode().rstrip("=")
 
-    def stats(self, url):
+    @staticmethod
+    def _shape(a):
+        return {"stats": a.get("last_analysis_stats", {}), "results": a.get("last_analysis_results", {}),
+                "code": a.get("last_http_response_code"), "title": a.get("title") or "",
+                "final_url": a.get("last_final_url") or "", "chain": a.get("redirection_chain") or [],
+                "categories": a.get("categories") or {}, "tags": a.get("tags") or []}
+
+    def report(self, url):
+        """Returns a dict with VT's verdicts and its own view of the page, or None if the scan is still running."""
         uid = self.uid(url)
         r = self._req("GET", f"/urls/{uid}")
-        fresh = False
         if r.status_code == 200:
             a = r.json()["data"]["attributes"]
             if time.time() - a.get("last_analysis_date", 0) < 30 * 86400:
-                return a["last_analysis_stats"]
+                return self._shape(a)
         elif r.status_code != 404:
             r.raise_for_status()
-        # missing or stale: submit for a fresh scan, then poll
+        # missing or stale: submit for a fresh scan, poll, then read the enriched URL report
         r = self._req("POST", "/urls", data={"url": url})
         r.raise_for_status()
         aid = r.json()["data"]["id"]
@@ -393,24 +425,60 @@ class VirusTotal:
             r.raise_for_status()
             a = r.json()["data"]["attributes"]
             if a.get("status") == "completed":
-                return a["stats"]
+                r2 = self._req("GET", f"/urls/{uid}")
+                if r2.status_code == 200:
+                    return self._shape(r2.json()["data"]["attributes"])
+                return {"stats": a.get("stats", {}), "results": a.get("results", {}), "code": None, "title": "",
+                        "final_url": "", "chain": [], "categories": {}, "tags": []}
         return None
 
 
-def apply_vt(res, stats, url):
+def _host_reg(url):
+    return registrable(urlparse(url).hostname or "") if url else ""
+
+
+def apply_vt(res, rep, url):
     link = "https://www.virustotal.com/gui/url/" + hashlib.sha256(url.encode()).hexdigest()
-    if stats is None:
+    if rep is None:
         res.add("virustotal", "info", f"scan still running; see {link}")
         return
+    stats, results = rep.get("stats", {}), rep.get("results") or {}
+    flagged = {n: v.get("category") for n, v in results.items() if v.get("category") in ("malicious", "suspicious")}
     mal, sus = stats.get("malicious", 0), stats.get("suspicious", 0)
     total = sum(stats.get(k, 0) for k in ("harmless", "malicious", "suspicious", "undetected"))
-    msg = f"VirusTotal: {mal} malicious, {sus} suspicious of {total} engines ({link})"
-    if mal >= 3:
-        res.add("virustotal", "fail", msg, "security")
-    elif mal or sus:
-        res.add("virustotal", "warn", msg, "security")
+    names = ", ".join(sorted(flagged)[:5]) + (" and more" if len(flagged) > 5 else "")
+    base = f"VirusTotal: {mal} malicious, {sus} suspicious of {total} engines"
+    google = any(n.lower().replace(" ", "") == "googlesafebrowsing" and c == "malicious" for n, c in flagged.items())
+    reliable = any(n.lower() in RELIABLE_ENGINES for n in flagged)
+    if google or mal >= 3:
+        res.add("virustotal", "fail", f"{base}; flagged by {md_cell(names)} ({link})", "security")
+    elif len(flagged) >= 2 or reliable:
+        res.add("virustotal", "warn", f"{base}; flagged by {md_cell(names)} ({link})", "security")
+    elif flagged:
+        res.add("virustotal", "info", f"{base}; only {md_cell(names)} flags it, often a false positive ({link})")
     else:
-        res.add("virustotal", "pass", msg, "security")
+        res.add("virustotal", "pass", f"{base} ({link})", "security")
+
+    # VirusTotal's own visit is a second vantage point
+    code, title, vfinal = rep.get("code"), rep.get("title") or "", rep.get("final_url") or ""
+    if code:
+        res.add("virustotal-visit", "info", f"VirusTotal's own visit: HTTP {code}" + (f", title: {md_cell(title, 80)}" if title else ""))
+        if isinstance(code, int) and 200 <= code < 300:
+            downgraded = False
+            for f in res.findings:
+                if f.check == "reachable" and f.kind == "availability" and f.level in ("warn", "fail"):
+                    f.level, f.message, downgraded = "info", f"(VirusTotal reached it) {f.message}", True
+            if downgraded:
+                res.add("reachable", "info", "VirusTotal could open the site, so it probably blocks GitHub's network")
+    if vfinal:
+        theirs = _host_reg(vfinal)
+        ours = _host_reg(res.final_url) if res.final_url else _host_reg(res.url)
+        if theirs and ours and theirs != ours:
+            res.add("cloaking", "warn", f"VirusTotal's visit ended on {md_cell(theirs)}, ours on {md_cell(ours)}", "security")
+    cats = sorted({v for v in (rep.get("categories") or {}).values() if isinstance(v, str)})
+    bad = [c for c in cats if POLICY_CAT_RE.search(c)]
+    if bad:
+        res.add("categories", "warn", "security vendors categorise it as: " + md_cell(", ".join(bad), 120), "policy")
 
 
 # ---------- report ----------
@@ -420,20 +488,21 @@ HEAD = {"pass": "✅ PASS", "warn": "⚠️ REVIEW", "fail": "❌ FAIL"}
 
 def markdown(res):
     out = [f"### Automated check: {HEAD[res.verdict]}", ""]
-    line = f"`{res.url}`"
+    line = f"`{md_cell(res.url)}`"
     if res.final_url and res.final_url != res.url:
-        line += f" → `{res.final_url}`"
+        line += f" → `{md_cell(res.final_url)}`"
     if res.status:
         line += f" · HTTP {res.status}"
     out.append(line)
     if res.title:
-        out.append(f"\nPage title: **{res.title}**")
+        out.append(f"\nPage title: `{md_cell(res.title, 120)}`")
     if res.suggested_url:
-        out.append(f"\nSuggested URL: `{res.suggested_url}`")
+        out.append(f"\nSuggested URL: `{md_cell(res.suggested_url)}`")
     out += ["", "| | Check | Result |", "|---|---|---|"]
     for f in res.findings:
-        out.append(f"| {ICON[f.level]} | {f.check} | {f.message.replace('|', '/')} |")
+        msg = re.sub(r"[|\r\n]", " ", f.message).replace("@", "(at)")
+        out.append(f"| {ICON[f.level]} | {f.check} | {msg} |")
     out += ["", "_Automated checks reduce risk but do not guarantee a site is safe. A maintainer reviews every submission._"]
-    if any(f.check == "safe-browsing" and f.level == "fail" for f in res.findings):
+    if any(f.check == "virustotal" and "Google Safebrowsing" in f.message for f in res.findings):
         out.append("_Advisory provided by Google._")
     return "\n".join(out) + "\n"

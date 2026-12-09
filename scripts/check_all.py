@@ -129,12 +129,13 @@ def main():
     vt_done = set()
     if vkey and not a.no_vt:
         vt = C.VirusTotal(vkey, session)
-        queue = sorted((i for i, r in results.items() if not r.availability_fail),
-                       key=lambda i: old.get(i, {}).get("vt_checked", ""))[:a.vt_limit]
+        # tools whose own check had trouble go first (VT's visit is a second opinion), then the stalest
+        queue = sorted((i for i, r in results.items() if not r.dns_fail),
+                       key=lambda i: (0 if results[i].verdict != "pass" else 1, old.get(i, {}).get("vt_checked", "")))[:a.vt_limit]
         for i in queue:
             r = results[i]
             try:
-                C.apply_vt(r, vt.stats(r.final_url or r.url), r.final_url or r.url)
+                C.apply_vt(r, vt.report(r.final_url or r.url), r.final_url or r.url)
                 vt_done.add(i)
             except Exception as e:
                 print(f"VirusTotal failed for {i} ({type(e).__name__}); stopping VT for this run")

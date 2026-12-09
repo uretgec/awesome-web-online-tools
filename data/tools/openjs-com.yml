@@ -3,6 +3,8 @@ url: http://www.openjs.com/scripts/jslibrary/demos/crontab.php
 category: crontab
 description: "GUI for creating new crontab entries."
 pricing: free        # free | freemium
-status: active      # active | archived
+status: archived    # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
+archived_at: '2026-12-08'
+archived_reason: "unresolved obfuscated-script warning; old demo page, several alternatives listed"
