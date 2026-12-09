@@ -5,7 +5,7 @@ Usage:
   python scripts/build.py            # validate, write README.md and site/
   python scripts/build.py --check    # validate only; fail if README.md is stale
 """
-import argparse, html, json, re, sys
+import argparse, datetime, html, json, re, sys
 from pathlib import Path
 from urllib.parse import urlparse
 import yaml
@@ -17,6 +17,7 @@ ISSUE_URL = "https://github.com/uretgec/awesome-web-online-tools/issues/new?temp
 GROUPS = [("tools", "Web Online Tools"), ("services", "Web Online Services")]
 PRICING = {"free": "🆓", "freemium": "💰"}
 STATUSES = {"active", "archived"}
+ACCEPTABLE = {"content", "redirects", "changed", "cloaking", "categories", "virustotal", "https", "domain"}
 REQUIRED = ["name", "url", "category", "description", "pricing", "status", "added_at", "submitted_by"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 
@@ -86,6 +87,9 @@ def load():
             errors.append(f"{where}: description longer than 160 chars")
         if "\n" in t["description"]:
             errors.append(f"{where}: description must be one line")
+        acc = t.get("accepted_warnings", [])
+        if not isinstance(acc, list) or not set(acc) <= ACCEPTABLE:
+            errors.append(f"{where}: accepted_warnings must be a list of {sorted(ACCEPTABLE)}")
         if t.get("repo") and urlparse(str(t["repo"])).scheme != "https":
             errors.append(f"{where}: repo must be an https URL")
         tools.append(t)
@@ -144,7 +148,8 @@ def render_site(cats, tools):
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     page = (TPL / "index.html.tpl").read_text(encoding="utf-8")
-    return page.replace("{{DATA_JSON}}", data).replace("{{ISSUE_URL}}", html.escape(ISSUE_URL)), payload
+    page = page.replace("{{DATA_JSON}}", data).replace("{{ISSUE_URL}}", html.escape(ISSUE_URL))
+    return page.replace("{{UPDATED}}", datetime.date.today().isoformat()), payload
 
 
 FORM = ROOT / ".github" / "ISSUE_TEMPLATE" / "add-tool.yml"
@@ -182,6 +187,7 @@ def main():
     (site / "index.html").write_text(page, encoding="utf-8")
     (site / "tools.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (site / ".nojekyll").write_text("")
+    (site / "robots.txt").write_text("User-agent: *\nAllow: /\n")
     print(f"built README.md and site/ ({len(payload['tools'])} tools, {len(payload['categories'])} categories)")
 
 
