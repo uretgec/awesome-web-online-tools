@@ -29,6 +29,7 @@ body:
   attributes:
     label: Category
     options:
+    - 3D Printer File Generator
     - Avatar Generator
     - Cron Jobs
     - Crontab
