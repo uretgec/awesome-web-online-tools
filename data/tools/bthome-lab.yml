@@ -1,0 +1,10 @@
+name: "BTHome Lab"
+url: https://uretgec.github.io/bthome-lab/
+category: education-tools
+description: "Educational BTHome v2 BLE advertisement generator & decoder — build, encrypt (AES-CCM) and inspect full BLE packets byte-by-byte in your browser."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/uretgec/bthome-lab
+status: active      # active | archived
+added_at: '2026-12-09'
+submitted_by: uretgec
