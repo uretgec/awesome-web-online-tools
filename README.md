@@ -3,13 +3,14 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**52 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**53 tools in 18 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
 ## Contents
 
 - [Web Online Tools](#web-online-tools)
+  - [3D Printer File Generator](#3d-printer-file-generator) (1)
   - [Crontab](#crontab) (2)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
@@ -30,6 +31,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Virus Check](#virus-check) (1)
 
 ## Web Online Tools
+
+### 3D Printer File Generator
+
+- [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
 
 ### Crontab
 

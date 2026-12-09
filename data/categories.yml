@@ -71,3 +71,7 @@
 - id: education-tools
   name: "Education Tools"
   group: tools
+
+- id: 3d-printer-file-generator
+  name: "3D Printer File Generator"
+  group: tools
