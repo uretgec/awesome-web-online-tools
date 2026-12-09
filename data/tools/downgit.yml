@@ -1,0 +1,9 @@
+name: "DownGit"
+url: https://minhaskamal.github.io/DownGit/#/home
+category: git-download
+description: "Download or create a download link for any public GitHub directory or file."
+pricing: free        # free | freemium
+repo: https://github.com/MinhasKamal/DownGit      # optional, open source repository
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

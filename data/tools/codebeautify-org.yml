@@ -1,0 +1,8 @@
+name: "Code Beautify JSON Viewer"
+url: https://codebeautify.org/jsonviewer
+category: json-viewer
+description: "Online JSON viewer, beautifier, formatter, minifier and converter."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

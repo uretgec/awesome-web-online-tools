@@ -1,0 +1,8 @@
+name: "CodePen"
+url: https://codepen.io/pen/
+category: online-editor
+description: "Front-end playground for HTML, CSS and JavaScript."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

@@ -1,0 +1,8 @@
+name: "SQL Fiddle"
+url: https://sqlfiddle.com/
+category: online-editor
+description: "Test and share database problems and their solutions online."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

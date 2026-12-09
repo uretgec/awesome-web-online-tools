@@ -1,0 +1,9 @@
+name: "GitZip"
+url: https://kinolien.github.io/gitzip/
+category: git-download
+description: "Download a sub-folder of a GitHub repository as a zip."
+pricing: free        # free | freemium
+repo: https://github.com/KinoLien/gitzip      # optional, open source repository
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

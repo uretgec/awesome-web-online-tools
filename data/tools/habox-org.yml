@@ -1,0 +1,10 @@
+name: "Habox Avatar Generator"
+url: http://labs.habox.org/generator-avatar
+category: avatar-generator
+description: "Free online avatar generator."
+pricing: free        # free | freemium
+status: archived    # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "only available over plain http, no https"

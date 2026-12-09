@@ -1,0 +1,11 @@
+name: "Adorable Avatars"
+url: http://avatars.adorable.io/
+category: avatar-generator
+description: "Avatar placeholder service for web developers and designers."
+pricing: free        # free | freemium
+featured: true
+status: archived    # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "domain no longer resolves (service shut down)"

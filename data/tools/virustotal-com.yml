@@ -1,0 +1,9 @@
+name: "VirusTotal"
+url: https://www.virustotal.com/
+category: virus-check
+description: "Analyze suspicious files and URLs for viruses, worms and trojans."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

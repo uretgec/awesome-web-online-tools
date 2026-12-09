@@ -1,0 +1,8 @@
+name: "Pixilart"
+url: https://www.pixilart.com/draw
+category: sketch-photoshop-alternatives
+description: "Online pixel art tool for sprites and animated GIFs."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

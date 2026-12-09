@@ -1,0 +1,9 @@
+name: "JSON Generator"
+url: https://next.json-generator.com/
+category: json-generators
+description: "Generate JSON data from a template and request it over ajax."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

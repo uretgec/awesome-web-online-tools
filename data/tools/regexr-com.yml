@@ -1,0 +1,9 @@
+name: "RegExr"
+url: https://regexr.com/
+category: regexp
+description: "Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE)."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
