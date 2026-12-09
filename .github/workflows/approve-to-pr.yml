@@ -42,17 +42,17 @@ jobs:
       - name: Open the pull request
         env:
           GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
           ISSUE_NUMBER: ${{ github.event.issue.number }}
           BASE: ${{ github.event.repository.default_branch }}
         run: |
           id=$(cat id.txt)
           branch="add-tool/$id"
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git checkout -b "$branch"
-          git add data README.md .github/ISSUE_TEMPLATE/add-tool.yml
-          git commit -m "Add tool: $id (#$ISSUE_NUMBER)"
-          git push origin "$branch"
+          # The branch starts at the current commit (nothing new to sign). The change itself is committed through
+          # the GraphQL API, so GitHub signs it and repositories that require verified signatures accept it.
+          git push origin "HEAD:refs/heads/$branch"
+          python scripts/signed_commit.py --repo "$REPO" --branch "$branch" \
+            --message "Add tool: $id (#$ISSUE_NUMBER)" --paths data README.md .github/ISSUE_TEMPLATE
           gh pr create --title "Add tool: $id" --body-file pr.md --base "$BASE" --head "$branch"
       - name: Tell the maintainer if it failed
         if: failure()
