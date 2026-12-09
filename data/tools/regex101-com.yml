@@ -1,0 +1,8 @@
+name: "regex101"
+url: https://regex101.com/
+category: regexp
+description: "Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

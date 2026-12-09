@@ -1,0 +1,8 @@
+name: "JSON to Table"
+url: https://json-to-table.com/
+category: json-viewer
+description: "Convert JSON data to a table."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

@@ -1,0 +1,8 @@
+name: "Google Public DNS"
+url: https://dns.google/
+category: dns-check
+description: "Google Public DNS lookup."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

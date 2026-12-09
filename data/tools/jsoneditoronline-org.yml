@@ -1,0 +1,9 @@
+name: "JSON Editor Online"
+url: https://jsoneditoronline.org/
+category: json-viewer
+description: "View, edit and format JSON side by side in a tree view and a code editor."
+pricing: freemium        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

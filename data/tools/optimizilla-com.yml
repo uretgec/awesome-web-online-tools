@@ -1,0 +1,8 @@
+name: "Optimizilla"
+url: http://optimizilla.com/
+category: image-optimizer
+description: "Shrink JPEG and PNG images with lossy compression while keeping quality."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

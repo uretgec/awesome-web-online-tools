@@ -1,0 +1,22 @@
+name: Validate
+
+# Runs on pull requests. No secrets are used, so it is safe for pull requests from forks.
+on:
+  pull_request:
+    paths: ["data/**", "scripts/**", "templates/**", "tests/**", "README.md", ".github/ISSUE_TEMPLATE/**"]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/build.py --check
+      - run: python -m unittest discover -s tests

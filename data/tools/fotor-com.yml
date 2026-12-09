@@ -1,0 +1,8 @@
+name: "Fotor"
+url: https://www.fotor.com/photo-editor-app/
+category: sketch-photoshop-alternatives
+description: "Online photo editor and graphic design tool."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

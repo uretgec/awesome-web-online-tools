@@ -1,0 +1,31 @@
+name: Report a broken or unsafe tool
+description: A listed tool is down, redirects somewhere strange, or looks unsafe
+title: "[Broken] "
+labels: ["broken-report"]
+body:
+  - type: input
+    id: tool
+    attributes:
+      label: Tool name or URL
+      placeholder: TinyPNG
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - The site is down or not loading
+        - It redirects somewhere unrelated, it looks hijacked
+        - My browser shows a security warning
+        - It is no longer free
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything that helps us reproduce it. Please do not paste links to harmful pages.
+    validations:
+      required: false

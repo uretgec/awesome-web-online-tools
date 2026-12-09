@@ -1,0 +1,8 @@
+name: "Compressor.io"
+url: https://compressor.io/compress
+category: image-optimizer
+description: "Compress and optimize images with up to 90% size reduction."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

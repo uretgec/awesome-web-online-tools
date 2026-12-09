@@ -1,0 +1,8 @@
+name: "AWW App"
+url: https://awwapp.com
+category: sketch-photoshop-alternatives
+description: "Collaborative online whiteboard for sketches and ideas."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

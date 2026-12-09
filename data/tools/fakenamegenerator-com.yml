@@ -1,0 +1,9 @@
+name: "Fake Name Generator"
+url: https://www.fakenamegenerator.com/
+category: fake-data-generators
+description: "Generate a complete fake identity for testing and mockups."
+pricing: freemium        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

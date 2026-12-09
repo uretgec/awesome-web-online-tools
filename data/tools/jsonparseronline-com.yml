@@ -1,0 +1,10 @@
+name: "JSON Parser Online"
+url: http://jsonparseronline.com/
+category: json-viewer
+description: "Parse a JSON string into a readable, colorful tree view."
+pricing: free        # free | freemium
+status: archived    # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
+archived_at: '2026-11-30'
+archived_reason: "domain now redirects to an unrelated site (royalclub8.net); looks taken over"

@@ -1,0 +1,8 @@
+name: "JSON Generator (Pykaso)"
+url: https://jsongen.pykaso.net/
+category: json-generators
+description: "Sample data generator."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

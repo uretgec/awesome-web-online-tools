@@ -1,0 +1,8 @@
+name: "cron-job.org"
+url: https://cron-job.org/en/
+category: cron-jobs
+description: "Free cron jobs, from every minute to once a year."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

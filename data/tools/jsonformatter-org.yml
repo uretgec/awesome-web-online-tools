@@ -1,0 +1,8 @@
+name: "JSON Formatter"
+url: https://jsonformatter.org/json-editor
+category: json-viewer
+description: "Edit, validate and format JSON from text, files or URLs."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

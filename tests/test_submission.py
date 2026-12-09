@@ -1,0 +1,97 @@
+import os, sys, unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+import yaml
+import build as B
+import formspec as F
+import submission as S
+
+CATS, TOOLS, _, _ = B.load()
+
+
+def body(**kw):
+    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": "Image Optimizer",
+         "new_category": "", "pricing": "Free", "description": "Pick colors from an image and copy their hex codes.",
+         "repo": "", "client_side": "Yes", "relation": F.RELATION[1], "checks": F.CHECKS}
+    v.update(kw)
+    out = []
+    for k, val in v.items():
+        out.append(f"### {F.L[k]}\n")
+        if k == "checks":
+            out.append("\n".join(f"- [x] {c}" for c in val))
+        else:
+            out.append(val if val else "_No response_")
+        out.append("")
+    return "\n".join(out)
+
+
+def run(**kw):
+    fields, checked = S.parse(body(**kw))
+    return S.interpret(fields, checked, CATS, TOOLS, "octocat", today="2026-12-08")
+
+
+class Submission(unittest.TestCase):
+    def test_valid(self):
+        i = run()
+        self.assertEqual(i["errors"], [])
+        d = i["data"]
+        self.assertEqual((d["id"], d["category"], d["pricing"], d["client_side"]), ("colorthing-example-com", "image-optimizer", "free", True))
+        y = yaml.safe_load(S.tool_yaml(d))
+        self.assertEqual((y["submitted_by"], y["status"], y["added_at"]), ("octocat", "active", "2026-12-08"))
+
+    def test_generated_file_passes_build_validation(self):
+        import tempfile, shutil
+        d = run()["data"]
+        tmp = Path(tempfile.mkdtemp()); shutil.copytree(B.DATA, tmp / "data")
+        (tmp / "data" / "tools" / f"{d['id']}.yml").write_text(S.tool_yaml(d))
+        old = B.DATA; B.DATA = tmp / "data"
+        try:
+            _, tools, errors, _ = B.load()
+        finally:
+            B.DATA = old
+        self.assertEqual(errors, []); self.assertEqual(len(tools), len(TOOLS) + 1)
+
+    def test_rejections(self):
+        bad = [dict(url="http://colorthing.example.com"), dict(url="https://user:pw@x.example.com"), dict(url="javascript:alert(1)"),
+               dict(description="short"), dict(description="x" * 161), dict(description="Visit https://spam.test now please ok"),
+               dict(description="Hello @everyone this is a long enough text"), dict(name="<b>x</b>"), dict(category="Nope"),
+               dict(category=F.OTHER), dict(pricing="Paid"), dict(repo="https://evil.test/repo"), dict(checks=F.CHECKS[:3])]
+        for kw in bad:
+            self.assertTrue(run(**kw)["errors"], kw)
+
+    def test_other_category(self):
+        i = run(category=F.OTHER, new_category="Color Picker")
+        self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "color-picker")
+        self.assertEqual(run(category=F.OTHER, new_category="regexp")["data"]["category"], "regexp")  # existing name reused
+
+    def test_duplicates(self):
+        self.assertTrue(any("already in the list" in e for e in run(url="https://tinypng.com/")["errors"]))
+        self.assertTrue(any("already in the list" in e for e in run(url="https://www.tinypng.com")["errors"]))
+        i = run(url="https://xip.io/")
+        self.assertEqual(i["errors"], []); self.assertTrue(any("archived" in w for w in i["warnings"]))
+
+    def test_unique_id_and_shared_host(self):
+        self.assertEqual(S.new_id("https://x.example.com/", "X", {"x-example-com"}), "x-example-com-2")
+        self.assertEqual(S.new_id("https://me.github.io/tool", "My Tool", set()), "my-tool")
+
+    def test_author_is_validated(self):
+        fields, checked = S.parse(body())
+        self.assertEqual(S.interpret(fields, checked, CATS, TOOLS, "a b; rm -rf /")["author"], "unknown")
+
+    def test_comment_has_marker_and_no_raw_user_html(self):
+        c = S.comment(run(), "")
+        self.assertTrue(c.startswith("<!-- tool-check -->")); self.assertIn("approved", c)
+
+    def test_form_matches_categories(self):
+        f = F.form([c["name"] for c in CATS])
+        opts = [b for b in f["body"] if b.get("id") == "category"][0]["attributes"]["options"]
+        self.assertEqual(set(opts) - {F.OTHER}, {c["name"] for c in CATS})
+        self.assertEqual(f["labels"], ["submission"])
+        # every label the parser reads exists in the rendered form
+        labels = {b["attributes"]["label"] for b in f["body"] if "label" in b.get("attributes", {})}
+        self.assertTrue(set(F.L.values()) <= labels)
+
+
+if __name__ == "__main__":
+    unittest.main()

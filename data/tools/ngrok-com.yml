@@ -1,0 +1,8 @@
+name: "ngrok"
+url: https://ngrok.com/
+category: localhost-tunneling
+description: "Secure tunnels to localhost for webhook development and debugging."
+pricing: freemium        # free | freemium
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

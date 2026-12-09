@@ -1,0 +1,10 @@
+name: "RegexPal"
+url: https://www.regexpal.com/
+category: regexp
+description: "Test JavaScript and PCRE regular expressions online."
+pricing: free        # free | freemium
+status: archived    # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy
+archived_at: '2026-12-08'
+archived_reason: "TLS handshake fails with modern clients (SSLV3_ALERT_HANDSHAKE_FAILURE) in repeated checks"

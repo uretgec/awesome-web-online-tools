@@ -1,0 +1,235 @@
+#!/usr/bin/env python3
+"""Handle "Add a tool" issue submissions.
+
+  python scripts/submission.py check --body-file body.md --out comment.md   # validate + safety check, writes a comment
+  python scripts/submission.py build --body-file body.md --issue 12 ...     # write data files for the pull request
+
+The issue body is untrusted text: it is parsed with fixed rules, every value is validated, and nothing from it
+is ever placed in a shell command. Env: ISSUE_AUTHOR (GitHub login), GSB_API_KEY, VT_API_KEY.
+"""
+import argparse, json, os, re, sys
+from datetime import date
+from pathlib import Path
+from urllib.parse import urlparse
+
+import yaml
+import build as B
+import checklib as C
+import formspec as F
+
+BAD_CHARS = re.compile(r"[<>@\[\]`\x00-\x1f]")
+REPO_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org"}
+MARKER = "<!-- tool-check -->"
+
+
+def slug(s):
+    return re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", s.lower())).strip("-")
+
+
+def parse(body):
+    """GitHub issue forms render as '### Label' followed by the answer."""
+    sections, cur, buf = {}, None, []
+    for line in body.replace("\r\n", "\n").split("\n"):
+        if line.startswith("### "):
+            if cur is not None:
+                sections[cur] = "\n".join(buf).strip()
+            cur, buf = line[4:].strip(), []
+        elif cur is not None:
+            buf.append(line)
+    if cur is not None:
+        sections[cur] = "\n".join(buf).strip()
+    for k, v in sections.items():
+        if v in ("_No response_", "None"):
+            sections[k] = ""
+    checked = {m.group(1).strip() for m in re.finditer(r"^- \[[xX]\] (.+)$", sections.get(F.L["checks"], ""), re.M)}
+    return sections, checked
+
+
+def new_id(url, name, taken):
+    host = (urlparse(url).hostname or "").removeprefix("www.")
+    base = slug(name) if C.registrable(host) in C.SHARED_HOSTS else slug(host)
+    base = base or slug(name) or "tool"
+    cand, n = base, 2
+    while cand in taken:
+        cand, n = f"{base}-{n}", n + 1
+    return cand
+
+
+def interpret(fields, checked, cats, tools, author, today=None):
+    errors, warnings = [], []
+    g = lambda k: fields.get(F.L[k], "").strip()
+    today = today or date.today().isoformat()
+
+    name = g("name")
+    if not 2 <= len(name) <= 60 or "\n" in name or BAD_CHARS.search(name):
+        errors.append("Tool name must be 2-60 characters on one line, without < > @ [ ] or backticks.")
+
+    url = g("url")
+    p = urlparse(url)
+    if p.scheme == "http":
+        errors.append("URL must start with https:// (http-only sites are not accepted).")
+    elif not (p.scheme == "https" and p.hostname and "." in p.hostname and not p.username and not p.password
+              and not re.search(r"\s", url) and len(url) <= 200):
+        errors.append("URL is not valid. Use a full link such as https://example.com/tool")
+
+    names = {c["name"]: c["id"] for c in cats}
+    cat_name, cat_id, new_cat = g("category"), None, None
+    if cat_name == F.OTHER:
+        sug = g("new_category")
+        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 &/.\-]{1,38}[A-Za-z0-9]", sug) and slug(sug):
+            existing = {c["name"].casefold(): c["id"] for c in cats}
+            if sug.casefold() in existing:
+                cat_id = existing[sug.casefold()]
+            else:
+                cat_id = slug(sug)
+                new_cat = {"id": cat_id, "name": sug, "group": "tools"}
+                if cat_id in {c["id"] for c in cats}:
+                    errors.append("That category name is too close to an existing one. Please pick the existing category.")
+        else:
+            errors.append("You chose Other: please suggest a category name (3-40 letters, digits, spaces).")
+    elif cat_name in names:
+        cat_id = names[cat_name]
+    else:
+        errors.append("Please choose a category from the list.")
+
+    pricing = F.PRICING.get(g("pricing"))
+    if not pricing:
+        errors.append("Please choose Free or Freemium.")
+
+    desc = g("description")
+    if not 15 <= len(desc) <= 160 or "\n" in desc or BAD_CHARS.search(desc) or re.search(r"https?://|www\.", desc, re.I):
+        errors.append("Description must be 15-160 characters on one line, with no links and no < > @ [ ] or backticks.")
+
+    repo = g("repo")
+    if repo:
+        rp = urlparse(repo)
+        if not (rp.scheme == "https" and rp.hostname in REPO_HOSTS and not re.search(r"\s", repo) and len(repo) <= 200):
+            errors.append("Repository must be an https link on GitHub, GitLab, Codeberg or Bitbucket.")
+
+    relation = g("relation")
+    if relation not in F.RELATION:
+        errors.append("Please say how you are related to the tool.")
+    if not all(c in checked for c in F.CHECKS):
+        errors.append("Please tick every box in the checklist.")
+
+    author = author if re.fullmatch(r"[A-Za-z0-9-]{1,39}", author or "") else "unknown"
+
+    if not errors or p.scheme == "https":
+        host, full = B.norm_url(url) if p.hostname else ("", "")
+        for t in tools:
+            th, tf = B.norm_url(t["url"])
+            if full and tf == full:
+                if t["status"] == "active":
+                    errors.append(f"This tool is already in the list (`{t['id']}`).")
+                else:
+                    warnings.append(f"This URL was archived before (`{t['id']}`): {t.get('archived_reason', 'no reason recorded')}")
+            elif host and th == host and t["status"] == "active":
+                warnings.append(f"Same website as `{t['id']}`; a maintainer will check it is a different tool.")
+
+    data = None
+    if not errors:
+        data = {"name": name, "url": url, "category": cat_id, "description": desc, "pricing": pricing,
+                "status": "active", "added_at": today, "submitted_by": author}
+        if repo:
+            data["repo"] = repo
+        cs = F.CLIENT.get(g("client_side"))
+        if cs is not None:
+            data["client_side"] = cs
+        data["id"] = new_id(url, name, {t["id"] for t in tools})
+    return {"data": data, "errors": errors, "warnings": warnings, "new_category": new_cat,
+            "maker": relation == F.RELATION[0], "author": author, "url_ok": p.scheme == "https" and bool(p.hostname)}
+
+
+def tool_yaml(d):
+    L = [f"name: {json.dumps(d['name'], ensure_ascii=False)}", f"url: {d['url']}", f"category: {d['category']}",
+         f"description: {json.dumps(d['description'], ensure_ascii=False)}", f"pricing: {d['pricing']}        # free | freemium"]
+    if "client_side" in d:
+        L.append(f"client_side: {'true' if d['client_side'] else 'false'}")
+    if d.get("repo"):
+        L.append(f"repo: {d['repo']}")
+    L += ["status: active      # active | archived", f"added_at: '{d['added_at']}'", f"submitted_by: {d['submitted_by']}"]
+    return "\n".join(L) + "\n"
+
+
+def code(s):
+    return "`" + str(s).replace("`", "'").replace("\n", " ")[:200] + "`"
+
+
+def comment(info, safety_md):
+    out = [MARKER, "## Submission check", ""]
+    d = info["data"]
+    if info["errors"]:
+        out += ["### ❌ Please fix these first (edit the issue, the check runs again automatically)", ""]
+        out += [f"- {e}" for e in info["errors"]] + [""]
+    if info["warnings"]:
+        out += ["### ⚠️ For the maintainer", ""] + [f"- {w}" for w in info["warnings"]] + [""]
+    out += [safety_md if safety_md else "_The safety check was skipped because of the problems above._", ""]
+    if d:
+        out += ["### Next step", "",
+                "A maintainer reviews this report and the site itself. Adding the label `approved` opens a pull request "
+                "with the data file below; nothing is published before that pull request is merged.", ""]
+        if info["maker"]:
+            out += ["_The submitter says they own or built this tool._", ""]
+        if info["new_category"]:
+            out += [f"_A new category {code(info['new_category']['name'])} will be created (group to be confirmed in the pull request)._", ""]
+        out += ["<details><summary>Data file that will be added</summary>", "", "```yaml", tool_yaml(d).rstrip(), "```", "", "</details>"]
+    return "\n".join(out) + "\n"
+
+
+def load_all():
+    cats, tools, errors, _ = B.load()
+    if errors:
+        sys.exit("data/ is invalid, fix it first:\n" + "\n".join(errors))
+    return cats, tools
+
+
+def cmd_check(a):
+    import check_tool
+    cats, tools = load_all()
+    fields, checked = parse(Path(a.body_file).read_text(encoding="utf-8"))
+    info = interpret(fields, checked, cats, tools, os.environ.get("ISSUE_AUTHOR", ""))
+    safety = ""
+    if info["url_ok"] and not any("already in the list" in e for e in info["errors"]):
+        url = fields.get(F.L["url"], "").strip()
+        safety = C.markdown(check_tool.run(url, use_gsb=True, use_vt=True))
+    Path(a.out).write_text(comment(info, safety), encoding="utf-8")
+    print(f"errors: {len(info['errors'])}, warnings: {len(info['warnings'])}")
+
+
+def cmd_build(a):
+    cats, tools = load_all()
+    fields, checked = parse(Path(a.body_file).read_text(encoding="utf-8"))
+    info = interpret(fields, checked, cats, tools, os.environ.get("ISSUE_AUTHOR", ""))
+    if info["errors"]:
+        sys.exit("cannot build, problems: " + "; ".join(info["errors"]))
+    d = info["data"]
+    target = B.DATA / "tools" / f"{d['id']}.yml"
+    if target.exists():
+        sys.exit(f"{target.name} already exists")
+    target.write_text(tool_yaml(d), encoding="utf-8")
+    todo = ["- [ ] I opened the site and it matches the description",
+            "- [ ] The core features really work without payment or account"]
+    nc = info["new_category"]
+    if nc:
+        with open(B.DATA / "categories.yml", "a", encoding="utf-8") as f:
+            f.write(f"\n- id: {nc['id']}\n  name: {json.dumps(nc['name'], ensure_ascii=False)}\n  group: tools\n")
+        todo.append(f"- [ ] New category `{nc['id']}`: confirm its group (`tools` or `services`) in `data/categories.yml`")
+    pr = [f"Closes #{a.issue}", "", f"Tool: {code(d['name'])} ({code(d['url'])})", f"Submitted by @{info['author']}"
+          + (" (says they own or built it)" if info["maker"] else ""), "", "Checklist for the maintainer:"] + todo
+    Path(a.pr_body).write_text("\n".join(pr) + "\n", encoding="utf-8")
+    Path(a.id_file).write_text(d["id"], encoding="utf-8")
+    print(f"created data/tools/{d['id']}.yml")
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    sub = ap.add_subparsers(dest="cmd", required=True)
+    c = sub.add_parser("check"); c.add_argument("--body-file", required=True); c.add_argument("--out", required=True)
+    b = sub.add_parser("build"); b.add_argument("--body-file", required=True); b.add_argument("--issue", required=True)
+    b.add_argument("--pr-body", required=True); b.add_argument("--id-file", required=True)
+    a = ap.parse_args()
+    {"check": cmd_check, "build": cmd_build}[a.cmd](a)
+
+
+if __name__ == "__main__":
+    main()

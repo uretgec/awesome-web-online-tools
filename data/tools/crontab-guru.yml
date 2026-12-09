@@ -1,0 +1,9 @@
+name: "Crontab Guru"
+url: https://crontab.guru/
+category: crontab
+description: "Easy editor for crontab schedules with plain-English explanations."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

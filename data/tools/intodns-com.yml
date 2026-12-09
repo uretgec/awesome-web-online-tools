@@ -1,0 +1,9 @@
+name: "intoDNS"
+url: https://intodns.com/
+category: dns-check
+description: "Check the health and configuration of DNS and mail servers."
+pricing: free        # free | freemium
+featured: true
+status: active      # active | archived
+added_at: '2018-03-01'
+submitted_by: legacy

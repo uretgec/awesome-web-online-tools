@@ -1,0 +1,117 @@
+# GENERATED FILE. Do not edit by hand. Edit scripts/formspec.py or data/categories.yml, then run: python scripts/build.py
+name: Add a tool
+description: Suggest a free online tool for the list
+title: '[Add tool] '
+labels:
+- submission
+body:
+- type: markdown
+  attributes:
+    value: Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically.
+- type: input
+  id: name
+  attributes:
+    label: Tool name
+    description: The tool's own name.
+    placeholder: TinyPNG
+  validations:
+    required: true
+- type: input
+  id: url
+  attributes:
+    label: URL
+    description: Direct link to the tool. Must start with https://
+    placeholder: https://example.com/tool
+  validations:
+    required: true
+- type: dropdown
+  id: category
+  attributes:
+    label: Category
+    options:
+    - Avatar Generator
+    - Cron Jobs
+    - Crontab
+    - Dns Check
+    - Fake Data Generators
+    - Fake Email Service
+    - Font Generator
+    - Git Download
+    - Image Optimizer
+    - Json Generators
+    - Json Viewer
+    - Localhost Tunneling
+    - Online Editor
+    - Online IDE - Online Compiler
+    - Online Sketch&Photoshop Alternatives
+    - Regexp
+    - Virus Check
+    - Other (suggest a new category below)
+  validations:
+    required: true
+- type: input
+  id: new_category
+  attributes:
+    label: New category suggestion
+    description: 'Only if you picked Other. A short name, for example: Color Picker.'
+    placeholder: Color Picker
+  validations:
+    required: false
+- type: dropdown
+  id: pricing
+  attributes:
+    label: Pricing
+    options:
+    - Free
+    - Freemium (core features free, extras paid)
+  validations:
+    required: true
+- type: input
+  id: description
+  attributes:
+    label: Description
+    description: One sentence in English, max 160 characters, no links.
+    placeholder: Compress PNG and JPEG images without visible quality loss.
+  validations:
+    required: true
+- type: input
+  id: repo
+  attributes:
+    label: Open source repository
+    description: Link to the source code if the tool is open source (GitHub, GitLab, Codeberg or Bitbucket).
+    placeholder: https://github.com/owner/repo
+  validations:
+    required: false
+- type: dropdown
+  id: client_side
+  attributes:
+    label: Processes data in the browser only?
+    description: Does your input stay in your browser?
+    options:
+    - 'Yes'
+    - 'No'
+    - Not sure
+  validations:
+    required: false
+- type: dropdown
+  id: relation
+  attributes:
+    label: Your relation to the tool
+    options:
+    - I am the maker or owner of this tool
+    - I am a user, not affiliated with it
+  validations:
+    required: true
+- type: checkboxes
+  id: checks
+  attributes:
+    label: Checklist
+    options:
+    - label: The core features work without paying and without creating an account
+      required: true
+    - label: The site works over HTTPS and does not force a download or install
+      required: true
+    - label: The site has no adult, gambling or other illegal content
+      required: true
+    - label: I searched the list and this tool is not already in it
+      required: true
