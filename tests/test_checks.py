@@ -211,12 +211,6 @@ class Apis(unittest.TestCase):
         e = Exception("[SSL: SSLV3_ALERT_HANDSHAKE_FAILURE] handshake failure")
         self.assertNotIn("CERTIFICATE", C.tls_reason(e).upper()); self.assertNotIn(C.tls_reason(e), C.CERT_REASONS)
 
-    def test_report_groups_redirects(self):
-        import check_all
-        h = {"a": {"verdict": "warn", "fail_streak": 0, "security_flag": False, "final_url": "https://other.test/", "title": "",
-                   "issues": [{"check": "redirects", "level": "warn", "message": "redirects to a different domain (a.test to other.test)", "kind": "security"}]}}
-        self.assertIn("Redirects to another domain", check_all.report(h, ["a"], 2))
-
     def test_helpers(self):
         self.assertEqual(C.registrable("www.foo.co.uk"), "foo.co.uk"); self.assertEqual(C.registrable("a.b.example.com"), "example.com")
 

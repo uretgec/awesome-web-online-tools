@@ -1,14 +1,14 @@
 #!/usr/bin/env python3
-"""Re-check every active tool and update data/health.json.
+"""Re-check every active tool and keep data/health.json up to date (used by the weekly workflow).
 
-  python scripts/check_all.py --report report.md
+  python scripts/check_all.py --health health.json --report report.md --status status.json
 
-- Network and content checks run for every tool.
-- Google Safe Browsing runs for every tool in one batch (needs GSB_API_KEY).
-- VirusTotal's free API allows 500 requests/day and 4/minute, so only the --vt-limit
-  tools checked longest ago are sent each run (needs VT_API_KEY).
+- Network and content checks run for every tool; VirusTotal (free API: 4/min, 500/day) for --vt-limit tools,
+  the ones that had trouble first, then the ones checked longest ago. Safe Browsing runs for all tools in one batch.
+- Results are compared with the previous run (state lives in --health), so "dead" needs several failures in a row
+  and a page that quietly changed into something else is noticed.
 - Nothing is ever removed or changed in data/tools/. The report only tells a human what to look at.
-- The report file is written only when something needs attention.
+- A tool can list `accepted_warnings: [check, ...]` in its YAML once a maintainer has reviewed those warnings.
 """
 import argparse, json, os, re
 from concurrent.futures import ThreadPoolExecutor
@@ -17,6 +17,15 @@ import requests, yaml
 import checklib as C
 
 ROOT = Path(__file__).resolve().parent.parent
+REDIR_CHECKS = {"redirects", "changed", "cloaking"}
+
+SECTIONS = [
+    ("security", "🚨 Possible security problems (review now)", lambda x: x["level"] == "fail" and x["kind"] == "security"),
+    ("down", "❌ Not reachable in several checks in a row (probably dead)", lambda x: x["level"] == "fail" and x["kind"] == "availability"),
+    ("redirects", "↪️ Moved or changed (tool moved, or domain taken over?)", lambda x: x["check"] in REDIR_CHECKS),
+    ("review", "🔎 Suspicious signals worth a look", lambda x: x["level"] == "warn" and x["kind"] in ("security", "policy")),
+    ("policy", "⚠️ Policy problems (for example http only)", lambda x: x["level"] == "fail"),
+]
 
 
 def load_tools(only=None):
@@ -24,8 +33,15 @@ def load_tools(only=None):
     for f in sorted((ROOT / "data" / "tools").glob("*.yml")):
         t = yaml.safe_load(f.read_text(encoding="utf-8"))
         if t.get("status") == "active" and (not only or f.stem in only):
-            tools[f.stem] = t["url"]
+            tools[f.stem] = {"url": t["url"], "accepted": t.get("accepted_warnings") or []}
     return tools
+
+
+def accept(res, accepted):
+    """Warnings a maintainer has reviewed no longer change the verdict. Failures can never be accepted."""
+    for f in res.findings:
+        if f.level == "warn" and f.check in accepted:
+            f.level, f.message = "info", f"(accepted) {f.message}"
 
 
 def issues(res):
@@ -33,53 +49,49 @@ def issues(res):
             for f in res.findings if f.level in ("warn", "fail")]
 
 
-def report(health, ids, alert_after):
-    sec, down, once, redir, policy, warn = [], [], [], [], [], 0
-    for i in ids:
-        h = health[i]
-        if h["security_flag"]:
-            sec.append(i)
-        elif h["fail_streak"] >= alert_after:
-            down.append(i)
-        elif h["fail_streak"] >= 1:
-            once.append(i)
-        elif any(x["check"] == "redirects" for x in h["issues"]):
-            redir.append(i)
-        elif h["verdict"] == "fail":
-            policy.append(i)
-        elif h["verdict"] == "warn":
-            warn += 1
-
-    def lines(group, only=None):
-        out = []
-        for i in group:
-            h = health[i]
-            probs = "; ".join(x["message"] for x in h["issues"] if (x["check"] == only if only else x["level"] == "fail")) or "see health.json"
-            out.append(f"- `{i}` ({h['final_url'] or 'unreachable'}): {probs}")
-        return out
-
-    if not (sec or down or redir or policy):
-        return ""
-    out = ["# Weekly tool health report", ""]
-    if sec:
-        out += ["## 🚨 Possible security problems (review now)", *lines(sec), ""]
-    if down:
-        out += [f"## ❌ Failing {alert_after}+ checks in a row (probably dead)", *lines(down), ""]
-    if redir:
-        out += ["## ↪️ Redirects to another domain (tool moved, or domain taken over?)", *lines(redir, "redirects"), ""]
-    if policy:
-        out += ["## ⚠️ Policy problems (for example http only)", *lines(policy), ""]
-    if once:
-        out += [f"_{len(once)} tool(s) failed once; they will be reported if it repeats._", ""]
-    if warn:
-        out += [f"_{warn} tool(s) have warnings only; see `data/health.json`._", ""]
-    out += ["Nothing was changed automatically. Archive a tool by setting `status: archived` in its file.", ""]
-    return "\n".join(out)
+def classify(h, alert_after):
+    if h["security_flag"]:
+        return "security"
+    if h["fail_streak"] >= alert_after:
+        return "down"
+    if h["fail_streak"] >= 1:
+        return "once"
+    if any(x["check"] in REDIR_CHECKS for x in h["issues"]):
+        return "redirects"
+    if h["verdict"] == "fail":
+        return "policy"
+    if any(x["level"] == "warn" and x["kind"] in ("security", "policy") for x in h["issues"]):
+        return "review"
+    return "warn" if h["verdict"] == "warn" else "ok"
 
 
 def clean(text, n=220):
-    """Strip characters that could break or inject markdown (text may come from remote redirects)."""
-    return re.sub(r"[|`<>\[\]\n\r]", " ", str(text))[:n]
+    """Strip characters that could break or inject markdown (text may come from remote pages)."""
+    return re.sub(r"[|`<>\[\]\n\r]", " ", str(text)).replace("@", "(at)")[:n]
+
+
+def report(health, alert_after):
+    """Returns (markdown, {tool_id: kind}) for the tools that need a human."""
+    kinds = {i: k for i, h in health.items() if (k := classify(h, alert_after)) in {s[0] for s in SECTIONS}}
+    if not kinds:
+        return "", {}
+    out = ["# Weekly tool health report", ""]
+    for kind, title, pred in SECTIONS:
+        ids = sorted(i for i, k in kinds.items() if k == kind)
+        if not ids:
+            continue
+        out += [f"## {title}"]
+        for i in ids:
+            h = health[i]
+            msgs = "; ".join(clean(x["message"]) for x in h["issues"] if pred(x)) or "see health.json"
+            out.append(f"- `{i}` ({clean(h['final_url'], 80) or 'unreachable'}): {msgs}")
+        out.append("")
+    once = sum(1 for h in health.values() if classify(h, alert_after) == "once")
+    if once:
+        out += [f"_{once} tool(s) failed once; they will be listed if it repeats._", ""]
+    out += ["Nothing was changed automatically. To drop a tool from the list set `status: archived` in its file. "
+            "If a warning was reviewed and is fine, add its check name to `accepted_warnings` in the tool's file.", ""]
+    return "\n".join(out), kinds
 
 
 def summary(health):
@@ -101,6 +113,7 @@ def main():
     ap.add_argument("--health", default=str(ROOT / "data" / "health.json"))
     ap.add_argument("--report")
     ap.add_argument("--summary", help="write a full markdown table of every tool")
+    ap.add_argument("--status", help="write a small JSON file for the workflow (outage, attention, new)")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vt-limit", type=int, default=20)
@@ -114,7 +127,7 @@ def main():
     old = json.loads(hp.read_text())["tools"] if hp.exists() else {}
 
     with ThreadPoolExecutor(a.workers) as ex:
-        results = dict(zip(tools, ex.map(lambda u: C.check_basic(u, requests.Session()), tools.values())))
+        results = dict(zip(tools, ex.map(lambda t: C.check_basic(t["url"], requests.Session()), tools.values())))
 
     session = requests.Session()
     gkey, vkey = os.environ.get("GSB_API_KEY"), os.environ.get("VT_API_KEY")
@@ -129,7 +142,6 @@ def main():
     vt_done = set()
     if vkey and not a.no_vt:
         vt = C.VirusTotal(vkey, session)
-        # tools whose own check had trouble go first (VT's visit is a second opinion), then the stalest
         queue = sorted((i for i, r in results.items() if not r.dns_fail),
                        key=lambda i: (0 if results[i].verdict != "pass" else 1, old.get(i, {}).get("vt_checked", "")))[:a.vt_limit]
         for i in queue:
@@ -141,11 +153,15 @@ def main():
                 print(f"VirusTotal failed for {i} ({type(e).__name__}); stopping VT for this run")
                 break
 
+    for i, r in results.items():
+        C.compare_with_previous(r, old.get(i))
+        accept(r, tools[i]["accepted"])
+
     # A runner without internet would make every tool look dead. Don't count that as a failure.
     down = sum(1 for r in results.values() if r.availability_fail)
     outage = len(results) >= 10 and down > len(results) / 2
     if outage:
-        print(f"WARNING: {down}/{len(results)} tools unreachable; looks like a network problem, failure counters not increased")
+        print(f"WARNING: {down}/{len(results)} tools unreachable; looks like a network problem, state not changed")
     health = {}
     for i, r in results.items():
         prev = old.get(i, {})
@@ -155,20 +171,29 @@ def main():
             "fail_streak": prev.get("fail_streak", 0) if outage else (prev.get("fail_streak", 0) + 1 if r.availability_fail else 0),
             "security_flag": r.security_flag,
             "vt_checked": C.now_iso() if i in vt_done else prev.get("vt_checked", ""),
+            "reported": prev.get("reported", ""),
             "issues": issues(r),
         }
+        if outage and prev:  # keep what we knew before the outage
+            health[i].update({k: prev[k] for k in ("final_url", "title", "status") if k in prev})
+    text, kinds = ("", {}) if outage else report(health, a.alert_after)
+    new = sorted(i for i, k in kinds.items() if health[i]["reported"] != k)
+    if not outage:
+        for i in health:
+            health[i]["reported"] = kinds.get(i, "")
     hp.write_text(json.dumps({"generated_at": C.now_iso(), "tools": health}, ensure_ascii=False,
                              indent=1, sort_keys=True) + "\n", encoding="utf-8")
     counts = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in ("pass", "warn", "fail")}
-    print(f"checked {len(health)} tools: {counts}; virustotal: {len(vt_done)}")
+    print(f"checked {len(health)} tools: {counts}; virustotal: {len(vt_done)}; needing attention: {len(kinds)} ({len(new)} new)")
     if a.summary:
         Path(a.summary).write_text(summary(health), encoding="utf-8")
-    text = "" if outage else report(health, list(health), a.alert_after)
-    if text and a.report:
-        Path(a.report).write_text(text, encoding="utf-8")
-        print(f"attention needed, report written to {a.report}")
-    elif a.report:
-        Path(a.report).unlink(missing_ok=True)
+    if a.report:
+        if text:
+            Path(a.report).write_text(text, encoding="utf-8")
+        else:
+            Path(a.report).unlink(missing_ok=True)
+    if a.status:
+        Path(a.status).write_text(json.dumps({"outage": outage, "attention": len(kinds), "new": new}), encoding="utf-8")
 
 
 if __name__ == "__main__":

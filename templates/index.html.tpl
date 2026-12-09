@@ -6,6 +6,11 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
 <title>Awesome Web Online Tools</title>
 <meta name="description" content="Free, online, no-install web tools for developers. Checked automatically, approved by a human.">
+<link rel="canonical" href="https://uretgec.github.io/awesome-web-online-tools/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Awesome Web Online Tools">
+<meta property="og:description" content="Free, online, no-install web tools for developers. Checked automatically, approved by a human.">
+<meta property="og:url" content="https://uretgec.github.io/awesome-web-online-tools/">
 <style>
 :root{--bg:#fafaf8;--card:#fff;--text:#1d1d1b;--muted:#6b6b66;--line:#e3e3dd;--accent:#2457d6;--chip:#eef0f6}
 @media (prefers-color-scheme:dark){:root{--bg:#161615;--card:#1f1f1d;--text:#ececE8;--muted:#9b9b94;--line:#33332f;--accent:#7ea2ff;--chip:#2a2b33}}
@@ -48,7 +53,7 @@ footer a{color:var(--accent)}
   </div>
   <div class="meta" id="meta"></div>
   <div class="grid" id="grid"></div>
-  <footer>Know a good tool? <a href="{{ISSUE_URL}}" rel="noopener noreferrer">Submit it</a>. Every submission is reviewed by a human.</footer>
+  <footer>Know a good tool? <a href="{{ISSUE_URL}}" rel="noopener noreferrer">Submit it</a>. Every submission is reviewed by a human. Updated {{UPDATED}}. <a href="tools.json">tools.json</a></footer>
 </div>
 <script id="data" type="application/json">{{DATA_JSON}}</script>
 <script>

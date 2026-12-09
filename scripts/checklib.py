@@ -4,7 +4,7 @@ Nothing fetched here is ever executed or rendered: pages are read as capped text
 inspected with regular expressions. Heuristics are deliberately conservative: they raise
 "warn" for a human to look at, and "fail" only for strong signals.
 """
-import base64, hashlib, html, ipaddress, os, re, socket, ssl, time
+import base64, difflib, hashlib, html, ipaddress, os, re, socket, ssl, time
 from dataclasses import dataclass, field
 from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse, urlunparse
@@ -479,6 +479,19 @@ def apply_vt(res, rep, url):
     bad = [c for c in cats if POLICY_CAT_RE.search(c)]
     if bad:
         res.add("categories", "warn", "security vendors categorise it as: " + md_cell(", ".join(bad), 120), "policy")
+
+
+def compare_with_previous(res, prev):
+    """Warn when a page quietly turned into something else since the last run (a domain takeover signal)."""
+    if not prev or res.availability_fail or not res.final_url:
+        return
+    old_final, old_title = prev.get("final_url", ""), prev.get("title", "")
+    a, b = _host_reg(old_final), _host_reg(res.final_url)
+    if a and b and a != b:
+        res.add("changed", "warn", f"now ends on {md_cell(b)} (was {md_cell(a)})", "security")
+    if old_title and res.title and not OFFLINE_TITLE_RE.search(old_title) and not OFFLINE_TITLE_RE.search(res.title):
+        if difflib.SequenceMatcher(None, old_title.lower(), res.title.lower()).ratio() < 0.5:
+            res.add("changed", "warn", f"page title changed a lot (was: {md_cell(old_title, 60)}; now: {md_cell(res.title, 60)})", "security")
 
 
 # ---------- report ----------
