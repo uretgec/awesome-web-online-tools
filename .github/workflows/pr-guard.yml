@@ -1,0 +1,41 @@
+name: Guard pull requests
+
+# README.md is generated, so outside pull requests that edit it (or anything except data/tools/*.yml) can never be merged.
+# This replies with the way to contribute and closes them. It never checks out or runs code from the pull request.
+on:
+  pull_request_target:
+    types: [opened, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  guard:
+    if: >-
+      github.event.pull_request.user.type != 'Bot' &&
+      !contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.pull_request.author_association)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        with:
+          script: |
+            const { owner, repo } = context.repo;
+            const pr = context.payload.pull_request;
+            const files = await github.paginate(github.rest.pulls.listFiles, { owner, repo, pull_number: pr.number, per_page: 100 });
+            const allowed = /^data\/tools\/[a-z0-9]+(-[a-z0-9]+)*\.yml$/;
+            const bad = files.filter(f => !allowed.test(f.filename));
+            const form = `https://github.com/${owner}/${repo}/issues/new?template=add-tool.yml`;
+            if (bad.length === 0) {
+              await github.rest.issues.createComment({ owner, repo, issue_number: pr.number,
+                body: `Thanks! The automatic checks run on this pull request and a maintainer will review it. The **[Add a tool form](${form})** is usually faster, it runs the safety checks for you.` });
+              return;
+            }
+            const body = `Hi @${pr.user.login}, thanks for contributing!\n\n` +
+              `\`README.md\` is generated from data files, so pull requests that edit it (or other files) cannot be merged. ` +
+              `Please use the **[Add a tool form](${form})** instead: it runs automatic safety checks and a maintainer reviews the result. ` +
+              `See [CONTRIBUTING.md](https://github.com/${owner}/${repo}/blob/${context.payload.repository.default_branch}/CONTRIBUTING.md). Closing this pull request.`;
+            await github.rest.issues.createComment({ owner, repo, issue_number: pr.number, body });
+            await github.rest.pulls.update({ owner, repo, pull_number: pr.number, state: 'closed' });
