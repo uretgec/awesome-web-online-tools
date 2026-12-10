@@ -1,0 +1,46 @@
+name: Triage open PRs and issues
+
+# Manual, read-only. Lists every open pull request and issue with a suggested action
+# (import / review / close) and runs the safety checks on the links they add. Nothing is changed.
+on:
+  workflow_dispatch:
+    inputs:
+      vt_limit:
+        description: "How many links to send to VirusTotal (free API: 4 requests/min, 500/day)"
+        default: "40"
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+jobs:
+  triage:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Triage
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          VT_LIMIT: ${{ inputs.vt_limit || '40' }}
+        run: python scripts/triage.py --out triage.md --json triage.json --vt-limit "$VT_LIMIT"
+      - name: Job summary
+        if: always()
+        run: |
+          [ -f triage.md ] && cat triage.md >> "$GITHUB_STEP_SUMMARY"
+          true
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: triage
+          path: |
+            triage.md
+            triage.json
+          if-no-files-found: ignore
