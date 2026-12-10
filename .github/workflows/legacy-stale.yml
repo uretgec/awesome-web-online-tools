@@ -1,0 +1,31 @@
+name: Close stale legacy submissions
+
+# Old submissions that were invited to use the form are closed after about three weeks without activity.
+# Only items with the label "legacy-queue" are touched.
+on:
+  schedule:
+    - cron: "41 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  issues: write
+  pull-requests: write
+
+jobs:
+  stale:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/stale@v9
+        with:
+          only-labels: legacy-queue
+          days-before-stale: 14
+          days-before-close: 7
+          stale-pr-label: stale
+          stale-issue-label: stale
+          stale-pr-message: "Reminder: please submit this tool through the Add a tool form. This pull request will be closed in 7 days without activity."
+          stale-issue-message: "Reminder: please submit this tool through the Add a tool form. This issue will be closed in 7 days without activity."
+          close-pr-message: "Closing because there was no activity. You are welcome to submit the tool through the Add a tool form at any time."
+          close-issue-message: "Closing because there was no activity. You are welcome to submit the tool through the Add a tool form at any time."
+          close-issue-reason: not_planned
+          operations-per-run: 100

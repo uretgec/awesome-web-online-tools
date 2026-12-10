@@ -131,15 +131,10 @@ def check_candidates(items, tools_cache, vt_limit):
     return results
 
 
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--out", required=True)
-    ap.add_argument("--json")
-    ap.add_argument("--vt-limit", type=int, default=40)
-    a = ap.parse_args()
-
+def collect(vt_limit):
+    """Reads open PRs and issues from GitHub and returns the triaged items (read-only)."""
     cats, tools, errors, _ = B.load()
-    prs = run_gh(["pr", "list", "--state", "open", "--limit", "200", "--json", "number,title,author,createdAt,headRefName,body"])
+    prs = run_gh(["pr", "list", "--state", "open", "--limit", "200", "--json", "number,title,author,createdAt,headRefName,body,labels"])
     issues = run_gh(["issue", "list", "--state", "open", "--limit", "200", "--json", "number,title,author,createdAt,labels,body"])
 
     items = []
@@ -150,50 +145,79 @@ def main():
         cands = [dict(l, flags=[]) for l in d["links"]][:5]
         items.append({"kind": "pr", "number": p["number"], "title": p["title"], "author": (p.get("author") or {}).get("login", "?"),
                       "created": p["createdAt"][:10], "candidates": cands, "other_files": other, "new_headings": d["headings"],
-                      "ours": p["headRefName"].startswith("add-tool/") and (p.get("author") or {}).get("is_bot", False) or
-                      p["headRefName"].startswith("add-tool/")})
+                      "ours": p["headRefName"].startswith("add-tool/"), "labels": [l["name"] for l in p.get("labels", [])]})
     for i in issues:
         if any(l["name"] in ("submission", "health", "broken-report") for l in i.get("labels", [])):
             continue  # handled by the workflows
         urls = urls_in_text(i.get("body") or "") + urls_in_text(i["title"])
         items.append({"kind": "issue", "number": i["number"], "title": i["title"], "author": (i.get("author") or {}).get("login", "?"),
                       "created": i["createdAt"][:10], "candidates": [{"name": i["title"], "url": u, "desc": "", "flags": []} for u in urls[:2]],
-                      "other_files": [], "new_headings": [], "ours": False})
+                      "other_files": [], "new_headings": [], "ours": False, "labels": [l["name"] for l in i.get("labels", [])]})
 
     for it in items:
         for c in it["candidates"]:
             c["flags"] = flags_for(it["title"], c, tools)
-    results = check_candidates([it for it in items if not it["ours"]], {}, a.vt_limit)
+    results = check_candidates([it for it in items if not it["ours"]], {}, vt_limit)
+    seen = {}
     for it in items:
         for c in it["candidates"]:
             r = results.get(c["url"])
             if r:
                 c["verdict"] = r.verdict
+                c["security"] = r.security_flag
                 c["why"] = "; ".join(f.message for f in r.findings if f.level == "fail")[:160] or "check failed"
                 c["suggested"] = r.suggested_url
-                c["warn"] = "; ".join(f.message for f in r.findings if f.level == "warn")[:160]
+                c["warn"] = "; ".join(f.message for f in r.findings if f.level == "warn")[:200]
+            key = B.norm_url(c["url"])[1] if urlparse(c["url"]).hostname else c["url"]
+            seen.setdefault(key, []).append(f"{'PR' if it['kind'] == 'pr' else 'issue'} #{it['number']}")
         it["action"], it["reason"] = decide(it)
         it["category_guess"] = guess_category(it["title"], cats)
+    for it in items:  # the same link submitted more than once in the queue
+        me = f"{'PR' if it['kind'] == 'pr' else 'issue'} #{it['number']}"
+        others = sorted({o for c in it["candidates"] for o in seen.get(B.norm_url(c["url"])[1] if urlparse(c["url"]).hostname else c["url"], []) if o != me})
+        it["also_in"] = others
+        if others and it["action"] == "import":
+            it["reason"] += "; also submitted in " + ", ".join(others)
+        if it["action"] == "review":
+            warns = "; ".join(c["warn"] for c in it["candidates"] if c.get("warn"))
+            if warns:
+                it["reason"] = warns
+    return items, cats
 
-    order = {"import": 0, "review": 1, "close: duplicate": 2, "close: policy": 3, "close: unreachable or unsafe": 4,
-             "close: not a tool entry": 5, "ours: leave": 6}
-    items.sort(key=lambda x: (order.get(x["action"], 9), x["number"]))
+
+ORDER = {"import": 0, "review": 1, "close: duplicate": 2, "close: policy": 3, "close: unreachable or unsafe": 4,
+         "close: not a tool entry": 5, "ours: leave": 6}
+
+
+def render(items):
+    items = sorted(items, key=lambda x: (ORDER.get(x["action"], 9), x["number"]))
     counts = {}
     for it in items:
         counts[it["action"]] = counts.get(it["action"], 0) + 1
     out = ["# Triage of open pull requests and issues", "",
-           "Suggestions only. Nothing was commented, closed or merged.", "",
-           "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: order.get(kv[0], 9))), "",
-           "| Suggested | # | Author | Opened | Title | Link | Category guess | Check | Why |", "|---|---|---|---|---|---|---|---|---|"]
+           "Suggestions only. Nothing was commented, closed or merged. "
+           "A check mark means the site is reachable over HTTPS and not flagged. It says nothing about quality or fit.", "",
+           "Totals: " + ", ".join(f"{k} {v}" for k, v in sorted(counts.items(), key=lambda kv: ORDER.get(kv[0], 9))), "",
+           "| Suggested | # | Author | Opened | Title | Links (first 3) | Category guess | Why |", "|---|---|---|---|---|---|---|---|"]
+    icon = {"pass": "✅", "warn": "⚠️", "fail": "❌"}
     for it in items:
-        link, check = "-", "-"
-        if it["candidates"]:
-            c = it["candidates"][0]
-            link = f"`{sanitize(c['url'], 60)}`" + (f" (+{len(it['candidates']) - 1})" if len(it["candidates"]) > 1 else "")
-            check = {"pass": "✅", "warn": "⚠️", "fail": "❌"}.get(c.get("verdict"), "-")
+        links = "<br>".join(f"{icon.get(c.get('verdict'), '-')} `{sanitize(c['url'], 55)}`" for c in it["candidates"][:3]) or "-"
+        if len(it["candidates"]) > 3:
+            links += f"<br>(+{len(it['candidates']) - 3})"
         out.append(f"| {it['action']} | {'PR' if it['kind'] == 'pr' else 'issue'} #{it['number']} | {sanitize(it['author'], 30)} | {it['created']} | "
-                   f"{sanitize(it['title'], 70)} | {link} | {sanitize(it['category_guess'], 30) or '-'} | {check} | {sanitize(it['reason'], 120)} |")
-    Path(a.out).write_text("\n".join(out) + "\n", encoding="utf-8")
+                   f"{sanitize(it['title'], 70)} | {links} | {sanitize(it['category_guess'], 30) or '-'} | {sanitize(it['reason'], 200)} |")
+    return "\n".join(out) + "\n", counts
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--out", required=True)
+    ap.add_argument("--json")
+    ap.add_argument("--vt-limit", type=int, default=40)
+    a = ap.parse_args()
+    items, _ = collect(a.vt_limit)
+    text, counts = render(items)
+    Path(a.out).write_text(text, encoding="utf-8")
     if a.json:
         Path(a.json).write_text(json.dumps(items, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"{len(items)} items: {counts}")

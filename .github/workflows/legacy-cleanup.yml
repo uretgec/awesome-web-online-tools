@@ -1,0 +1,48 @@
+name: Clean up old PRs and issues
+
+# Manual. DRY RUN by default: it only shows what would be done in the job summary.
+# Tick "apply" to post the comments, close the clear-cut cases and label the rest. Nothing is ever merged.
+on:
+  workflow_dispatch:
+    inputs:
+      apply:
+        description: "Really comment, close and label (leave unticked for a dry run)"
+        type: boolean
+        default: false
+      vt_limit:
+        description: "How many links to send to VirusTotal"
+        default: "60"
+
+permissions:
+  contents: read
+  pull-requests: write
+  issues: write
+
+jobs:
+  cleanup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - name: Plan and (optionally) apply
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
+          VT_API_KEY: ${{ secrets.VT_API_KEY }}
+          VT_LIMIT: ${{ inputs.vt_limit || '60' }}
+          APPLY: ${{ inputs.apply }}
+          REPO: ${{ github.repository }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          flag=""
+          if [ "$APPLY" = "true" ]; then flag="--apply"; fi
+          python scripts/legacy.py --repo "$REPO" --owner "$OWNER" --out plan.md --vt-limit "$VT_LIMIT" $flag
+      - name: Job summary
+        if: always()
+        run: |
+          [ -f plan.md ] && cat plan.md >> "$GITHUB_STEP_SUMMARY"
+          true
