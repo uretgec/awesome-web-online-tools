@@ -9,27 +9,36 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ## Contents
 
-- [Web Online Tools](#web-online-tools)
-  - [Crontab](#crontab) (2)
-  - [Education Tools](#education-tools) (1)
-  - [Git Download](#git-download) (3)
-  - [Json Viewer](#json-viewer) (4)
-  - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (2)
-- [Web Online Services](#web-online-services)
-  - [Avatar Generator](#avatar-generator) (2)
-  - [Cron Jobs](#cron-jobs) (1)
-  - [Dns Check](#dns-check) (5)
-  - [Fake Data Generators](#fake-data-generators) (5)
-  - [Fake Email Service](#fake-email-service) (4)
-  - [Font Generator](#font-generator) (1)
-  - [Image Optimizer](#image-optimizer) (2)
-  - [Json Generators](#json-generators) (2)
-  - [Localhost Tunneling](#localhost-tunneling) (2)
-  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (9)
-  - [Virus Check](#virus-check) (1)
+- [Awesome Web Online Tools](#awesome-web-online-tools)
+  - [Contents](#contents)
+  - [Web Online Tools](#web-online-tools)
+    - [3D Printer File Generator](#3d-printer-file-generator)
+    - [Crontab](#crontab)
+    - [Education Tools](#education-tools)
+    - [Git Download](#git-download)
+    - [Json Viewer](#json-viewer)
+    - [Online Editor](#online-editor)
+    - [Regexp](#regexp)
+  - [Web Online Services](#web-online-services)
+    - [Avatar Generator](#avatar-generator)
+    - [Cron Jobs](#cron-jobs)
+    - [Dns Check](#dns-check)
+    - [Fake Data Generators](#fake-data-generators)
+    - [Fake Email Service](#fake-email-service)
+    - [Font Generator](#font-generator)
+    - [Image Optimizer](#image-optimizer)
+    - [Json Generators](#json-generators)
+    - [Localhost Tunneling](#localhost-tunneling)
+    - [Online Sketch\&Photoshop Alternatives](#online-sketchphotoshop-alternatives)
+    - [Virus Check](#virus-check)
+  - [Contributing](#contributing)
+  - [License](#license)
 
 ## Web Online Tools
+
+### 3D Printer File Generator
+
+- [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
 
 ### Crontab
 
