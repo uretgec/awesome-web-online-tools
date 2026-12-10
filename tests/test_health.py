@@ -67,6 +67,14 @@ class Classify(unittest.TestCase):
         self.assertEqual(kinds, {"a": "down"}); self.assertNotIn("@all", text); self.assertNotIn("[x]", text)
 
 
+class LooksDown(unittest.TestCase):
+    def test_offline_page_counts_like_a_failure(self):
+        r = res(); r.add("content", "warn", "page title suggests the site is offline", "availability")
+        self.assertTrue(r.looks_down); self.assertFalse(r.availability_fail)
+        A.accept(r, ["content"]); self.assertFalse(r.looks_down)
+        self.assertFalse(res().looks_down)
+
+
 class Lifecycle(unittest.TestCase):
     """Four weekly runs: one failure, a repeat, the same problem again, then recovery."""
     def run_week(self, tmp, up):
