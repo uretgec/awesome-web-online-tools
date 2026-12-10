@@ -1,3 +1,5 @@
 .idea
+.venv
+__pycache__
 MIGRATION_NOTES.md
 site/

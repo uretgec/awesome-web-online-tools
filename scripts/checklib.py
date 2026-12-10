@@ -68,6 +68,12 @@ class Result:
         return any(f.level == "fail" and f.kind == "security" for f in self.findings)
 
     @property
+    def looks_down(self):
+        """Failed to load, or loads an 'offline / parked / empty' page. Used for the several-weeks-in-a-row rule."""
+        return self.availability_fail or any(
+            f.check == "content" and f.level == "warn" and f.kind == "availability" for f in self.findings)
+
+    @property
     def dns_fail(self):
         return any("does not resolve" in f.message for f in self.findings)
 
@@ -364,7 +370,7 @@ def apply_gsb(res, matches):
 # ---------- VirusTotal (public API: 4 req/min, 500/day) ----------
 # Engines whose single verdict we trust enough to raise a warning. One flag from any other engine is
 # shown but does not change the verdict (single-engine hits are often false positives).
-RELIABLE_ENGINES = {"google safebrowsing", "kaspersky", "bitdefender", "eset", "sophos", "avira", "fortinet",
+RELIABLE_ENGINES = {"google safebrowsing", "kaspersky", "bitdefender", "eset", "sophos", "avira",
                     "netcraft", "phishtank", "openphish", "yandex safebrowsing", "spamhaus", "emsisoft"}
 POLICY_CAT_RE = re.compile(r"adult|porn|nudity|gambl|casino|malicious|malware|phishing|scam|fraud|parked|suspicious|spam|warez|piracy", re.I)
 
@@ -433,6 +439,12 @@ class VirusTotal:
         return None
 
 
+# Headless browsers often end on a tracker or social domain after the page's scripts ran; that is not a takeover.
+BENIGN_SINKS = {"demdex.net", "doubleclick.net", "googletagmanager.com", "google-analytics.com", "googlesyndication.com",
+                "adobedtm.com", "facebook.com", "facebook.net", "twitter.com", "x.com", "linkedin.com", "youtube.com",
+                "google.com", "gstatic.com", "cloudflare.com", "hotjar.com", "clarity.ms", "bing.com"}
+
+
 def _host_reg(url):
     return registrable(urlparse(url).hostname or "") if url else ""
 
@@ -473,7 +485,8 @@ def apply_vt(res, rep, url):
     if vfinal:
         theirs = _host_reg(vfinal)
         ours = _host_reg(res.final_url) if res.final_url else _host_reg(res.url)
-        if theirs and ours and theirs != ours:
+        same_page = bool(title and res.title and difflib.SequenceMatcher(None, title.lower(), res.title.lower()).ratio() >= 0.6)
+        if theirs and ours and theirs != ours and theirs not in BENIGN_SINKS and not same_page:
             res.add("cloaking", "warn", f"VirusTotal's visit ended on {md_cell(theirs)}, ours on {md_cell(ours)}", "security")
     cats = sorted({v for v in (rep.get("categories") or {}).values() if isinstance(v, str)})
     bad = [c for c in cats if POLICY_CAT_RE.search(c)]

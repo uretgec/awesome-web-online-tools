@@ -188,6 +188,21 @@ class Apis(unittest.TestCase):
         r = C.Result(url="https://a.test/", final_url="https://www.a.test/")
         C.apply_vt(r, self.vt(code=200, final_url="https://a.test/home"), "https://a.test/"); self.assertEqual(r.verdict, "pass")
 
+    def test_vt_cloaking_ignores_trackers_and_same_title(self):
+        r = C.Result(url="https://dnsmap.io/", final_url="https://dnsmap.io/", title="DNSMap - Checker")
+        C.apply_vt(r, self.vt(code=200, final_url="https://dpm.demdex.net/x"), "https://dnsmap.io/")
+        self.assertFalse(find(r, "cloaking"))                               # tracker end point
+        r = C.Result(url="https://a.test/", final_url="https://a.test/", title="Alpha Tool Online")
+        C.apply_vt(r, self.vt(code=200, final_url="https://cdn.other.net/", title="Alpha Tool Online"), "https://a.test/")
+        self.assertFalse(find(r, "cloaking"))                               # VT saw the same page
+        r = C.Result(url="https://a.test/", final_url="https://a.test/", title="Alpha Tool Online")
+        C.apply_vt(r, self.vt(code=200, final_url="https://cdn.other.net/", title="Casino Bonus Royal"), "https://a.test/")
+        self.assertTrue(find(r, "cloaking", "warn"))                        # a different page
+
+    def test_single_fortinet_hit_is_only_information(self):
+        r = C.Result(url="u"); C.apply_vt(r, self.vt([("Fortinet", "malicious")], {"malicious": 1}), "https://x.test/")
+        self.assertEqual(r.verdict, "pass")
+
     def test_vt_fresh_report_used_and_stale_resubmitted(self):
         import time
         uid = C.VirusTotal.uid("https://x.test/")

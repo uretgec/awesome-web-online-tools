@@ -17,7 +17,7 @@ ISSUE_URL = "https://github.com/uretgec/awesome-web-online-tools/issues/new?temp
 GROUPS = [("tools", "Web Online Tools"), ("services", "Web Online Services")]
 PRICING = {"free": "🆓", "freemium": "💰"}
 STATUSES = {"active", "archived"}
-ACCEPTABLE = {"content", "redirects", "changed", "cloaking", "categories", "virustotal", "https", "domain"}
+ACCEPTABLE = {"content", "redirects", "changed", "cloaking", "categories", "virustotal", "https", "domain", "reachable"}
 REQUIRED = ["name", "url", "category", "description", "pricing", "status", "added_at", "submitted_by"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 

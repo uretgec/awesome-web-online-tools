@@ -21,7 +21,7 @@ REDIR_CHECKS = {"redirects", "changed", "cloaking"}
 
 SECTIONS = [
     ("security", "🚨 Possible security problems (review now)", lambda x: x["level"] == "fail" and x["kind"] == "security"),
-    ("down", "❌ Not reachable in several checks in a row (probably dead)", lambda x: x["level"] == "fail" and x["kind"] == "availability"),
+    ("down", "❌ Not reachable or showing an offline page in several checks in a row (probably dead)", lambda x: x["level"] in ("warn", "fail") and x["kind"] == "availability"),
     ("redirects", "↪️ Moved or changed (tool moved, or domain taken over?)", lambda x: x["check"] in REDIR_CHECKS),
     ("review", "🔎 Suspicious signals worth a look", lambda x: x["level"] == "warn" and x["kind"] in ("security", "policy")),
     ("policy", "⚠️ Policy problems (for example http only)", lambda x: x["level"] == "fail"),
@@ -89,8 +89,9 @@ def report(health, alert_after):
     once = sum(1 for h in health.values() if classify(h, alert_after) == "once")
     if once:
         out += [f"_{once} tool(s) failed once; they will be listed if it repeats._", ""]
-    out += ["Nothing was changed automatically. To drop a tool from the list set `status: archived` in its file. "
-            "If a warning was reviewed and is fine, add its check name to `accepted_warnings` in the tool's file.", ""]
+    out += ["Nothing was changed automatically. Maintainers (run locally, then commit):",
+            "- drop a tool: `python scripts/maintain.py archive <id> \"reason\"`",
+            "- a reviewed warning that is fine: `python scripts/maintain.py accept <id> <check>`", ""]
     return "\n".join(out), kinds
 
 
@@ -158,7 +159,7 @@ def main():
         accept(r, tools[i]["accepted"])
 
     # A runner without internet would make every tool look dead. Don't count that as a failure.
-    down = sum(1 for r in results.values() if r.availability_fail)
+    down = sum(1 for r in results.values() if r.looks_down)
     outage = len(results) >= 10 and down > len(results) / 2
     if outage:
         print(f"WARNING: {down}/{len(results)} tools unreachable; looks like a network problem, state not changed")
@@ -168,7 +169,7 @@ def main():
         health[i] = {
             "checked_at": r.checked_at, "verdict": r.verdict, "status": r.status,
             "final_url": r.final_url, "title": r.title, "suggested_url": r.suggested_url,
-            "fail_streak": prev.get("fail_streak", 0) if outage else (prev.get("fail_streak", 0) + 1 if r.availability_fail else 0),
+            "fail_streak": prev.get("fail_streak", 0) if outage else (prev.get("fail_streak", 0) + 1 if r.looks_down else 0),
             "security_flag": r.security_flag,
             "vt_checked": C.now_iso() if i in vt_done else prev.get("vt_checked", ""),
             "reported": prev.get("reported", ""),

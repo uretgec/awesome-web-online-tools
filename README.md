@@ -3,7 +3,7 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**52 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**51 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -23,7 +23,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (5)
   - [Fake Email Service](#fake-email-service) (4)
   - [Font Generator](#font-generator) (1)
-  - [Image Optimizer](#image-optimizer) (3)
+  - [Image Optimizer](#image-optimizer) (2)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (9)
@@ -108,7 +108,6 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
-- [Optimizilla](http://optimizilla.com/) - Shrink JPEG and PNG images with lossy compression while keeping quality. 🆓
 
 ### Json Generators
 

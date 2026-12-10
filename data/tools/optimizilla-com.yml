@@ -3,6 +3,8 @@ url: http://optimizilla.com/
 category: image-optimizer
 description: "Shrink JPEG and PNG images with lossy compression while keeping quality."
 pricing: free        # free | freemium
-status: active      # active | archived
+status: archived    # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
+archived_at: '2026-12-10'
+archived_reason: "unreachable in every check, also not reachable via VirusTotal"
