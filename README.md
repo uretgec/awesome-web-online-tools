@@ -3,7 +3,7 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**54 tools in 19 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**55 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -18,6 +18,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Json Viewer](#json-viewer) (4)
   - [Online Editor](#online-editor) (5)
   - [Regexp](#regexp) (2)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Cron Jobs](#cron-jobs) (1)
@@ -75,6 +76,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
+
+### Sprite Sheet & Game Dev Tools
+
+- [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
 
 ## Web Online Services
 
