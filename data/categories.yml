@@ -75,3 +75,7 @@
 - id: 3d-printer-file-generator
   name: "3D Printer File Generator"
   group: tools
+
+- id: json-formatter
+  name: "JSON Formatter"
+  group: tools
