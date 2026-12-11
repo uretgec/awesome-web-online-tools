@@ -1,0 +1,9 @@
+name: "SnapShrink"
+url: https://getsnapshrink.com/
+category: image-optimizer
+description: "Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: Naawaal
