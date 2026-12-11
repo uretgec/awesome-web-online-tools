@@ -40,6 +40,7 @@ body:
     - Font Generator
     - Git Download
     - Image Optimizer
+    - JSON Formatter
     - Json Generators
     - Json Viewer
     - Localhost Tunneling
