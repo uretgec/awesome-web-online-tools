@@ -1,0 +1,49 @@
+name: Sync README
+
+# README.md and the "Add a tool" form are generated from data/. Tool pull requests only contain data files, so after
+# they are merged this opens ONE pull request that regenerates the generated files from the current master.
+# It is always based on the latest master (no merge conflicts) and only touches generated files.
+on:
+  push:
+    branches: [master]
+    paths: ["data/**", "templates/**", "scripts/build.py", "scripts/formspec.py"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: readme-sync
+  cancel-in-progress: true
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r scripts/requirements.txt
+      - run: python scripts/build.py
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if git diff --quiet -- README.md .github/ISSUE_TEMPLATE/add-tool.yml; then
+            echo "Generated files are up to date."
+            exit 0
+          fi
+          branch="bot/readme-sync"
+          # (Re)start the branch from the current master, then add one signed commit with the generated files.
+          git push --force origin "HEAD:refs/heads/$branch"
+          python scripts/signed_commit.py --repo "$REPO" --branch "$branch" \
+            --message "Update README (generated)" --paths README.md .github/ISSUE_TEMPLATE/add-tool.yml
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = "0" ]; then
+            gh pr create --base "$BASE" --head "$branch" --title "Update README (generated)" \
+              --body "Regenerated from data/ by scripts/build.py. No manual changes, safe to merge."
+          fi

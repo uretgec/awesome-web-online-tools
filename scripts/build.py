@@ -158,6 +158,7 @@ FORM = ROOT / ".github" / "ISSUE_TEMPLATE" / "add-tool.yml"
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
+    ap.add_argument("--check-data", action="store_true", help="validate data/ only (README and form may be stale)")
     args = ap.parse_args()
     cats, tools, errors, warnings = load()
     for w in warnings:
@@ -166,6 +167,9 @@ def main():
         for e in errors:
             print("error:", e)
         sys.exit(1)
+    if args.check_data:
+        print(f"ok: {len(tools)} tools valid")
+        return
     readme = render_readme(cats, tools)
     form = formspec.render([c["name"] for c in cats])
     target = ROOT / "README.md"

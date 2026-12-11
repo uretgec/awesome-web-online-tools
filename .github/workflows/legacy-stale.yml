@@ -19,6 +19,8 @@ jobs:
       - uses: actions/stale@v9
         with:
           only-labels: legacy-queue
+          exempt-issue-labels: submission,approved
+          exempt-pr-labels: approved
           days-before-stale: 14
           days-before-close: 7
           stale-pr-label: stale

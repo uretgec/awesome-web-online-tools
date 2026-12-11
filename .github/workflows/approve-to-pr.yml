@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   approve:
-    if: github.event.label.name == 'approved' && contains(github.event.issue.labels.*.name, 'submission')
+    if: github.event.label.name == 'approved' && (contains(github.event.issue.labels.*.name, 'submission') || contains(github.event.issue.body, '### Tool name'))
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
@@ -37,8 +37,7 @@ jobs:
         run: |
           printf '%s' "$ISSUE_BODY" > body.md
           python scripts/submission.py build --body-file body.md --issue "$ISSUE_NUMBER" --pr-body pr.md --id-file id.txt
-          python scripts/build.py
-          python scripts/build.py --check
+          python scripts/build.py --check-data
       - name: Open the pull request
         env:
           GH_TOKEN: ${{ github.token }}
@@ -48,12 +47,16 @@ jobs:
         run: |
           id=$(cat id.txt)
           branch="add-tool/$id"
+          # The pull request only contains the data file(s). README.md and the issue form are generated, so they are
+          # NOT part of it (that is what caused merge conflicts); the "Sync README" workflow updates them after the merge.
           # The branch starts at the current commit (nothing new to sign). The change itself is committed through
           # the GraphQL API, so GitHub signs it and repositories that require verified signatures accept it.
-          git push origin "HEAD:refs/heads/$branch"
+          git push --force origin "HEAD:refs/heads/$branch"
           python scripts/signed_commit.py --repo "$REPO" --branch "$branch" \
-            --message "Add tool: $id (#$ISSUE_NUMBER)" --paths data README.md .github/ISSUE_TEMPLATE
-          gh pr create --title "Add tool: $id" --body-file pr.md --base "$BASE" --head "$branch"
+            --message "Add tool: $id (#$ISSUE_NUMBER)" --paths data
+          # Approving the same issue again re-uses the open pull request instead of failing.
+          gh pr create --title "Add tool: $id" --body-file pr.md --base "$BASE" --head "$branch" \
+            || gh pr edit "$branch" --body-file pr.md
       - name: Tell the maintainer if it failed
         if: failure()
         env:

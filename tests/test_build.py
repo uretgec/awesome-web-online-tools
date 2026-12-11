@@ -40,5 +40,19 @@ class Site(unittest.TestCase):
         self.assertEqual(used, {c["id"] for c in data["categories"]})
 
 
+class CheckData(unittest.TestCase):
+    def test_check_data_ignores_a_stale_readme(self):
+        import subprocess, shutil, tempfile
+        root = Path(__file__).resolve().parent.parent
+        tmp = Path(tempfile.mkdtemp()) / "r"
+        shutil.copytree(root, tmp, ignore=shutil.ignore_patterns(".git", "site", "__pycache__"))
+        (tmp / "README.md").write_text("stale")
+        run = lambda *a: subprocess.run([sys.executable, str(tmp / "scripts" / "build.py"), *a], capture_output=True, text=True, cwd=tmp)
+        self.assertEqual(run("--check-data").returncode, 0)
+        self.assertEqual(run("--check").returncode, 1)          # the strict check still notices
+        (tmp / "data" / "tools" / "crontab-guru.yml").write_text("name: x\n")
+        self.assertEqual(run("--check-data").returncode, 1)     # but broken data fails both
+
+
 if __name__ == "__main__":
     unittest.main()

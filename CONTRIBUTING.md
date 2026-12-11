@@ -22,6 +22,7 @@ Use the **Report a broken or unsafe tool** issue form. The list is also re-check
 - `data/categories.yml`: categories
 
 ## For maintainers
+- Tool pull requests only contain `data/tools/<id>.yml`. After merging, a **Sync README** pull request regenerates `README.md` (and the form) from master. It never conflicts; merge it when convenient. If a submission issue was not checked (no `submission` label), run **Check submission** manually with the issue number.
 - Every Monday the whole list is re-checked. Findings land in **one** issue labelled `health`; it is updated in place and closes itself when everything is fine. Results are kept on the `health-data` branch.
 - Nothing is removed automatically. To drop a tool run `python scripts/maintain.py archive <id> "reason"` (it edits the tool file and rebuilds README and site), then commit.
 - A warning you reviewed and accept can be silenced per tool: `python scripts/maintain.py accept <id> <check>` (for example `reachable` for a site that blocks bots). Failures cannot be accepted.
