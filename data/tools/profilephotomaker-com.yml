@@ -1,0 +1,9 @@
+name: "Profile Photo Maker"
+url: https://profilephotomaker.com/
+category: avatar-generator
+description: "Free profile picture maker that removes the background, centers the face and exports a circle, rounded or square photo."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: modernharp
