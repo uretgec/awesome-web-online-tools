@@ -1,0 +1,9 @@
+name: "500Toolbox JSON Formatter"
+url: https://www.500toolbox.com/tools/developer/json-formatter
+category: json-formatter
+description: "500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: roxprojects043-crypto
