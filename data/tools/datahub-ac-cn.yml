@@ -1,0 +1,9 @@
+name: "DataHub JSON Formatter"
+url: https://datahub.ac.cn/tools/json-formatter/
+category: json-viewer
+description: "Formats, minifies, and previews JSON in the browser while preserving large integer IDs such as 9007199254740993."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: 2025chunxi
