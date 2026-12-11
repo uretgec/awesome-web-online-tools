@@ -3,36 +3,33 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**51 tools in 17 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**53 tools in 19 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
 ## Contents
 
-- [Awesome Web Online Tools](#awesome-web-online-tools)
-  - [Contents](#contents)
-  - [Web Online Tools](#web-online-tools)
-    - [3D Printer File Generator](#3d-printer-file-generator)
-    - [Crontab](#crontab)
-    - [Education Tools](#education-tools)
-    - [Git Download](#git-download)
-    - [Json Viewer](#json-viewer)
-    - [Online Editor](#online-editor)
-    - [Regexp](#regexp)
-  - [Web Online Services](#web-online-services)
-    - [Avatar Generator](#avatar-generator)
-    - [Cron Jobs](#cron-jobs)
-    - [Dns Check](#dns-check)
-    - [Fake Data Generators](#fake-data-generators)
-    - [Fake Email Service](#fake-email-service)
-    - [Font Generator](#font-generator)
-    - [Image Optimizer](#image-optimizer)
-    - [Json Generators](#json-generators)
-    - [Localhost Tunneling](#localhost-tunneling)
-    - [Online Sketch\&Photoshop Alternatives](#online-sketchphotoshop-alternatives)
-    - [Virus Check](#virus-check)
-  - [Contributing](#contributing)
-  - [License](#license)
+- [Web Online Tools](#web-online-tools)
+  - [3D Printer File Generator](#3d-printer-file-generator) (1)
+  - [Crontab](#crontab) (2)
+  - [Developer Toolbox](#developer-toolbox) (1)
+  - [Education Tools](#education-tools) (1)
+  - [Git Download](#git-download) (3)
+  - [Json Viewer](#json-viewer) (4)
+  - [Online Editor](#online-editor) (5)
+  - [Regexp](#regexp) (2)
+- [Web Online Services](#web-online-services)
+  - [Avatar Generator](#avatar-generator) (2)
+  - [Cron Jobs](#cron-jobs) (1)
+  - [Dns Check](#dns-check) (5)
+  - [Fake Data Generators](#fake-data-generators) (5)
+  - [Fake Email Service](#fake-email-service) (4)
+  - [Font Generator](#font-generator) (1)
+  - [Image Optimizer](#image-optimizer) (2)
+  - [Json Generators](#json-generators) (2)
+  - [Localhost Tunneling](#localhost-tunneling) (2)
+  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (9)
+  - [Virus Check](#virus-check) (1)
 
 ## Web Online Tools
 
@@ -44,6 +41,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
+
+### Developer Toolbox
+
+- [Buidl Now!](https://buidlnow.com) - 109 free developer tools for formatting, converting, encoding, hashing and generating data, plus 35 Ethereum tools, with no account needed. 🆓 [🔓](https://github.com/pzzaworks/buidl-now)
 
 ### Education Tools
 
