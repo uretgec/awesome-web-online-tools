@@ -27,6 +27,10 @@ class Legacy(unittest.TestCase):
         items = [item("import", ours=True), item("import", author="Owner"), item("import", labels=["legacy-queue"])]
         self.assertEqual(L.plan(items, "o/r", "owner"), [])
 
+    def test_real_submissions_are_never_legacy(self):
+        items = [item("import", kind="issue", form_shaped=True), item("import", kind="issue", labels=["submission"])]
+        self.assertEqual(L.plan(items, "o/r", "owner"), [])
+
     def test_text_is_built_from_safe_values(self):
         it = item("close: unreachable or unsafe", author="a b; rm -rf", reason="@everyone [x](http://evil) `cmd` | <b>",
                   candidates=[{"url": "https://x.example.com/`a`", "security": False}])

@@ -18,5 +18,5 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
-      - run: python scripts/build.py --check
+      - run: python scripts/build.py --check-data
       - run: python -m unittest discover -s tests

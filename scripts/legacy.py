@@ -51,7 +51,9 @@ def render(template, item, repo):
 def plan(items, repo, owner):
     out = []
     for it in items:
-        if it.get("ours") or it["author"].lower() == owner.lower() or LABEL in it.get("labels", []):
+        # Submissions made with the form are NOT legacy, even if they are missing the label: the check workflow owns them.
+        if it.get("ours") or it.get("form_shaped") or "submission" in it.get("labels", []) \
+                or it["author"].lower() == owner.lower() or LABEL in it.get("labels", []):
             continue
         act = it["action"]
         if act == "close: policy":

@@ -152,7 +152,8 @@ def collect(vt_limit):
         urls = urls_in_text(i.get("body") or "") + urls_in_text(i["title"])
         items.append({"kind": "issue", "number": i["number"], "title": i["title"], "author": (i.get("author") or {}).get("login", "?"),
                       "created": i["createdAt"][:10], "candidates": [{"name": i["title"], "url": u, "desc": "", "flags": []} for u in urls[:2]],
-                      "other_files": [], "new_headings": [], "ours": False, "labels": [l["name"] for l in i.get("labels", [])]})
+                      "other_files": [], "new_headings": [], "ours": False, "labels": [l["name"] for l in i.get("labels", [])],
+                      "form_shaped": "### Tool name" in (i.get("body") or "")})
 
     for it in items:
         for c in it["candidates"]:

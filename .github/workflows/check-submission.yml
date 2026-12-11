@@ -1,22 +1,40 @@
 name: Check submission
 
-# Runs when someone submits (or edits) an "Add a tool" issue. Posts one comment with the checks.
+# Runs when someone submits (or edits) an "Add a tool" issue, when the label "submission" is added by hand,
+# when a maintainer comments /recheck, and on demand for any issue number. Posts one comment with the checks.
 # Note: issue events always use the workflow on the default branch.
 on:
   issues:
-    types: [opened, edited]
+    types: [opened, edited, labeled]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+    inputs:
+      issue_number:
+        description: "Issue number to (re)check"
+        required: true
 
 permissions:
   contents: read
   issues: write
 
 concurrency:
-  group: submission-${{ github.event.issue.number }}
+  group: submission-${{ inputs.issue_number || github.event.issue.number }}
   cancel-in-progress: true
 
 jobs:
   check:
-    if: contains(github.event.issue.labels.*.name, 'submission')
+    # What counts as a submission is decided by its CONTENT (the form's headings), not by a label: GitHub skips form
+    # labels that do not exist yet, and issues opened another way (API, pasted text) never get them.
+    # Other issues (health report, broken-tool reports) are ignored. /recheck is for maintainers only.
+    if: >-
+      github.event_name == 'workflow_dispatch' ||
+      (github.event_name == 'issues' &&
+        (github.event.action != 'labeled' || github.event.label.name == 'submission') &&
+        (contains(github.event.issue.body, '### Tool name') || contains(github.event.issue.labels.*.name, 'submission'))) ||
+      (github.event_name == 'issue_comment' && !github.event.issue.pull_request &&
+        startsWith(github.event.comment.body, '/recheck') &&
+        contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
@@ -25,17 +43,35 @@ jobs:
         with:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
-      - name: Run checks
+      - name: Load the issue
         env:
           # The issue text is untrusted: it only goes through environment variables, never into the script text.
-          ISSUE_BODY: ${{ github.event.issue.body }}
-          ISSUE_AUTHOR: ${{ github.event.issue.user.login }}
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          EVENT_NAME: ${{ github.event_name }}
+          INPUT_NUMBER: ${{ inputs.issue_number }}
+          EVENT_NUMBER: ${{ github.event.issue.number }}
+          EVENT_BODY: ${{ github.event.issue.body }}
+          EVENT_AUTHOR: ${{ github.event.issue.user.login }}
+        run: |
+          number="${INPUT_NUMBER:-$EVENT_NUMBER}"
+          case "$number" in ''|*[!0-9]*) echo "bad issue number"; exit 1 ;; esac
+          echo "NUMBER=$number" >> "$GITHUB_ENV"
+          if [ "$EVENT_NAME" = "workflow_dispatch" ]; then
+            gh issue view "$number" --repo "$REPO" --json body --jq .body > body.md
+            gh issue view "$number" --repo "$REPO" --json author --jq .author.login > author.txt
+          else
+            printf '%s' "$EVENT_BODY" > body.md
+            printf '%s' "$EVENT_AUTHOR" > author.txt
+          fi
+      - name: Run checks
+        env:
           GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
         run: |
-          printf '%s' "$ISSUE_BODY" > body.md
+          export ISSUE_AUTHOR="$(cat author.txt)"
           python scripts/submission.py check --body-file body.md --out comment.md
-      - name: Post or update the comment
+      - name: Label the issue and post or update the comment
         uses: actions/github-script@v7
         with:
           script: |
@@ -43,7 +79,17 @@ jobs:
             const body = fs.readFileSync('comment.md', 'utf8');
             const marker = '<!-- tool-check -->';
             const { owner, repo } = context.repo;
-            const issue_number = context.issue.number;
+            const issue_number = Number(process.env.NUMBER);
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: 'submission' });
+            } catch (e) {
+              await github.rest.issues.createLabel({ owner, repo, name: 'submission', color: '0e8a16', description: 'Add a tool submission' });
+            }
+            await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['submission'] });
+            // A real submission must never be picked up by the old-submission cleanup.
+            try {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'legacy-queue' });
+            } catch (e) { /* label was not there */ }
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
             const mine = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
             if (mine) {
