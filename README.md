@@ -3,7 +3,7 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**56 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**58 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -16,9 +16,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (1)
-  - [Json Viewer](#json-viewer) (4)
+  - [Json Viewer](#json-viewer) (5)
   - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (2)
+  - [Regexp](#regexp) (3)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -66,6 +66,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [JSON Editor Online](https://jsoneditoronline.org/) - View, edit and format JSON side by side in a tree view and a code editor. 💰 ⭐
 - [Code Beautify JSON Viewer](https://codebeautify.org/jsonviewer) - Online JSON viewer, beautifier, formatter, minifier and converter. 🆓
+- [DataHub JSON Formatter](https://datahub.ac.cn/tools/json-formatter/) - Formats, minifies, and previews JSON in the browser while preserving large integer IDs such as 9007199254740993. 🆓
 - [JSON Formatter](https://jsonformatter.org/json-editor) - Edit, validate and format JSON from text, files or URLs. 🆓
 - [JSON to Table](https://json-to-table.com/) - Convert JSON data to a table. 🆓
 
@@ -80,6 +81,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Regexp
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
+- [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
 
 ### Sprite Sheet & Game Dev Tools
