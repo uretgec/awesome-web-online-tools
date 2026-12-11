@@ -35,6 +35,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### 3D Printer File Generator
 
 - [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
+- [Modelfy 3D](https://modelfy.art/) - Browser-based AI image-to-3D and text-to-3D model generator with direct STL and GLB export for 3D printing. 🆓
 
 ### Crontab
 
