@@ -44,6 +44,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
 
+### Audio Converter
+
+- [SCloudConverter](https://scloudconverter.com) - Fast browser-based SoundCloud to MP3 audio converter with zero registration or software downloads. 🆓
+
 ### Developer Toolbox
 
 - [Buidl Now!](https://buidlnow.com) - 109 free developer tools for formatting, converting, encoding, hashing and generating data, plus 35 Ethereum tools, with no account needed. 🆓 [🔓](https://github.com/pzzaworks/buidl-now)
