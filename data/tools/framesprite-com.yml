@@ -1,0 +1,9 @@
+name: "FrameSprite Free Sprite Sheet Tools"
+url: https://www.framesprite.com/tools/sprite-sheet
+category: sprite-sheet-game-dev-tools
+description: "Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: 2017303100

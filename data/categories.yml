@@ -79,3 +79,7 @@
 - id: json-formatter
   name: "JSON Formatter"
   group: tools
+
+- id: sprite-sheet-game-dev-tools
+  name: "Sprite Sheet & Game Dev Tools"
+  group: tools
