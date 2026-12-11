@@ -3,7 +3,7 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**55 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**56 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -12,6 +12,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
   - [Crontab](#crontab) (2)
+  - [Developer Toolbox](#developer-toolbox) (1)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (1)
@@ -42,6 +43,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
+
+### Developer Toolbox
+
+- [Buidl Now!](https://buidlnow.com) - 109 free developer tools for formatting, converting, encoding, hashing and generating data, plus 35 Ethereum tools, with no account needed. 🆓 [🔓](https://github.com/pzzaworks/buidl-now)
 
 ### Education Tools
 
