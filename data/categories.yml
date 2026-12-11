@@ -75,3 +75,7 @@
 - id: 3d-printer-file-generator
   name: "3D Printer File Generator"
   group: tools
+
+- id: sprite-sheet-game-dev-tools
+  name: "Sprite Sheet & Game Dev Tools"
+  group: tools
