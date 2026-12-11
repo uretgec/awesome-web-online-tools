@@ -1,0 +1,9 @@
+name: "Online Ctrl+H"
+url: https://ctrlh.pages.dev/
+category: regexp
+description: "Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: alldevapp
