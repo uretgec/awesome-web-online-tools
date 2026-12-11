@@ -3,7 +3,7 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
-**53 tools in 18 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**54 tools in 19 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -14,6 +14,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Crontab](#crontab) (2)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
+  - [JSON Formatter](#json-formatter) (1)
   - [Json Viewer](#json-viewer) (4)
   - [Online Editor](#online-editor) (5)
   - [Regexp](#regexp) (2)
@@ -50,6 +51,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [DownGit](https://minhaskamal.github.io/DownGit/#/home) - Download or create a download link for any public GitHub directory or file. 🆓 [🔓](https://github.com/MinhasKamal/DownGit)
 - [Git Download Manager](https://gitdownloadmanager.com) - Download selected files and folders from public GitHub, Bitbucket and GitLab repos as a zip. 🆓
 - [GitZip](https://kinolien.github.io/gitzip/) - Download a sub-folder of a GitHub repository as a zip. 🆓 [🔓](https://github.com/KinoLien/gitzip)
+
+### JSON Formatter
+
+- [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
 
 ### Json Viewer
 
