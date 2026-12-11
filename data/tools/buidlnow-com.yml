@@ -1,0 +1,10 @@
+name: "Buidl Now!"
+url: https://buidlnow.com
+category: developer-toolbox
+description: "109 free developer tools for formatting, converting, encoding, hashing and generating data, plus 35 Ethereum tools, with no account needed."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/pzzaworks/buidl-now
+status: active      # active | archived
+added_at: '2026-12-11'
+submitted_by: pzzaworks
