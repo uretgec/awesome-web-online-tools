@@ -82,6 +82,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Avataaars Generator](https://getavataaars.com/) - Free online avatar generator. 🆓
 - [Hexatar](https://www.hexatar.com/) - Create a scalable vector avatar and save it as SVG, PDF or PNG. 🆓
+- [Profile Photo Maker](https://profilephotomaker.com/) - Free profile picture maker that removes the background, centers the face and exports a circle, rounded or square photo. 🆓
 
 ### Cron Jobs
 
