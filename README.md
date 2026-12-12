@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**61 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**63 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -16,10 +16,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Crontab](#crontab) (2)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (1)
+  - [JSON Formatter](#json-formatter) (2)
   - [Json Viewer](#json-viewer) (6)
   - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (3)
+  - [Regexp](#regexp) (4)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -58,6 +58,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### JSON Formatter
 
 - [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
+- [Calculation Hub JSON Formatter & Validator](https://calculation-hub.com/tools/json-formatter-validator) - Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account. 🆓
 
 ### Json Viewer
 
@@ -80,6 +81,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
+- [Regex Tester](https://codigoaoponto.com/en/tools/regex-tester) - Test JavaScript regular expressions with live match highlighting and capture groups. 🆓
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
 
 ### Sprite Sheet & Game Dev Tools
