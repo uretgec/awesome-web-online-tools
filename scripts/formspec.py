@@ -27,7 +27,8 @@ CHECKS = [
     "I searched the list and this tool is not already in it",
 ]
 INTRO = ("Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security "
-         "reputation) and then reviewed by a maintainer. Nothing is merged automatically.")
+         "reputation) and then reviewed by a maintainer. Nothing is merged automatically. "
+         "We list the specific tools you like and use, one entry per tool: please do not submit collections of tools.")
 
 
 def _input(id_, key, desc, placeholder, required=True):
@@ -39,8 +40,8 @@ def _input(id_, key, desc, placeholder, required=True):
 def form(category_names):
     body = [
         {"type": "markdown", "attributes": {"value": INTRO}},
-        _input("name", "name", "The tool's own name.", "TinyPNG"),
-        _input("url", "url", "Direct link to the tool. Must start with https://", "https://example.com/tool"),
+        _input("name", "name", "The name of the one specific tool you use, not of a collection of tools.", "TinyPNG"),
+        _input("url", "url", "Link directly to the tool's own page, not a homepage with many tools. Must start with https://", "https://example.com/tool"),
         {"type": "dropdown", "id": "category",
          "attributes": {"label": L["category"], "options": sorted(category_names, key=str.casefold) + [OTHER]},
          "validations": {"required": True}},

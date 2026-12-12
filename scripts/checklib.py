@@ -10,7 +10,9 @@ from datetime import datetime, timezone
 from urllib.parse import urljoin, urlparse, urlunparse
 
 import requests
+import settings
 
+SETTINGS = settings.load()
 UA = "awesome-web-online-tools-checker/1.0 (+https://github.com/uretgec/awesome-web-online-tools)"
 MAX_BODY = 1_000_000
 MAX_HOPS = 5
@@ -228,12 +230,12 @@ def check_body(res, text, final_host):
             res.add("content", "warn", f"meta-refresh sends visitors to another domain ({target})", "security")
     if ADNET_RE.search(text):
         res.add("content", "warn", "references an ad network known for aggressive pop-up ads", "policy")
-    if PARKED_RE.search(text) or len(text.strip()) < 300:
+    if PARKED_RE.search(text) or len(text.strip()) < SETTINGS["parked_min_chars"]:
         res.add("content", "warn", "page looks parked or nearly empty; the tool may be gone", "availability")
     hosts = {urlparse(urljoin("https://" + final_host + "/", s)).hostname for s in SCRIPT_SRC_RE.findall(text)}
     hosts.discard(None)
     third = {h for h in hosts if registrable(h) != registrable(final_host)}
-    if len(third) > 10:
+    if len(third) > SETTINGS["max_third_party_scripts"]:
         res.add("content", "warn", f"loads scripts from {len(third)} third-party hosts", "policy")
 
 
@@ -288,7 +290,7 @@ def check_basic(url, session=None):
             res.add("https", "pass", "served over HTTPS", "policy")
         try:
             days = cert_days_left(fp.hostname, fp.port or 443)
-            lvl = "warn" if days < 14 else "pass"
+            lvl = "warn" if days < SETTINGS["cert_warn_days"] else "pass"
             res.add("tls", lvl, f"certificate valid, {days} days left", "availability")
         except Exception:
             res.add("tls", "info", "could not read certificate expiry")
@@ -328,7 +330,7 @@ def check_basic(url, session=None):
             age = domain_age_days(fp.hostname, session)
             if age is None:
                 res.add("domain", "info", "domain registration date unknown")
-            elif age < 90:
+            elif age < SETTINGS["young_domain_days"]:
                 res.add("domain", "warn", f"domain registered only {age} days ago", "security")
             else:
                 res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
@@ -462,7 +464,7 @@ def apply_vt(res, rep, url):
     base = f"VirusTotal: {mal} malicious, {sus} suspicious of {total} engines"
     google = any(n.lower().replace(" ", "") == "googlesafebrowsing" and c == "malicious" for n, c in flagged.items())
     reliable = any(n.lower() in RELIABLE_ENGINES for n in flagged)
-    if google or mal >= 3:
+    if google or mal >= SETTINGS["vt_malicious_fail"]:
         res.add("virustotal", "fail", f"{base}; flagged by {md_cell(names)} ({link})", "security")
     elif len(flagged) >= 2 or reliable:
         res.add("virustotal", "warn", f"{base}; flagged by {md_cell(names)} ({link})", "security")

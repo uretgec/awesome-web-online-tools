@@ -17,6 +17,13 @@ import build as B
 import checklib as C
 import formspec as F
 
+# Tool collections ("154 free online tools", "all-in-one") are not accepted: the list is about the specific tools
+# people use. Explicit patterns are refused; softer hints are only shown to the maintainer.
+SUITE_RE = re.compile(r"\b\d{2,}\+?\s+(?:[\w-]+\s+){0,4}?(?:tools|utilities|calculators|generators|converters)\b"
+                      r"|\ball[- ]in[- ]one\b|\b(?:collection|suite|bundle|set)\s+of\s+(?:[\w-]+\s+){0,3}?(?:tools|utilities)\b", re.I)
+SUITE_HINT_RE = re.compile(r"toolbox|toolkit|\btools?\s*hub\b|\butilities\b|\b(?:developer|dev|web|online)\s+tools\b", re.I)
+SUITE_MESSAGE = ("This looks like a collection of tools. Please submit the one specific tool you use, linking directly to its own page "
+                 "and choosing its category (one entry per tool). If the site has several tools you like, submit them one by one.")
 BAD_CHARS = re.compile(r"[<>@\[\]`\x00-\x1f]")
 REPO_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org"}
 MARKER = "<!-- tool-check -->"
@@ -100,6 +107,12 @@ def interpret(fields, checked, cats, tools, author, today=None):
     if not 15 <= len(desc) <= 160 or "\n" in desc or BAD_CHARS.search(desc) or re.search(r"https?://|www\.", desc, re.I):
         errors.append("Description must be 15-160 characters on one line, with no links and no < > @ [ ] or backticks.")
 
+    cfg = C.SETTINGS
+    if cfg["block_suites"] and SUITE_RE.search(f"{name} {desc}"):
+        errors.append(SUITE_MESSAGE)
+    elif SUITE_HINT_RE.search(f"{name} {desc}"):
+        warnings.append("The name or description hints at a collection of tools; check that this is one specific tool.")
+
     repo = g("repo")
     if repo:
         rp = urlparse(repo)
@@ -114,8 +127,8 @@ def interpret(fields, checked, cats, tools, author, today=None):
 
     author = author if re.fullmatch(r"[A-Za-z0-9-]{1,39}", author or "") else "unknown"
 
+    host, full = B.norm_url(url) if p.hostname else ("", "")
     if not errors or p.scheme == "https":
-        host, full = B.norm_url(url) if p.hostname else ("", "")
         for t in tools:
             th, tf = B.norm_url(t["url"])
             if full and tf == full:
@@ -125,6 +138,12 @@ def interpret(fields, checked, cats, tools, author, today=None):
                     warnings.append(f"This URL was archived before (`{t['id']}`): {t.get('archived_reason', 'no reason recorded')}")
             elif host and th == host and t["status"] == "active":
                 warnings.append(f"Same website as `{t['id']}`; a maintainer will check it is a different tool.")
+
+    if host and C.registrable(host) not in C.SHARED_HOSTS:
+        same = [t["id"] for t in tools if t["status"] == "active" and C.registrable(B.norm_url(t["url"])[0]) == C.registrable(host)]
+        if len(same) >= cfg["max_per_host"]:
+            errors.append(f"This website already has {len(same)} entries in the list (limit {cfg['max_per_host']}). "
+                          "Please pick the ones you use most.")
 
     data = None
     if not errors:
@@ -191,7 +210,10 @@ def cmd_check(a):
     safety = ""
     if info["url_ok"] and not any("already in the list" in e for e in info["errors"]):
         url = fields.get(F.L["url"], "").strip()
-        safety = C.markdown(check_tool.run(url, use_gsb=True, use_vt=True))
+        res = check_tool.run(url, use_gsb=True, use_vt=True)
+        if SUITE_HINT_RE.search(res.title or "") or SUITE_RE.search(res.title or ""):
+            info["warnings"].append("The page title hints at a collection of tools; check that this is one specific tool.")
+        safety = C.markdown(res)
     Path(a.out).write_text(comment(info, safety), encoding="utf-8")
     print(f"errors: {len(info['errors'])}, warnings: {len(info['warnings'])}")
 

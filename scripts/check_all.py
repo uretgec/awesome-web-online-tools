@@ -118,7 +118,7 @@ def main():
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vt-limit", type=int, default=20)
-    ap.add_argument("--alert-after", type=int, default=2)
+    ap.add_argument("--alert-after", type=int, default=C.SETTINGS["dead_after_weeks"])
     ap.add_argument("--no-gsb", action="store_true")
     ap.add_argument("--no-vt", action="store_true")
     a = ap.parse_args()

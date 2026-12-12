@@ -1,0 +1,129 @@
+import sys, tempfile, unittest
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+import build as B
+import checklib as C
+import settings as ST
+import submission as S
+from test_submission import body, CATS, TOOLS
+import formspec as F
+
+
+def run(**kw):
+    fields, checked = S.parse(body(**kw))
+    return S.interpret(fields, checked, CATS, TOOLS, "octocat", today="2026-12-12")
+
+
+def write(text):
+    p = Path(tempfile.mkdtemp()) / "settings.yml"; p.write_text(text); return p
+
+
+class Settings(unittest.TestCase):
+    def test_repository_file_is_valid_and_complete(self):
+        self.assertEqual(ST.validate(), [])
+        raw = ST.load(); self.assertEqual(set(raw), set(ST.DEFAULTS))
+
+    def test_missing_file_and_missing_keys_use_defaults(self):
+        self.assertEqual(ST.load(Path("/nonexistent/settings.yml")), ST.DEFAULTS)
+        self.assertEqual(ST.load(write("young_domain_days: 30\n"))["cert_warn_days"], 14)
+
+    def test_typos_and_bad_values_are_caught(self):
+        self.assertTrue(ST.validate(write("young_domian_days: 30\n")))
+        self.assertTrue(ST.validate(write("young_domain_days: 0\n")))
+        self.assertTrue(ST.validate(write("young_domain_days: soon\n")))
+        self.assertTrue(ST.validate(write("block_suites: yes please\n")))
+        self.assertEqual(ST.validate(write("block_suites: false\nmax_per_host: 5\n")), [])
+
+    def test_build_reports_bad_settings(self):
+        orig = ST.PATH
+        try:
+            ST.PATH = write("nonsense: 1\n")
+            _, _, errors, _ = B.load()
+        finally:
+            ST.PATH = orig
+        self.assertTrue(any("unknown setting" in e for e in errors))
+
+
+class Thresholds(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import requests, test_checks as T
+        cls.srv = T.serve(); cls.url = f"http://localhost:{cls.srv.server_port}/ok"; cls.s = requests.Session()
+
+    def domain_findings(self, age, limit):
+        old_age, old_cfg = C.domain_age_days, dict(C.SETTINGS)
+        try:
+            C.domain_age_days = lambda host, session: age
+            C.SETTINGS["young_domain_days"] = limit
+            r = C.check_basic(self.url, self.s)
+            return [f for f in r.findings if f.check == "domain"]
+        finally:
+            C.domain_age_days = old_age; C.SETTINGS.clear(); C.SETTINGS.update(old_cfg)
+
+    def test_young_domain_uses_the_setting(self):
+        self.assertEqual(self.domain_findings(50, 90)[0].level, "warn")     # younger than the limit: warning stays
+        self.assertEqual(self.domain_findings(50, 30)[0].level, "pass")     # limit lowered: no warning
+        self.assertEqual(self.domain_findings(400, 90)[0].level, "pass")
+
+    def test_vt_threshold(self):
+        old = dict(C.SETTINGS)
+        try:
+            rep = {"stats": {"malicious": 2, "harmless": 50}, "results": {"X": {"category": "malicious"}, "Y": {"category": "malicious"}}}
+            r = C.Result(url="u"); C.apply_vt(r, rep, "https://x.test/"); self.assertEqual(r.verdict, "warn")
+            C.SETTINGS["vt_malicious_fail"] = 2
+            r = C.Result(url="u"); C.apply_vt(r, rep, "https://x.test/"); self.assertEqual(r.verdict, "fail")
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
+
+class Suites(unittest.TestCase):
+    def test_collections_are_refused_with_a_helpful_message(self):
+        for d in ("UtilShed: 100+ free online developer tools", "All-in-one toolbox for developers online", "A collection of handy developer tools"):
+            errs = run(description=d)["errors"]
+            self.assertTrue(any("collection of tools" in e for e in errs), d)
+
+    def test_single_tools_pass_and_hints_only_warn(self):
+        self.assertEqual(run()["errors"], [])
+        i = run(description="Handy developer tools for quick checks on the go")
+        self.assertEqual(i["errors"], []); self.assertTrue(any("collection" in w for w in i["warnings"]))
+
+    def test_blocking_can_be_switched_off(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["block_suites"] = False
+            self.assertEqual(run(description="UtilShed: 100+ free online developer tools")["errors"], [])
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
+    def test_per_host_limit(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["max_per_host"] = 1
+            # rdtoc-style: one site that already has an entry in the list
+            existing = next(t for t in TOOLS if t["status"] == "active")
+            host = existing["url"].split("/")[2]
+            i = run(url=f"https://{host}/another-tool")
+            self.assertTrue(any("already has" in e for e in i["errors"]))
+            C.SETTINGS["max_per_host"] = 50
+            self.assertFalse(any("already has" in e for e in run(url=f"https://{host}/another-tool")["errors"]))
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
+    def test_shared_hosts_are_exempt(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["max_per_host"] = 1
+            self.assertFalse(any("already has" in e for e in run(url="https://someone.github.io/tool")["errors"]))
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
+    def test_form_tells_people_up_front(self):
+        f = F.form([c["name"] for c in CATS])
+        text = str(f)
+        self.assertIn("not a homepage with many tools", text); self.assertIn("collections of tools", text)
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -10,6 +10,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 import yaml
 import formspec
+import settings
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA, TPL = ROOT / "data", ROOT / "templates"
@@ -52,6 +53,7 @@ def load():
             errors.append(f"categories.yml: duplicate id {c['id']}")
         cat_ids.add(c["id"])
 
+    errors += settings.validate()
     tools, seen_full, seen_host = [], {}, {}
     for f in sorted((DATA / "tools").glob("*.yml")):
         t = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
