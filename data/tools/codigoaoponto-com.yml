@@ -1,0 +1,9 @@
+name: "Regex Tester"
+url: https://codigoaoponto.com/en/tools/regex-tester
+category: regexp
+description: "Test JavaScript regular expressions with live match highlighting and capture groups."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-12'
+submitted_by: thiagonunesbatista
