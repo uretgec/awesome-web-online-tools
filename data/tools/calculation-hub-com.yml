@@ -1,0 +1,9 @@
+name: "Calculation Hub JSON Formatter & Validator"
+url: https://calculation-hub.com/tools/json-formatter-validator
+category: json-formatter
+description: "Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-12'
+submitted_by: saguiitay
