@@ -3,6 +3,8 @@
 
 > Free, online, no-install web tools for developers and programmers. Every entry is checked automatically and approved by a human.
 
+> **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
+
 **59 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
