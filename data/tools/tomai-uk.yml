@@ -1,0 +1,9 @@
+name: "tomai.uk Temporary Email"
+url: https://tomai.uk/en/tools/temp-mail
+category: fake-email-service
+description: "Disposable temporary email inbox that receives mail for one hour, no signup, in 11 languages."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-12'
+submitted_by: 520hejiang
