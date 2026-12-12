@@ -1,0 +1,8 @@
+name: "DNS Leak Check"
+url: https://tools.thecitedbrand.com/dns-leak-check/
+category: dns-check
+description: "Free browser-based DNS leak check that shows your visible IP and DNS information and links to full resolver tests, with no sign-up."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2026-12-12'
+submitted_by: mateenmateen0086-wq
