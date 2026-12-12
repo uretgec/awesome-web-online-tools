@@ -1,0 +1,48 @@
+name: Decline submission
+
+# A maintainer adds a label such as "declined: collection" to a submission issue. This posts a friendly explanation
+# for the submitter and closes the issue as "not planned". Labels: declined, declined: collection, declined: unsafe,
+# declined: policy, declined: duplicate. (They are created automatically by the Check submission workflow.)
+on:
+  issues:
+    types: [labeled]
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: decline-${{ github.event.issue.number }}
+  cancel-in-progress: false
+
+jobs:
+  decline:
+    if: >-
+      startsWith(github.event.label.name, 'declined') &&
+      (contains(github.event.issue.body, '### Tool name') || contains(github.event.issue.labels.*.name, 'submission'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Only maintainers may decline
+        env:
+          GH_TOKEN: ${{ github.token }}
+          SENDER: ${{ github.event.sender.login }}
+          REPO: ${{ github.repository }}
+        run: |
+          perm=$(gh api "repos/$REPO/collaborators/$SENDER/permission" --jq .permission)
+          case "$perm" in admin|maintain|write) ;; *) echo "$SENDER may not decline submissions"; exit 1 ;; esac
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Write the message, comment and close
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          LABEL: ${{ github.event.label.name }}
+          AUTHOR: ${{ github.event.issue.user.login }}
+          NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python scripts/decline.py --label "$LABEL" --author "$AUTHOR" --repo "$REPO" --out comment.md
+          gh issue comment "$NUMBER" --repo "$REPO" --body-file comment.md
+          gh issue close "$NUMBER" --repo "$REPO" --reason "not planned"

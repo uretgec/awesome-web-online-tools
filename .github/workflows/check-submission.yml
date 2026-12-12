@@ -80,10 +80,21 @@ jobs:
             const marker = '<!-- tool-check -->';
             const { owner, repo } = context.repo;
             const issue_number = Number(process.env.NUMBER);
-            try {
-              await github.rest.issues.getLabel({ owner, repo, name: 'submission' });
-            } catch (e) {
-              await github.rest.issues.createLabel({ owner, repo, name: 'submission', color: '0e8a16', description: 'Add a tool submission' });
+            const wanted = [
+              ['submission', '0e8a16', 'Add a tool submission'],
+              ['approved', '0e8a16', 'Maintainer approved: opens the pull request'],
+              ['declined', 'B60205', 'Maintainer declined: explains and closes'],
+              ['declined: collection', 'B60205', 'Declined: a collection of tools'],
+              ['declined: unsafe', 'B60205', 'Declined: flagged by the safety checks'],
+              ['declined: policy', 'B60205', 'Declined: content policy'],
+              ['declined: duplicate', 'B60205', 'Declined: already in the list'],
+            ];
+            for (const [name, color, description] of wanted) {
+              try {
+                await github.rest.issues.getLabel({ owner, repo, name });
+              } catch (e) {
+                await github.rest.issues.createLabel({ owner, repo, name, color, description });
+              }
             }
             await github.rest.issues.addLabels({ owner, repo, issue_number, labels: ['submission'] });
             // A real submission must never be picked up by the old-submission cleanup.
