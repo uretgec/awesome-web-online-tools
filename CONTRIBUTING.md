@@ -11,7 +11,7 @@ A tool is accepted when it:
 
 Need a new category? Choose **Other** in the form and suggest a name; the maintainer confirms it in the pull request.
 
-Pull requests that edit `README.md` (or anything except `data/tools/<id>.yml`) are closed automatically with a pointer to the form, because the README is generated.
+Please use the form rather than a pull request: `README.md` is generated from `data/`, so pull requests that edit it cannot be merged.
 
 ## Broken or unsafe tools
 Use the **Report a broken or unsafe tool** issue form. The list is also re-checked automatically every week.
