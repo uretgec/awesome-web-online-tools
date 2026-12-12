@@ -35,6 +35,9 @@ class Settings(unittest.TestCase):
         self.assertTrue(ST.validate(write("young_domain_days: soon\n")))
         self.assertTrue(ST.validate(write("block_suites: yes please\n")))
         self.assertEqual(ST.validate(write("block_suites: false\nmax_per_host: 5\n")), [])
+        self.assertTrue(ST.validate(write("suite_block_words: toolbox\n")))          # must be a list
+        self.assertTrue(ST.validate(write("suite_hint_words: [hub, '']\n")))        # no empty words
+        self.assertEqual(ST.validate(write("suite_hint_words: [hub, studio]\n")), [])
 
     def test_build_reports_bad_settings(self):
         orig = ST.PATH
@@ -88,6 +91,43 @@ class Suites(unittest.TestCase):
         self.assertEqual(run()["errors"], [])
         i = run(description="Handy developer tools for quick checks on the go")
         self.assertEqual(i["errors"], []); self.assertTrue(any("collection" in w for w in i["warnings"]))
+
+    def test_the_issue_116_case_is_refused(self):
+        i = run(name="Free Developer & AI Utility Hub",
+                description="Check Shopify catalog and redirect CSVs, batch request files, model evaluation scores and game translations in your browser.")
+        self.assertTrue(any("collection of tools" in e for e in i["errors"]))
+
+    def test_hints_only_warn(self):
+        i = run(name="Peak Utility Pad")                       # "utility" alone is only a hint
+        self.assertEqual(i["errors"], []); self.assertTrue(any("hints" in w for w in i["warnings"]))
+        i = run(description="Resize, crop, rotate, flip and convert pictures right in your browser quickly")   # five functions listed
+        self.assertEqual(i["errors"], []); self.assertTrue(any("hints" in w for w in i["warnings"]))
+        i = run(name="Docker Hub Mirror Checker")             # "hub" is a hint, a real single tool name may contain it
+        self.assertEqual(i["errors"], [])
+
+    def test_bucket_categories_are_refused(self):
+        for bad in ("Developer Toolbox", "Misc", "Other things", "Online Utilities", "General Tools"):
+            self.assertTrue(any("catch-all" in e for e in run(category=F.OTHER, new_category=bad)["errors"]), bad)
+        self.assertEqual(run(category=F.OTHER, new_category="Color Picker")["errors"], [])
+
+    def test_ai_site_hosts_count_as_shared(self):
+        self.assertIn(C.registrable("developer-release-checks.peakedart9.chatgpt.site"), C.SHARED_HOSTS)
+
+    def test_the_check_comment_reads_review_not_pass_when_there_is_a_hint(self):
+        import check_tool, os
+        old_run, old_env = check_tool.run, os.environ.get("ISSUE_AUTHOR")
+        def fake(url, use_gsb=True, use_vt=True, session=None):
+            r = C.Result(url=url, final_url=url, status=200, title="Peak Utility Hub Studio")
+            r.add("reachable", "pass", "HTTP 200", "availability"); return r
+        try:
+            check_tool.run = fake
+            d = Path(tempfile.mkdtemp()); (d / "b.md").write_text(body(name="Peak Utility Pad"))
+            class A: body_file = str(d / "b.md"); out = str(d / "c.md")
+            S.cmd_check(A)
+            text = (d / "c.md").read_text()
+        finally:
+            check_tool.run = old_run
+        self.assertIn("REVIEW", text); self.assertIn("scope", text)
 
     def test_blocking_can_be_switched_off(self):
         old = dict(C.SETTINGS)

@@ -20,7 +20,10 @@ ALLOW_PRIVATE = os.environ.get("CHECK_ALLOW_PRIVATE") == "1"  # tests only
 
 SHARED_HOSTS = {"github.io", "gitlab.io", "pages.dev", "netlify.app", "vercel.app", "web.app",
                 "firebaseapp.com", "herokuapp.com", "glitch.me", "onrender.com", "workers.dev",
-                "fly.dev", "surge.sh", "replit.app", "repl.co", "streamlit.app", "hf.space"}
+                "fly.dev", "surge.sh", "replit.app", "repl.co", "streamlit.app", "hf.space",
+                "chatgpt.site", "lovable.app", "lovableproject.com", "replit.dev", "notion.site", "webflow.io", "wixsite.com",
+                "weebly.com", "blogspot.com", "wordpress.com", "railway.app", "koyeb.app", "deno.dev", "csb.app",
+                "ngrok-free.app", "trycloudflare.com", "azurestaticapps.net", "appspot.com", "run.app", "amplifyapp.com"}
 TWO_LEVEL = {"co.uk", "org.uk", "com.tr", "org.tr", "net.tr", "gen.tr", "com.au", "co.jp",
              "co.in", "com.br", "co.nz", "com.cn", "co.kr", "com.mx"}
 

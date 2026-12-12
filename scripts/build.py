@@ -54,6 +54,10 @@ def load():
         cat_ids.add(c["id"])
 
     errors += settings.validate()
+    block = settings.words_re(settings.load()["suite_block_words"])
+    for c in cats:
+        if block and block.search(c.get("name", "")):
+            warnings.append(f"categories.yml: category {c['name']!r} looks like a collection bucket; consider removing it")
     tools, seen_full, seen_host = [], {}, {}
     for f in sorted((DATA / "tools").glob("*.yml")):
         t = yaml.safe_load(f.read_text(encoding="utf-8")) or {}

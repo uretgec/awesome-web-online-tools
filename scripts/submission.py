@@ -16,17 +16,38 @@ import yaml
 import build as B
 import checklib as C
 import formspec as F
+import settings
 
 # Tool collections ("154 free online tools", "all-in-one") are not accepted: the list is about the specific tools
 # people use. Explicit patterns are refused; softer hints are only shown to the maintainer.
 SUITE_RE = re.compile(r"\b\d{2,}\+?\s+(?:[\w-]+\s+){0,4}?(?:tools|utilities|calculators|generators|converters)\b"
                       r"|\ball[- ]in[- ]one\b|\b(?:collection|suite|bundle|set)\s+of\s+(?:[\w-]+\s+){0,3}?(?:tools|utilities)\b", re.I)
-SUITE_HINT_RE = re.compile(r"toolbox|toolkit|\btools?\s*hub\b|\butilities\b|\b(?:developer|dev|web|online)\s+tools\b", re.I)
 SUITE_MESSAGE = ("This looks like a collection of tools. Please submit the one specific tool you use, linking directly to its own page "
                  "and choosing its category (one entry per tool). If the site has several tools you like, submit them one by one.")
+CATEGORY_MESSAGE = ("A new category must name a kind of tool (for example \"Color Picker\"), not a collection or a catch-all bucket "
+                    "such as \"Toolbox\", \"Utilities\" or \"Misc\". Please suggest a more specific name or pick an existing category.")
+GENERIC_CATEGORY_RE = re.compile(r"\b(other|general|various|tools)\b", re.I)
 BAD_CHARS = re.compile(r"[<>@\[\]`\x00-\x1f]")
 REPO_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org"}
 MARKER = "<!-- tool-check -->"
+
+
+HINT_MESSAGE = "The name or description hints at a collection of tools; check that this is one specific tool."
+
+
+def suite_block(text):
+    rx = settings.words_re(C.SETTINGS["suite_block_words"])
+    return bool(rx and rx.search(text))
+
+
+def suite_hint(text):
+    rx = settings.words_re(C.SETTINGS["suite_hint_words"])
+    return bool(rx and rx.search(text))
+
+
+def many_functions(desc):
+    """A description that lists five or more different things reads like a hub, not one tool."""
+    return len([x for x in re.split(r",|;|&|\band\b", desc) if len(x.strip()) > 2]) >= 5
 
 
 def slug(s):
@@ -83,7 +104,9 @@ def interpret(fields, checked, cats, tools, author, today=None):
     cat_name, cat_id, new_cat = g("category"), None, None
     if cat_name == F.OTHER:
         sug = g("new_category")
-        if re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 &/.\-]{1,38}[A-Za-z0-9]", sug) and slug(sug):
+        if C.SETTINGS["block_suites"] and (suite_block(sug) or GENERIC_CATEGORY_RE.search(sug)):
+            errors.append(CATEGORY_MESSAGE)
+        elif re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 &/.\-]{1,38}[A-Za-z0-9]", sug) and slug(sug):
             existing = {c["name"].casefold(): c["id"] for c in cats}
             if sug.casefold() in existing:
                 cat_id = existing[sug.casefold()]
@@ -108,10 +131,10 @@ def interpret(fields, checked, cats, tools, author, today=None):
         errors.append("Description must be 15-160 characters on one line, with no links and no < > @ [ ] or backticks.")
 
     cfg = C.SETTINGS
-    if cfg["block_suites"] and SUITE_RE.search(f"{name} {desc}"):
+    if cfg["block_suites"] and (SUITE_RE.search(f"{name} {desc}") or suite_block(name)):
         errors.append(SUITE_MESSAGE)
-    elif SUITE_HINT_RE.search(f"{name} {desc}"):
-        warnings.append("The name or description hints at a collection of tools; check that this is one specific tool.")
+    elif suite_hint(f"{name} {desc}") or many_functions(desc):
+        warnings.append(HINT_MESSAGE)
 
     repo = g("repo")
     if repo:
@@ -211,8 +234,12 @@ def cmd_check(a):
     if info["url_ok"] and not any("already in the list" in e for e in info["errors"]):
         url = fields.get(F.L["url"], "").strip()
         res = check_tool.run(url, use_gsb=True, use_vt=True)
-        if SUITE_HINT_RE.search(res.title or "") or SUITE_RE.search(res.title or ""):
-            info["warnings"].append("The page title hints at a collection of tools; check that this is one specific tool.")
+        hints = [w for w in info["warnings"] if w == HINT_MESSAGE]
+        if suite_hint(res.title or "") or SUITE_RE.search(res.title or ""):
+            hints.append("The page title hints at a collection of tools; check that this is one specific tool.")
+        info["warnings"] = [w for w in info["warnings"] if w != HINT_MESSAGE]
+        for h in hints[:1]:   # one visible row in the check table, so the verdict reads REVIEW and not PASS
+            res.add("scope", "warn", h, "policy")
         safety = C.markdown(res)
     Path(a.out).write_text(comment(info, safety), encoding="utf-8")
     print(f"errors: {len(info['errors'])}, warnings: {len(info['warnings'])}")

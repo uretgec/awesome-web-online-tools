@@ -1,4 +1,5 @@
 """Tunable numbers for the checks live in data/settings.yml. Missing keys fall back to these defaults."""
+import re
 from pathlib import Path
 
 import yaml
@@ -13,7 +14,17 @@ DEFAULTS = {
     "vt_malicious_fail": 3,        # this many VirusTotal engines saying "malicious" = fail
     "block_suites": True,          # refuse submissions that are a collection of tools
     "max_per_host": 3,             # most entries allowed from one website (shared hosts like github.io are exempt)
+    # A tool NAME with one of these words is refused (it is a collection, not one tool). Also refused as a new category name.
+    "suite_block_words": ["toolbox", "toolkit", "tool hub", "utility hub", "utilities", "all-in-one", "suite", "collection", "bundle", "misc", "miscellaneous"],
+    # Softer hints: shown to the maintainer as a warning, nothing is refused.
+    "suite_hint_words": ["hub", "utility", "platform", "studio", "workbench", "portal", "developer tools", "online tools", "web tools", "dev tools"],
 }
+
+
+def words_re(words):
+    """Whole-word, case-insensitive regex for a list of words/phrases (spaces and dashes match each other)."""
+    parts = [r"(?<![\w])" + re.escape(w.strip()).replace(r"\ ", r"[\s-]+").replace(r"\-", r"[\s-]+") + r"(?![\w])" for w in words if str(w).strip()]
+    return re.compile("|".join(parts), re.I) if parts else None
 
 
 def load(path=None):
@@ -36,6 +47,9 @@ def validate(path=None):
     for k, v in raw.items():
         if k not in DEFAULTS:
             errors.append(f"settings.yml: unknown setting {k!r}")
+        elif isinstance(DEFAULTS[k], list):
+            if not isinstance(v, list) or not all(isinstance(x, str) and x.strip() for x in v):
+                errors.append(f"settings.yml: {k} must be a list of words")
         elif isinstance(DEFAULTS[k], bool):
             if not isinstance(v, bool):
                 errors.append(f"settings.yml: {k} must be true or false")

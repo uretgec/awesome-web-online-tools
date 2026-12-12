@@ -9,3 +9,10 @@ max_third_party_scripts: 10   # more third-party script hosts than this looks ad
 vt_malicious_fail: 3          # this many VirusTotal engines saying "malicious" = fail
 block_suites: true            # refuse submissions that are a collection of tools (all-in-one sites)
 max_per_host: 3               # most entries allowed from one website (github.io, vercel.app etc. are exempt)
+
+# A tool NAME containing one of these words is refused: it is a collection, not one specific tool.
+# The same words are refused in a suggested new category name (no "Toolbox" or "Misc" buckets).
+suite_block_words: [toolbox, toolkit, tool hub, utility hub, utilities, all-in-one, suite, collection, bundle, misc, miscellaneous]
+
+# Softer hints (name, description or page title): shown to you as a warning, nothing is refused.
+suite_hint_words: [hub, utility, platform, studio, workbench, portal, developer tools, online tools, web tools, dev tools]
