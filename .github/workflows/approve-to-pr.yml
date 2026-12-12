@@ -46,7 +46,7 @@ jobs:
           BASE: ${{ github.event.repository.default_branch }}
         run: |
           id=$(cat id.txt)
-          branch="add-tool/$id"
+          branch="add-tool/$ISSUE_NUMBER-$id"   # one branch per issue: two submissions can never share a pull request
           # The pull request only contains the data file(s). README.md and the issue form are generated, so they are
           # NOT part of it (that is what caused merge conflicts); the "Sync README" workflow updates them after the merge.
           # The branch starts at the current commit (nothing new to sign). The change itself is committed through

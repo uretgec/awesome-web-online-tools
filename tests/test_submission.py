@@ -36,7 +36,7 @@ class Submission(unittest.TestCase):
         i = run()
         self.assertEqual(i["errors"], [])
         d = i["data"]
-        self.assertEqual((d["id"], d["category"], d["pricing"], d["client_side"]), ("colorthing-example-com", "image-optimizer", "free", True))
+        self.assertEqual((d["id"], d["category"], d["pricing"], d["client_side"]), ("colorthing-example-com-app", "image-optimizer", "free", True))
         y = yaml.safe_load(S.tool_yaml(d))
         self.assertEqual((y["submitted_by"], y["status"], y["added_at"]), ("octocat", "active", "2026-12-08"))
 
@@ -73,7 +73,9 @@ class Submission(unittest.TestCase):
 
     def test_unique_id_and_shared_host(self):
         self.assertEqual(S.new_id("https://x.example.com/", "X", {"x-example-com"}), "x-example-com-2")
-        self.assertEqual(S.new_id("https://me.github.io/tool", "My Tool", set()), "my-tool")
+        self.assertEqual(S.new_id("https://me.github.io/tool", "My Tool", set()), "me-github-io-tool")
+        self.assertEqual(S.new_id("https://x.example.com/json", "J", set()), "x-example-com-json")
+        self.assertNotEqual(S.new_id("https://x.example.com/json", "J", set()), S.new_id("https://x.example.com/cron", "C", set()))
 
     def test_author_is_validated(self):
         fields, checked = S.parse(body())

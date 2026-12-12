@@ -1,0 +1,35 @@
+name: Close merged submission
+
+# When a bot pull request for a submission is merged, thank the submitter and close the issue.
+# (The pull request also says "Closes #N", this makes sure the issue is closed even if that link is missing.)
+on:
+  pull_request:
+    types: [closed]
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  close:
+    if: >-
+      github.event.pull_request.merged == true &&
+      github.event.pull_request.user.type == 'Bot' &&
+      startsWith(github.event.pull_request.head.ref, 'add-tool/')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/github-script@v7
+        env:
+          HEAD_REF: ${{ github.event.pull_request.head.ref }}
+        with:
+          script: |
+            const m = /^add-tool\/(\d+)-[a-z0-9-]+$/.exec(process.env.HEAD_REF);
+            if (!m) { core.info('The branch name has no issue number; nothing to close.'); return; }
+            const { owner, repo } = context.repo;
+            const issue_number = Number(m[1]);
+            const { data: issue } = await github.rest.issues.get({ owner, repo, issue_number });
+            if (issue.pull_request || issue.state !== 'open') return;
+            await github.rest.issues.createComment({ owner, repo, issue_number,
+              body: `Thank you! The tool was added in #${context.payload.pull_request.number}. It shows up on the website within minutes and in the README after the next README sync.` });
+            await github.rest.issues.update({ owner, repo, issue_number, state: 'closed', state_reason: 'completed' });

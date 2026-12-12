@@ -36,6 +36,21 @@ class Workflows(unittest.TestCase):
         t = text("legacy-stale.yml")
         self.assertIn("exempt-issue-labels: submission", t)
 
+    def test_outside_prs_are_pointed_to_a_prefilled_form(self):
+        t = text("pr-guard.yml")
+        self.assertIn("template: 'add-tool.yml'", t); self.assertIn("prefilled", t)
+        self.assertNotIn("actions/checkout", t)      # never touches code from the pull request
+        self.assertIn("COLLABORATOR", t)
+
+    def test_every_submission_gets_its_own_branch_and_is_closed_after_merge(self):
+        a = text("approve-to-pr.yml")
+        self.assertIn('branch="add-tool/$ISSUE_NUMBER-$id"', a)
+        m = text("submission-merged.yml")
+        self.assertIn("merged == true", m); self.assertIn("state_reason: 'completed'", m)
+        self.assertIn("user.type == 'Bot'", m)
+        branch = re.search(r"/(\^add-tool\\/\(\\d\+\)[^/]+)/", m)
+        self.assertTrue(branch)
+
     def test_readme_is_regenerated_on_its_own_branch_after_merge(self):
         t = text("readme-sync.yml")
         self.assertIn("bot/readme-sync", t); self.assertIn("signed_commit.py", t)

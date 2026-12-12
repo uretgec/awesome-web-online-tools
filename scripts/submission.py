@@ -82,9 +82,10 @@ def parse(body):
 
 
 def new_id(url, name, taken):
-    host = (urlparse(url).hostname or "").removeprefix("www.")
-    base = slug(name) if C.registrable(host) in C.SHARED_HOSTS else slug(host)
-    base = base or slug(name) or "tool"
+    """File name / id of the tool: host plus path, so two tools from the same website never share one."""
+    p = urlparse(url)
+    host = (p.hostname or "").removeprefix("www.")
+    base = slug(f"{host} {p.path.strip('/')}")[:80].strip("-") or slug(name) or "tool"
     cand, n = base, 2
     while cand in taken:
         cand, n = f"{base}-{n}", n + 1
