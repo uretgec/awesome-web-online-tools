@@ -83,7 +83,3 @@
 - id: sprite-sheet-game-dev-tools
   name: "Sprite Sheet & Game Dev Tools"
   group: tools
-
-- id: developer-toolbox
-  name: "Developer Toolbox"
-  group: tools
