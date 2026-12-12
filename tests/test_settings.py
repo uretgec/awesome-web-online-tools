@@ -129,6 +129,42 @@ class Suites(unittest.TestCase):
             check_tool.run = old_run
         self.assertIn("REVIEW", text); self.assertIn("scope", text)
 
+    def test_off_topic_sites_are_refused(self):
+        for kw in (dict(name="Crypto Dashboard Pro"), dict(description="Track bitcoin prices and your portfolio live in one place"),
+                   dict(url="https://nft-maker.example.com/app"), dict(name="Casino Royale Tools"),
+                   dict(description="Compare ethereum gas fees and swap tokens across chains"), dict(name="Web3 Faucet Finder")):
+            self.assertTrue(any("outside its scope" in e for e in run(**kw)["errors"]), kw)
+
+    def test_cryptography_and_token_tools_are_fine(self):
+        for kw in (dict(name="AES Encrypt Decrypt", description="Encrypt and decrypt text with AES in your browser, nothing is uploaded"),
+                   dict(name="JWT Token Decoder", description="Decode and inspect JSON web tokens without sending them anywhere"),
+                   dict(name="Hash Generator", description="Compute MD5, SHA-1 and SHA-256 hashes for text and files locally")):
+            self.assertFalse(any("outside its scope" in e for e in run(**kw)["errors"]), kw)
+
+    def test_page_title_topic_only_warns(self):
+        import check_tool, os
+        old = check_tool.run
+        def fake(url, use_gsb=True, use_vt=True, session=None):
+            r = C.Result(url=url, final_url=url, status=200, title="Best Crypto Trading Board")
+            r.add("reachable", "pass", "HTTP 200", "availability"); return r
+        try:
+            check_tool.run = fake
+            d = Path(tempfile.mkdtemp()); (d / "b.md").write_text(body())
+            class A: body_file = str(d / "b.md"); out = str(d / "c.md")
+            S.cmd_check(A)
+            text = (d / "c.md").read_text()
+        finally:
+            check_tool.run = old
+        self.assertIn("REVIEW", text); self.assertIn("outside the scope", text)
+
+    def test_topics_can_be_switched_off(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["block_topics"] = False
+            self.assertEqual(run(name="Crypto Dashboard Pro")["errors"], [])
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
     def test_blocking_can_be_switched_off(self):
         old = dict(C.SETTINGS)
         try:

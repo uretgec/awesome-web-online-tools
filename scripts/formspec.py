@@ -28,7 +28,8 @@ CHECKS = [
 ]
 INTRO = ("Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security "
          "reputation) and then reviewed by a maintainer. Nothing is merged automatically. "
-         "We list the specific tools you like and use, one entry per tool: please do not submit collections of tools.")
+         "We list the specific tools you like and use, one entry per tool: please do not submit collections of tools. "
+         "Crypto, trading, gambling and adult sites are out of scope.")
 
 
 def _input(id_, key, desc, placeholder, required=True):

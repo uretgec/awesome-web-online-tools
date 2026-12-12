@@ -36,5 +36,17 @@ class Maintain(unittest.TestCase):
         with self.assertRaises(SystemExit): M.tool_path("../etc/passwd")
 
 
+class Scan(unittest.TestCase):
+    def test_scan_finds_listed_tools_the_rules_would_refuse(self):
+        tools = [{"id": "ok", "status": "active", "name": "JSON Viewer", "description": "View JSON files nicely", "url": "https://a.example.com"},
+                 {"id": "coin", "status": "active", "name": "Coin Board", "description": "Live bitcoin prices", "url": "https://b.example.com"},
+                 {"id": "box", "status": "active", "name": "Dev Toolbox", "description": "Many handy things", "url": "https://c.example.com"},
+                 {"id": "old", "status": "archived", "name": "Casino", "description": "x" * 20, "url": "https://d.example.com"}]
+        self.assertEqual(M.scan(tools), [("coin", "off-topic"), ("box", "collection name")])
+
+    def test_the_real_list_is_clean(self):
+        self.assertEqual(M.scan(), [])
+
+
 if __name__ == "__main__":
     unittest.main()

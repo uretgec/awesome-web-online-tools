@@ -16,6 +16,15 @@ DEFAULTS = {
     "max_per_host": 3,             # most entries allowed from one website (shared hosts like github.io are exempt)
     # A tool NAME with one of these words is refused (it is a collection, not one tool). Also refused as a new category name.
     "suite_block_words": ["toolbox", "toolkit", "tool hub", "utility hub", "utilities", "all-in-one", "suite", "collection", "bundle", "misc", "miscellaneous"],
+    # Sites about these topics are out of scope for the list (crypto, trading, gambling, adult). Matched in the submitted
+    # name, description and link; the page title only produces a warning. Ambiguous words such as "crypto" alone
+    # (cryptography tools are fine) or "token" are deliberately not in the list.
+    "block_topics": True,
+    "blocked_topic_words": ["bitcoin", "ethereum", "solana", "binance", "nft", "nfts", "web3", "blockchain", "defi", "dapp", "airdrop",
+                            "memecoin", "cryptocurrency", "crypto currency", "crypto coin", "crypto board", "crypto dashboard",
+                            "crypto tracker", "crypto portfolio", "crypto trading", "crypto price", "crypto wallet", "crypto signals",
+                            "crypto exchange", "crypto market", "crypto screener", "tokenomics", "token presale", "staking",
+                            "yield farming", "forex", "betting", "casino", "gambling", "porn", "nsfw", "onlyfans", "escort", "xxx"],
     # Softer hints: shown to the maintainer as a warning, nothing is refused.
     "suite_hint_words": ["hub", "utility", "platform", "studio", "workbench", "portal", "developer tools", "online tools", "web tools", "dev tools"],
 }

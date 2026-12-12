@@ -3,6 +3,7 @@
 
   python scripts/maintain.py archive <id> "reason"   # drop a tool from the list (kept in data/ with the reason)
   python scripts/maintain.py accept <id> <check>     # a warning you reviewed and accept, for example: reachable
+  python scripts/maintain.py scan                    # list listed tools whose name/description/link hit the blocked words
 """
 import argparse, json, re, subprocess, sys
 from datetime import date
@@ -44,12 +45,33 @@ def accept(path, check):
     path.write_text(new, encoding="utf-8")
 
 
+def scan(tools=None):
+    """Active tools that today's rules would refuse (collection names, off-topic words). Read-only."""
+    import settings as ST
+    cfg = ST.load()
+    topic = ST.words_re(cfg["blocked_topic_words"]); block = ST.words_re(cfg["suite_block_words"])
+    hits = []
+    for t in tools if tools is not None else B.load()[1]:
+        if t["status"] != "active":
+            continue
+        text = f"{t['name']} {t['description']} {t['url']}"
+        why = [w for w, rx, only in (("off-topic", topic, text), ("collection name", block, t["name"])) if rx and rx.search(only)]
+        if why:
+            hits.append((t["id"], ", ".join(why)))
+    return hits
+
+
 def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
+    sub.add_parser("scan")
     a = sub.add_parser("archive"); a.add_argument("id"); a.add_argument("reason")
     c = sub.add_parser("accept"); c.add_argument("id"); c.add_argument("check")
     args = ap.parse_args()
+    if args.cmd == "scan":
+        hits = scan()
+        print("\n".join(f"{i}: {why}" for i, why in hits) or "nothing found")
+        return
     p = tool_path(args.id)
     archive(p, args.reason) if args.cmd == "archive" else accept(p, args.check)
     subprocess.run([sys.executable, str(Path(__file__).with_name("build.py"))], check=True)

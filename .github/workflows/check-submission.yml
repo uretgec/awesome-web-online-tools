@@ -88,6 +88,7 @@ jobs:
               ['declined: unsafe', 'B60205', 'Declined: flagged by the safety checks'],
               ['declined: policy', 'B60205', 'Declined: content policy'],
               ['declined: duplicate', 'B60205', 'Declined: already in the list'],
+              ['declined: off-topic', 'B60205', 'Declined: outside the scope of the list'],
             ];
             for (const [name, color, description] of wanted) {
               try {

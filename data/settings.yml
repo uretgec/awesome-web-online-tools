@@ -16,3 +16,12 @@ suite_block_words: [toolbox, toolkit, tool hub, utility hub, utilities, all-in-o
 
 # Softer hints (name, description or page title): shown to you as a warning, nothing is refused.
 suite_hint_words: [hub, utility, platform, studio, workbench, portal, developer tools, online tools, web tools, dev tools]
+
+# Off-topic sites are refused: crypto, trading, gambling and adult. The words are matched in the submitted name,
+# description and link (the page title only gives you a warning). "crypto" alone is not listed on purpose,
+# cryptography tools (encryption, hashing) are welcome. Add or remove words freely.
+block_topics: true
+blocked_topic_words: [bitcoin, ethereum, solana, binance, nft, nfts, web3, blockchain, defi, dapp, airdrop, memecoin, cryptocurrency,
+  crypto currency, crypto coin, crypto board, crypto dashboard, crypto tracker, crypto portfolio, crypto trading, crypto price,
+  crypto wallet, crypto signals, crypto exchange, crypto market, crypto screener, tokenomics, token presale, staking, yield farming,
+  forex, betting, casino, gambling, porn, nsfw, onlyfans, escort, xxx]

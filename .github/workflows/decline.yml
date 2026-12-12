@@ -2,7 +2,7 @@ name: Decline submission
 
 # A maintainer adds a label such as "declined: collection" to a submission issue. This posts a friendly explanation
 # for the submitter and closes the issue as "not planned". Labels: declined, declined: collection, declined: unsafe,
-# declined: policy, declined: duplicate. (They are created automatically by the Check submission workflow.)
+# declined: policy, declined: duplicate, declined: off-topic. (They are created automatically by the Check submission workflow.)
 on:
   issues:
     types: [labeled]

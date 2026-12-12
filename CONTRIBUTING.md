@@ -6,7 +6,7 @@ Use the **Add a tool** issue form. It checks your submission automatically (site
 A tool is accepted when it:
 - is online and works in the browser, with the core features free (freemium is fine and is labelled),
 - works over HTTPS and does not force a download or install,
-- has no adult, gambling or other illegal content and no aggressive pop-up ads,
+- has no adult, gambling or other illegal content and no aggressive pop-up ads, and is not about crypto, blockchain or trading,
 - is one specific tool you like and use, not a collection or "all-in-one" site (link its own page and pick its category; submit several tools one by one),
 - is not already in the list.
 
@@ -23,7 +23,7 @@ Use the **Report a broken or unsafe tool** issue form. The list is also re-check
 - `data/categories.yml`: categories
 
 ## For maintainers
-- To decline a submission add one of the labels `declined`, `declined: collection`, `declined: unsafe`, `declined: policy` or `declined: duplicate` to its issue: the submitter gets a friendly explanation and the issue is closed as not planned. To approve, add `approved`. The labels are created automatically.
+- To decline a submission add one of the labels `declined`, `declined: collection`, `declined: unsafe`, `declined: policy`, `declined: duplicate` or `declined: off-topic` to its issue: the submitter gets a friendly explanation and the issue is closed as not planned. To approve, add `approved`. The labels are created automatically.
 - The numbers used by the checks (young domain age, how many weeks until "probably dead", suite blocking, entries per website...) are in `data/settings.yml`.
 - Tool pull requests only contain `data/tools/<id>.yml`. After merging, a **Sync README** pull request regenerates `README.md` (and the form) from master. It never conflicts; merge it when convenient. If a submission issue was not checked (no `submission` label), run **Check submission** manually with the issue number.
 - Every Monday the whole list is re-checked. Findings land in **one** issue labelled `health`; it is updated in place and closes itself when everything is fine. Results are kept on the `health-data` branch.
