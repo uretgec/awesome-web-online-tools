@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**59 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**62 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -18,16 +18,16 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (1)
-  - [Json Viewer](#json-viewer) (5)
+  - [Json Viewer](#json-viewer) (6)
   - [Online Editor](#online-editor) (5)
   - [Regexp](#regexp) (3)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Cron Jobs](#cron-jobs) (1)
-  - [Dns Check](#dns-check) (5)
+  - [Dns Check](#dns-check) (6)
   - [Fake Data Generators](#fake-data-generators) (5)
-  - [Fake Email Service](#fake-email-service) (4)
+  - [Fake Email Service](#fake-email-service) (5)
   - [Font Generator](#font-generator) (1)
   - [Image Optimizer](#image-optimizer) (3)
   - [Json Generators](#json-generators) (2)
@@ -71,6 +71,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [DataHub JSON Formatter](https://datahub.ac.cn/tools/json-formatter/) - Formats, minifies, and previews JSON in the browser while preserving large integer IDs such as 9007199254740993. 🆓
 - [JSON Formatter](https://jsonformatter.org/json-editor) - Edit, validate and format JSON from text, files or URLs. 🆓
 - [JSON to Table](https://json-to-table.com/) - Convert JSON data to a table. 🆓
+- [Toolnest Zone JSON Formatter](https://www.toolnestzone.com/tools/json-formatter/) - Free JSON formatter and validator: pretty-print, minify and check syntax errors, entirely in your browser. 🆓
 
 ### Online Editor
 
@@ -106,6 +107,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [intoDNS](https://intodns.com/) - Check the health and configuration of DNS and mail servers. 🆓 ⭐
 - [What's My DNS](https://www.whatsmydns.net/) - Check DNS records and propagation against name servers around the world. 🆓 ⭐
+- [DNS Leak Check](https://tools.thecitedbrand.com/dns-leak-check/) - Free browser-based DNS leak check that shows your visible IP and DNS information and links to full resolver tests, with no sign-up. 🆓
 - [DNSMap](https://dnsmap.io/) - Check the current IP of a domain from many DNS resolvers worldwide. 🆓
 - [Google Public DNS](https://dns.google/) - Google Public DNS lookup. 🆓
 - [ViewDNS.info](https://viewdns.info/) - Collection of DNS-related tools. 🆓
@@ -124,6 +126,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [20 Minute Mail](https://20minutemail.com/) - Disposable email address that expires after 20 minutes. 🆓
 - [Fake Inbox](https://www.fakeinbox.com/) - Disposable temporary email address. 🆓
 - [Fake Mail Generator](https://www.fakemailgenerator.com) - Free disposable email system, mail shows up instantly on the page. 🆓
+- [tomai.uk Temporary Email](https://tomai.uk/en/tools/temp-mail) - Disposable temporary email inbox that receives mail for one hour, no signup, in 11 languages. 🆓
 
 ### Font Generator
 
