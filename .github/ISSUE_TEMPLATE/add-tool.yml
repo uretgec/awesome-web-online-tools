@@ -7,12 +7,12 @@ labels:
 body:
 - type: markdown
   attributes:
-    value: Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically.
+    value: 'Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically. We list the specific tools you like and use, one entry per tool: please do not submit collections of tools.'
 - type: input
   id: name
   attributes:
     label: Tool name
-    description: The tool's own name.
+    description: The name of the one specific tool you use, not of a collection of tools.
     placeholder: TinyPNG
   validations:
     required: true
@@ -20,7 +20,7 @@ body:
   id: url
   attributes:
     label: URL
-    description: Direct link to the tool. Must start with https://
+    description: Link directly to the tool's own page, not a homepage with many tools. Must start with https://
     placeholder: https://example.com/tool
   validations:
     required: true
