@@ -1,0 +1,9 @@
+name: "Brazilian Person Generator"
+url: https://codigoaoponto.com/en/tools/brazilian-person-generator
+category: fake-data-generators
+description: "Generate fake Brazilian people with valid CPF, RG, address and phone number for testing forms and databases."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-13'
+submitted_by: thiagonunesbatista
