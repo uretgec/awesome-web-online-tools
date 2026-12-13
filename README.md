@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**63 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**65 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -25,7 +25,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Avatar Generator](#avatar-generator) (3)
   - [Cron Jobs](#cron-jobs) (1)
   - [Dns Check](#dns-check) (6)
-  - [Fake Data Generators](#fake-data-generators) (5)
+  - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (5)
   - [Font Generator](#font-generator) (1)
   - [Image Optimizer](#image-optimizer) (3)
@@ -112,6 +112,8 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Fake Data Generators
 
 - [Fake Name Generator](https://www.fakenamegenerator.com/) - Generate a complete fake identity for testing and mockups. 💰 ⭐
+- [Brazilian Person Generator](https://codigoaoponto.com/en/tools/brazilian-person-generator) - Generate fake Brazilian people with valid CPF, RG, address and phone number for testing forms and databases. 🆓
+- [Credit Card Generator](https://codigoaoponto.com/en/tools/credit-card-generator) - Generate test credit card numbers that pass the Luhn check, with CVV and expiry date, for 8 card brands. 🆓
 - [ExtendsClass CSV Generator](https://extendsclass.com/csv-generator.html) - Random test data in CSV, JSON and SQL, with a REST API. 🆓
 - [httpbin](https://httpbin.org/) - HTTP request and response testing service. 🆓
 - [Mockaroo](https://www.mockaroo.com/) - Random realistic test data in CSV, JSON, SQL and Excel formats. 💰
