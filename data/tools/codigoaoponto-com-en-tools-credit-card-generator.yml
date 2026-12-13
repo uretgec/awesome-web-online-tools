@@ -1,0 +1,9 @@
+name: "Credit Card Generator"
+url: https://codigoaoponto.com/en/tools/credit-card-generator
+category: fake-data-generators
+description: "Generate test credit card numbers that pass the Luhn check, with CVV and expiry date, for 8 card brands."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-13'
+submitted_by: thiagonunesbatista
