@@ -6,7 +6,7 @@ dead_after_weeks: 2           # failing this many weekly checks in a row = "prob
 cert_warn_days: 14            # warn when the HTTPS certificate expires within this many days
 parked_min_chars: 300         # a page with less text than this looks parked or empty
 max_third_party_scripts: 10   # more third-party script hosts than this looks ad heavy
-vt_malicious_fail: 3          # this many VirusTotal engines saying "malicious" = fail
+vt_malicious_fail: 1          # this many VirusTotal engines saying "malicious" = fail
 block_suites: true            # refuse submissions that are a collection of tools (all-in-one sites)
 max_per_host: 3               # most entries allowed from one website (github.io, vercel.app etc. are exempt)
 
