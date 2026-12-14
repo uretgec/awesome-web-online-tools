@@ -20,7 +20,7 @@ body:
   id: url
   attributes:
     label: URL
-    description: Link directly to the tool's own page, not a homepage with many tools. Must start with https://
+    description: Link directly to the tool's own page (not a homepage with many tools, a post on another platform, or a short link). Must start with https://
     placeholder: https://example.com/tool
   validations:
     required: true

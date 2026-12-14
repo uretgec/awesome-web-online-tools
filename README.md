@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**65 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**66 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -17,7 +17,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (2)
-  - [Json Viewer](#json-viewer) (6)
+  - [Json Viewer](#json-viewer) (7)
   - [Online Editor](#online-editor) (5)
   - [Regexp](#regexp) (4)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
@@ -66,6 +66,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Code Beautify JSON Viewer](https://codebeautify.org/jsonviewer) - Online JSON viewer, beautifier, formatter, minifier and converter. 🆓
 - [DataHub JSON Formatter](https://datahub.ac.cn/tools/json-formatter/) - Formats, minifies, and previews JSON in the browser while preserving large integer IDs such as 9007199254740993. 🆓
 - [JSON Formatter](https://jsonformatter.org/json-editor) - Edit, validate and format JSON from text, files or URLs. 🆓
+- [JSON Pointer Value Lookup](https://kit.chcbz.net/tools/json-pointer-exact-value-readback/) - Look up an exact value in JSON by RFC 6901 pointer, keeping big integers and escaped keys exactly as written. 🆓
 - [JSON to Table](https://json-to-table.com/) - Convert JSON data to a table. 🆓
 - [Toolnest Zone JSON Formatter](https://www.toolnestzone.com/tools/json-formatter/) - Free JSON formatter and validator: pretty-print, minify and check syntax errors, entirely in your browser. 🆓
 
