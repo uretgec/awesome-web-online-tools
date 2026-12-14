@@ -1,0 +1,9 @@
+name: "JSON Pointer Value Lookup"
+url: https://kit.chcbz.net/tools/json-pointer-exact-value-readback/
+category: json-viewer
+description: "Look up an exact value in JSON by RFC 6901 pointer, keeping big integers and escaped keys exactly as written."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-14'
+submitted_by: chcbz
