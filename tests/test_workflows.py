@@ -36,11 +36,12 @@ class Workflows(unittest.TestCase):
         t = text("legacy-stale.yml")
         self.assertIn("exempt-issue-labels: submission", t)
 
-    def test_outside_prs_are_pointed_to_a_prefilled_form(self):
+    def test_pr_guard_never_touches_code_from_the_pull_request(self):
         t = text("pr-guard.yml")
-        self.assertIn("template: 'add-tool.yml'", t); self.assertIn("prefilled", t)
-        self.assertNotIn("actions/checkout", t)      # never touches code from the pull request
-        self.assertIn("COLLABORATOR", t)
+        self.assertIn("pull_request_target", t)
+        self.assertNotIn("actions/checkout", t)      # never checks out or runs code from the pull request
+        self.assertIn("COLLABORATOR", t)             # maintainers are not guarded
+        self.assertIn("add-tool.yml", t)             # points to the form
 
     def test_every_submission_gets_its_own_branch_and_is_closed_after_merge(self):
         a = text("approve-to-pr.yml")

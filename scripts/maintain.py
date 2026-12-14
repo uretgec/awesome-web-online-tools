@@ -46,10 +46,10 @@ def accept(path, check):
     path.write_text(new, encoding="utf-8")
 
 
-def scan(tools=None):
+def scan(tools=None, cfg=None):
     """Active tools that today's rules would refuse (collection names, off-topic words). Read-only."""
     import settings as ST
-    cfg = ST.load()
+    cfg = cfg or ST.load()
     topic = ST.words_re(cfg["blocked_topic_words"]); block = ST.words_re(cfg["suite_block_words"])
     hits = []
     for t in tools if tools is not None else B.load()[1]:

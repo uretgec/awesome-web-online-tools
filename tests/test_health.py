@@ -1,3 +1,4 @@
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); import _defaults  # noqa: E401  pins default settings
 import json, os, sys, tempfile, unittest
 from pathlib import Path
 

@@ -1,3 +1,4 @@
+import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); import _defaults  # noqa: E401  pins default settings
 import sys, tempfile, unittest
 from pathlib import Path
 
@@ -43,7 +44,7 @@ class Scan(unittest.TestCase):
                  {"id": "box", "status": "active", "name": "Dev Toolbox", "description": "Many handy things", "url": "https://c.example.com"},
                  {"id": "post", "status": "active", "name": "Santa", "description": "Draw names from a hat", "url": "https://artigram.cafeboon.com/p/x"},
                  {"id": "old", "status": "archived", "name": "Casino", "description": "x" * 20, "url": "https://d.example.com"}]
-        self.assertEqual(M.scan(tools), [("coin", "off-topic"), ("box", "collection name"), ("post", "blocked host")])
+        self.assertEqual(M.scan(tools, cfg=__import__("settings").DEFAULTS), [("coin", "off-topic"), ("box", "collection name"), ("post", "blocked host")])
 
     def test_the_real_list_is_clean(self):
         self.assertEqual(M.scan(), [])
