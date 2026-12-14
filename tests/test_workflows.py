@@ -36,6 +36,13 @@ class Workflows(unittest.TestCase):
         t = text("legacy-stale.yml")
         self.assertIn("exempt-issue-labels: submission", t)
 
+    def test_generated_only_pull_requests_skip_validation(self):
+        w = yaml.safe_load(text("validate.yml"))
+        paths = (w.get("on") or w.get(True))["pull_request"]["paths"]       # PyYAML reads the key "on" as True
+        self.assertNotIn("README.md", paths)
+        self.assertFalse([p for p in paths if "ISSUE_TEMPLATE" in p])
+        self.assertIn("data/**", paths); self.assertIn("tests/**", paths)
+
     def test_pr_guard_never_touches_code_from_the_pull_request(self):
         t = text("pr-guard.yml")
         self.assertIn("pull_request_target", t)
