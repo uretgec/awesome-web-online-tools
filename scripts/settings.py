@@ -25,6 +25,12 @@ DEFAULTS = {
                             "crypto tracker", "crypto portfolio", "crypto trading", "crypto price", "crypto wallet", "crypto signals",
                             "crypto exchange", "crypto market", "crypto screener", "tokenomics", "token presale", "staking",
                             "yield farming", "forex", "betting", "casino", "gambling", "porn", "nsfw", "onlyfans", "escort", "xxx"],
+    # Links to pages on these sites are refused: they host other people's posts, shared chats, videos or short links,
+    # not the tool itself. A subdomain of a listed site is refused too.
+    "blocked_hosts": ["artigram.cafeboon.com", "claude.site", "claude.ai", "chatgpt.com", "gemini.google.com", "perplexity.ai",
+                      "gist.github.com", "pastebin.com", "bit.ly", "tinyurl.com", "t.co", "goo.gl", "is.gd", "cutt.ly", "rebrand.ly",
+                      "linktr.ee", "t.me", "facebook.com", "instagram.com", "x.com", "twitter.com", "linkedin.com", "youtube.com",
+                      "youtu.be", "reddit.com", "medium.com", "play.google.com", "apps.apple.com"],
     # Softer hints: shown to the maintainer as a warning, nothing is refused.
     "suite_hint_words": ["hub", "utility", "platform", "studio", "workbench", "portal", "developer tools", "online tools", "web tools", "dev tools"],
 }

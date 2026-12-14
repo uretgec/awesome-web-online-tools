@@ -36,6 +36,7 @@ class Settings(unittest.TestCase):
         self.assertTrue(ST.validate(write("block_suites: yes please\n")))
         self.assertEqual(ST.validate(write("block_suites: false\nmax_per_host: 5\n")), [])
         self.assertTrue(ST.validate(write("suite_block_words: toolbox\n")))          # must be a list
+        self.assertTrue(ST.validate(write("blocked_hosts: bit.ly\n")))
         self.assertTrue(ST.validate(write("suite_hint_words: [hub, '']\n")))        # no empty words
         self.assertEqual(ST.validate(write("suite_hint_words: [hub, studio]\n")), [])
 
@@ -128,6 +129,13 @@ class Suites(unittest.TestCase):
         finally:
             check_tool.run = old_run
         self.assertIn("REVIEW", text); self.assertIn("scope", text)
+
+    def test_posts_on_other_peoples_platforms_are_refused(self):
+        for u in ("https://artigram.cafeboon.com/p/xzpme7a", "https://bit.ly/abc123", "https://claude.site/artifacts/x", "https://www.youtube.com/watch?v=1",
+                  "https://sub.medium.com/post", "https://gist.github.com/u/abc"):
+            self.assertTrue(any("hosts other people's" in e for e in run(url=u)["errors"]), u)
+        for u in ("https://kit.chcbz.net/tools/json-pointer/", "https://dns.google/", "https://someone.github.io/tool", "https://notmedium.com/x", "https://x.com.example.org/t"):
+            self.assertFalse(any("hosts other people's" in e for e in run(url=u)["errors"]), u)
 
     def test_off_topic_sites_are_refused(self):
         for kw in (dict(name="Crypto Dashboard Pro"), dict(description="Track bitcoin prices and your portfolio live in one place"),

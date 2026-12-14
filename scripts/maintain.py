@@ -7,6 +7,7 @@
 """
 import argparse, json, re, subprocess, sys
 from datetime import date
+from urllib.parse import urlparse
 from pathlib import Path
 
 import yaml
@@ -56,6 +57,9 @@ def scan(tools=None):
             continue
         text = f"{t['name']} {t['description']} {t['url']}"
         why = [w for w, rx, only in (("off-topic", topic, text), ("collection name", block, t["name"])) if rx and rx.search(only)]
+        host = (urlparse(t["url"]).hostname or "").lower().removeprefix("www.")
+        if any(host == b.lower() or host.endswith("." + b.lower()) for b in cfg["blocked_hosts"]):
+            why.append("blocked host")
         if why:
             hits.append((t["id"], ", ".join(why)))
     return hits

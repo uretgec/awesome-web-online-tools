@@ -42,7 +42,7 @@ def form(category_names):
     body = [
         {"type": "markdown", "attributes": {"value": INTRO}},
         _input("name", "name", "The name of the one specific tool you use, not of a collection of tools.", "TinyPNG"),
-        _input("url", "url", "Link directly to the tool's own page, not a homepage with many tools. Must start with https://", "https://example.com/tool"),
+        _input("url", "url", "Link directly to the tool's own page (not a homepage with many tools, a post on another platform, or a short link). Must start with https://", "https://example.com/tool"),
         {"type": "dropdown", "id": "category",
          "attributes": {"label": L["category"], "options": sorted(category_names, key=str.casefold) + [OTHER]},
          "validations": {"required": True}},

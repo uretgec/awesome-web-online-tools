@@ -25,3 +25,9 @@ blocked_topic_words: [bitcoin, ethereum, solana, binance, nft, nfts, web3, block
   crypto currency, crypto coin, crypto board, crypto dashboard, crypto tracker, crypto portfolio, crypto trading, crypto price,
   crypto wallet, crypto signals, crypto exchange, crypto market, crypto screener, tokenomics, token presale, staking, yield farming,
   forex, betting, casino, gambling, porn, nsfw, onlyfans, escort, xxx]
+
+# Links to these sites are refused: they hold other people's posts, shared AI chats, videos, apps or short links,
+# not the tool itself (a subdomain of a listed site is refused too). Submit the tool's own website instead.
+blocked_hosts: [artigram.cafeboon.com, claude.site, claude.ai, chatgpt.com, gemini.google.com, perplexity.ai, gist.github.com,
+  pastebin.com, bit.ly, tinyurl.com, t.co, goo.gl, is.gd, cutt.ly, rebrand.ly, linktr.ee, t.me, facebook.com, instagram.com, x.com,
+  twitter.com, linkedin.com, youtube.com, youtu.be, reddit.com, medium.com, play.google.com, apps.apple.com]

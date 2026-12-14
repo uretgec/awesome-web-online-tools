@@ -41,8 +41,9 @@ class Scan(unittest.TestCase):
         tools = [{"id": "ok", "status": "active", "name": "JSON Viewer", "description": "View JSON files nicely", "url": "https://a.example.com"},
                  {"id": "coin", "status": "active", "name": "Coin Board", "description": "Live bitcoin prices", "url": "https://b.example.com"},
                  {"id": "box", "status": "active", "name": "Dev Toolbox", "description": "Many handy things", "url": "https://c.example.com"},
+                 {"id": "post", "status": "active", "name": "Santa", "description": "Draw names from a hat", "url": "https://artigram.cafeboon.com/p/x"},
                  {"id": "old", "status": "archived", "name": "Casino", "description": "x" * 20, "url": "https://d.example.com"}]
-        self.assertEqual(M.scan(tools), [("coin", "off-topic"), ("box", "collection name")])
+        self.assertEqual(M.scan(tools), [("coin", "off-topic"), ("box", "collection name"), ("post", "blocked host")])
 
     def test_the_real_list_is_clean(self):
         self.assertEqual(M.scan(), [])

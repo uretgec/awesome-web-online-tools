@@ -34,8 +34,15 @@ MARKER = "<!-- tool-check -->"
 
 TOPIC_MESSAGE = ("This list is about general-purpose web tools. Sites about crypto, blockchain, trading, gambling or adult content are "
                  "outside its scope and are not accepted. You are welcome to submit a different tool.")
+HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other people's posts, shared chats, videos, apps or short links. "
+                "Please submit the tool's own website (its own domain or the maker's project page) instead.")
 TITLE_TOPIC_HINT = "The page title mentions a topic outside the scope of the list (crypto, trading, gambling or adult)."
 HINT_MESSAGE = "The name or description hints at a collection of tools; check that this is one specific tool."
+
+
+def blocked_host(host):
+    h = (host or "").lower().removeprefix("www.")
+    return next((b for b in C.SETTINGS["blocked_hosts"] if h == b.lower() or h.endswith("." + b.lower())), None)
 
 
 def off_topic(text):
@@ -142,6 +149,8 @@ def interpret(fields, checked, cats, tools, author, today=None):
     cfg = C.SETTINGS
     if off_topic(f"{name} {desc} {url}"):
         errors.append(TOPIC_MESSAGE)
+    if p.hostname and (bh := blocked_host(p.hostname)):
+        errors.append(HOST_MESSAGE.format(host=bh))
     if cfg["block_suites"] and (SUITE_RE.search(f"{name} {desc}") or suite_block(name)):
         errors.append(SUITE_MESSAGE)
     elif suite_hint(f"{name} {desc}") or many_functions(desc):
