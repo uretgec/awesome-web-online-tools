@@ -1,0 +1,9 @@
+name: "12happy DNS propagation checker"
+url: https://www.12hpy.com/tools/dns-propagation-checker
+category: dns-check
+description: "Compare your nameservers answer with Google, Cloudflare and Quad9 from New York, Amsterdam and Tel Aviv to see if a DNS change has propagated."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-14'
+submitted_by: elfbrg
