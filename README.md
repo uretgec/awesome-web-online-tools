@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**66 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**67 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -24,7 +24,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Cron Jobs](#cron-jobs) (1)
-  - [Dns Check](#dns-check) (6)
+  - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (5)
   - [Font Generator](#font-generator) (1)
@@ -105,6 +105,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [intoDNS](https://intodns.com/) - Check the health and configuration of DNS and mail servers. 🆓 ⭐
 - [What's My DNS](https://www.whatsmydns.net/) - Check DNS records and propagation against name servers around the world. 🆓 ⭐
+- [12happy DNS propagation checker](https://www.12hpy.com/tools/dns-propagation-checker) - Compare your nameservers answer with Google, Cloudflare and Quad9 from New York, Amsterdam and Tel Aviv to see if a DNS change has propagated. 🆓
 - [DNS Leak Check](https://tools.thecitedbrand.com/dns-leak-check/) - Free browser-based DNS leak check that shows your visible IP and DNS information and links to full resolver tests, with no sign-up. 🆓
 - [DNSMap](https://dnsmap.io/) - Check the current IP of a domain from many DNS resolvers worldwide. 🆓
 - [Google Public DNS](https://dns.google/) - Google Public DNS lookup. 🆓
