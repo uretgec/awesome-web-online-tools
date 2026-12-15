@@ -30,25 +30,36 @@ body:
     label: Category
     options:
     - 3D Printer File Generator
+    - API & HTTP Tools
     - Avatar Generator
+    - Color Tools
+    - Converters
     - Cron Jobs
     - Crontab
+    - CSS & HTML Tools
+    - Date & Time Tools
     - Dns Check
     - Education Tools
+    - Encoders & Decoders
     - Fake Data Generators
     - Fake Email Service
     - Font Generator
+    - Formatters & Validators
+    - Generators
     - Git Download
-    - Image Optimizer
+    - Hash & Encryption
+    - Image Tools
     - JSON Formatter
     - Json Generators
     - Json Viewer
     - Localhost Tunneling
+    - Network Tools
     - Online Editor
     - Online IDE - Online Compiler
     - Online Sketch&Photoshop Alternatives
     - Regexp
     - Sprite Sheet & Game Dev Tools
+    - Text Tools
     - Virus Check
     - Other (suggest a new category below)
   validations:
@@ -57,7 +68,7 @@ body:
   id: new_category
   attributes:
     label: New category suggestion
-    description: 'Only if you picked Other. A short name, for example: Color Picker.'
+    description: 'Only if no listed category fits. A general kind of tool that several tools could share (for example: Color Picker), not the name of your tool.'
     placeholder: Color Picker
   validations:
     required: false
