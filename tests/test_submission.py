@@ -66,6 +66,14 @@ class Submission(unittest.TestCase):
         self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "color-picker")
         self.assertEqual(run(category=F.OTHER, new_category="regexp")["data"]["category"], "regexp")  # existing name reused
 
+    def test_a_category_named_after_the_tool_is_refused(self):
+        i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Base64 Image Converter")
+        self.assertTrue(any("not the name of your own tool" in e for e in i["errors"]))
+        i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Base64")          # contained in the name
+        self.assertTrue(any("not the name of your own tool" in e for e in i["errors"]))
+        i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Image Converters")     # a general kind is fine
+        self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "image-converters")
+
     def test_duplicates(self):
         self.assertTrue(any("already in the list" in e for e in run(url="https://tinypng.com/")["errors"]))
         self.assertTrue(any("already in the list" in e for e in run(url="https://www.tinypng.com")["errors"]))

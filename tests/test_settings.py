@@ -195,6 +195,20 @@ class Suites(unittest.TestCase):
         finally:
             C.SETTINGS.clear(); C.SETTINGS.update(old)
 
+    def test_shared_platforms_count_per_tenant(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["max_per_host"] = 2
+            tenant = [{"id": f"t{i}", "status": "active", "url": f"https://shop.pages.dev/tool-{i}", "name": "n", "description": "d"} for i in range(2)]
+            fields, checked = S.parse(body(url="https://shop.pages.dev/tool-3"))
+            i = S.interpret(fields, checked, CATS, TOOLS + tenant, "octocat", today="2026-12-15")
+            self.assertTrue(any("already has" in e for e in i["errors"]))                      # same tenant: refused
+            fields, checked = S.parse(body(url="https://other.pages.dev/tool-1"))
+            i = S.interpret(fields, checked, CATS, TOOLS + tenant, "octocat", today="2026-12-15")
+            self.assertFalse(any("already has" in e for e in i["errors"]))                     # another tenant: fine
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
     def test_shared_hosts_are_exempt(self):
         old = dict(C.SETTINGS)
         try:

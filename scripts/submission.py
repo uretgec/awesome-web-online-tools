@@ -186,8 +186,11 @@ def interpret(fields, checked, cats, tools, author, today=None):
             elif host and th == host and t["status"] == "active":
                 warnings.append(f"Same website as `{t['id']}`; a maintainer will check it is a different tool.")
 
-    if host and C.registrable(host) not in C.SHARED_HOSTS:
-        same = [t["id"] for t in tools if t["status"] == "active" and C.registrable(B.norm_url(t["url"])[0]) == C.registrable(host)]
+    if host:
+        # "One website" = the registrable domain; on shared platforms (pages.dev, github.io...) = the tenant's own host.
+        def site(h):
+            return h if C.registrable(h) in C.SHARED_HOSTS else C.registrable(h)
+        same = [t["id"] for t in tools if t["status"] == "active" and site(B.norm_url(t["url"])[0]) == site(host)]
         if len(same) >= cfg["max_per_host"]:
             errors.append(f"This website already has {len(same)} entries in the list (limit {cfg['max_per_host']}). "
                           "Please pick the ones you use most.")
