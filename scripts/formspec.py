@@ -19,7 +19,10 @@ OTHER = "Other (suggest a new category below)"
 PRICING = {"Free": "free", "Freemium (core features free, extras paid)": "freemium"}
 CLIENT = {"Yes": True, "No": False}
 CLIENT_OPTIONS = ["Yes", "No", "Not sure"]
-RELATION = ["I am the maker or owner of this tool", "I am a user, not affiliated with it"]
+RELATION = ["I am the maker or owner of this tool",
+            "I host a copy or fork of someone else's tool",
+            "I am a user, not affiliated with it"]
+FORK_RELATION = RELATION[1]   # an honest answer for re-hosters; such submissions are refused automatically
 CHECKS = [
     "The core features work without paying and without creating an account",
     "The site works over HTTPS and does not force a download or install",

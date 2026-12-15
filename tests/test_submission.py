@@ -14,7 +14,7 @@ CATS, TOOLS, _, _ = B.load()
 def body(**kw):
     v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": "Image Optimizer",
          "new_category": "", "pricing": "Free", "description": "Pick colors from an image and copy their hex codes.",
-         "repo": "", "client_side": "Yes", "relation": F.RELATION[1], "checks": F.CHECKS}
+         "repo": "", "client_side": "Yes", "relation": F.RELATION[-1], "checks": F.CHECKS}
     v.update(kw)
     out = []
     for k, val in v.items():
@@ -73,6 +73,16 @@ class Submission(unittest.TestCase):
         self.assertTrue(any("not the name of your own tool" in e for e in i["errors"]))
         i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Image Converters")     # a general kind is fine
         self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "image-converters")
+
+    def test_hosting_a_copy_or_fork_is_refused_with_an_honest_option(self):
+        self.assertIn("I host a copy or fork of someone else's tool", F.RELATION)
+        i = run(relation=F.FORK_RELATION)
+        self.assertTrue(any("Copies and forks" in e for e in i["errors"])); self.assertIsNone(i["data"])
+        self.assertEqual(run(relation=F.RELATION[0])["errors"], [])      # maker: fine
+        self.assertEqual(run(relation=F.RELATION[-1])["errors"], [])     # user: fine
+        self.assertTrue(run(relation=F.RELATION[0])["maker"])
+        # forms created before this option existed only had two answers and stay valid
+        self.assertEqual(run(relation="I am a user, not affiliated with it")["errors"], [])
 
     def test_duplicates(self):
         self.assertTrue(any("already in the list" in e for e in run(url="https://tinypng.com/")["errors"]))

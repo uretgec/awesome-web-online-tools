@@ -38,6 +38,7 @@ TOPIC_MESSAGE = ("This list is about general-purpose web tools. Sites about cryp
                  "outside its scope and are not accepted. You are welcome to submit a different tool.")
 HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other people's posts, shared chats, videos, apps or short links. "
                 "Please submit the tool's own website (its own domain or the maker's project page) instead.")
+FORK_MESSAGE = ("Copies and forks of someone else's tool are not listed. Please submit the original project's own website instead.")
 TITLE_TOPIC_HINT = "The page title mentions a topic outside the scope of the list (crypto, trading, gambling or adult)."
 HINT_MESSAGE = "The name or description hints at a collection of tools; check that this is one specific tool."
 
@@ -169,6 +170,8 @@ def interpret(fields, checked, cats, tools, author, today=None):
     relation = g("relation")
     if relation not in F.RELATION:
         errors.append("Please say how you are related to the tool.")
+    elif relation == F.FORK_RELATION:
+        errors.append(FORK_MESSAGE)
     if not all(c in checked for c in F.CHECKS):
         errors.append("Please tick every box in the checklist.")
 
