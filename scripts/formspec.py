@@ -46,7 +46,7 @@ def form(category_names):
         {"type": "dropdown", "id": "category",
          "attributes": {"label": L["category"], "options": sorted(category_names, key=str.casefold) + [OTHER]},
          "validations": {"required": True}},
-        _input("new_category", "new_category", "Only if you picked Other. A short name, for example: Color Picker.",
+        _input("new_category", "new_category", "Only if no listed category fits. A general kind of tool that several tools could share (for example: Color Picker), not the name of your tool.",
                "Color Picker", False),
         {"type": "dropdown", "id": "pricing",
          "attributes": {"label": L["pricing"], "options": list(PRICING)}, "validations": {"required": True}},

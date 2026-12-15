@@ -26,6 +26,8 @@ SUITE_MESSAGE = ("This looks like a collection of tools. Please submit the one s
                  "and choosing its category (one entry per tool). If the site has several tools you like, submit them one by one.")
 CATEGORY_MESSAGE = ("A new category must name a kind of tool (for example \"Color Picker\"), not a collection or a catch-all bucket "
                     "such as \"Toolbox\", \"Utilities\" or \"Misc\". Please suggest a more specific name or pick an existing category.")
+OWN_CATEGORY_MESSAGE = ("A new category must be a general kind of tool that several tools could share, not the name of your own tool. "
+                        "Please choose one of the listed categories; if none fits, suggest a broader name.")
 GENERIC_CATEGORY_RE = re.compile(r"\b(other|general|various|tools)\b", re.I)
 BAD_CHARS = re.compile(r"[<>@\[\]`\x00-\x1f]")
 REPO_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org"}
@@ -122,6 +124,8 @@ def interpret(fields, checked, cats, tools, author, today=None):
         sug = g("new_category")
         if C.SETTINGS["block_suites"] and (suite_block(sug) or GENERIC_CATEGORY_RE.search(sug)):
             errors.append(CATEGORY_MESSAGE)
+        elif sug and (sug.casefold() in name.casefold() or name.casefold() in sug.casefold()):
+            errors.append(OWN_CATEGORY_MESSAGE)
         elif re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9 &/.\-]{1,38}[A-Za-z0-9]", sug) and slug(sug):
             existing = {c["name"].casefold(): c["id"] for c in cats}
             if sug.casefold() in existing:

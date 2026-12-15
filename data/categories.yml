@@ -40,7 +40,7 @@
   group: services
 
 - id: image-optimizer
-  name: "Image Optimizer"
+  name: "Image Tools"
   group: services
 
 - id: avatar-generator
@@ -67,7 +67,6 @@
   name: "Fake Email Service"
   group: services
 
-
 - id: education-tools
   name: "Education Tools"
   group: tools
@@ -82,4 +81,48 @@
 
 - id: sprite-sheet-game-dev-tools
   name: "Sprite Sheet & Game Dev Tools"
+  group: tools
+
+- id: encoders-decoders
+  name: "Encoders & Decoders"
+  group: tools
+
+- id: formatters-validators
+  name: "Formatters & Validators"
+  group: tools
+
+- id: converters
+  name: "Converters"
+  group: tools
+
+- id: text-tools
+  name: "Text Tools"
+  group: tools
+
+- id: generators
+  name: "Generators"
+  group: tools
+
+- id: color-tools
+  name: "Color Tools"
+  group: tools
+
+- id: css-html-tools
+  name: "CSS & HTML Tools"
+  group: tools
+
+- id: network-tools
+  name: "Network Tools"
+  group: tools
+
+- id: api-http-tools
+  name: "API & HTTP Tools"
+  group: tools
+
+- id: hash-encryption
+  name: "Hash & Encryption"
+  group: tools
+
+- id: date-time-tools
+  name: "Date & Time Tools"
   group: tools
