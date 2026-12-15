@@ -1,0 +1,9 @@
+name: "UnderKB"
+url: https://underkb.pages.dev/
+category: image-optimizer
+description: "Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-15'
+submitted_by: saraahmad1114
