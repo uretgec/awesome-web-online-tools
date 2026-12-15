@@ -1,0 +1,9 @@
+name: "Base64 Image Converter"
+url: https://base64image.org/
+category: image-optimizer
+description: "Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-15'
+submitted_by: phpexp1
