@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**69 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**72 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -26,12 +26,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Cron Jobs](#cron-jobs) (1)
   - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
-  - [Fake Email Service](#fake-email-service) (5)
+  - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (5)
+  - [Image Tools](#image-tools) (6)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
-  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (9)
+  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
   - [Virus Check](#virus-check) (1)
 
 ## Web Online Tools
@@ -127,6 +127,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [20 Minute Mail](https://20minutemail.com/) - Disposable email address that expires after 20 minutes. 🆓
 - [Fake Inbox](https://www.fakeinbox.com/) - Disposable temporary email address. 🆓
 - [Fake Mail Generator](https://www.fakemailgenerator.com) - Free disposable email system, mail shows up instantly on the page. 🆓
+- [Temporary Mail](https://mail.4w.ink/) - Free anonymous disposable email with instant inbox, custom prefix, multiple domains, auto cleanup and API access. 💰
 - [tomai.uk Temporary Email](https://tomai.uk/en/tools/temp-mail) - Disposable temporary email inbox that receives mail for one hour, no signup, in 11 languages. 🆓
 
 ### Font Generator
@@ -138,6 +139,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
 
@@ -162,6 +164,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Pixilart](https://www.pixilart.com/draw) - Online pixel art tool for sprites and animated GIFs. 💰
 - [Pixlr X](https://pixlr.com/x/) - Browser-based photo editor, no installation or registration required. 💰
 - [Vectr](https://vectr.com/new) - Free vector graphics software that runs in the browser. 🆓
+- [WarpImage Image Warper](https://warpimage.com/image-warper) - Bend, arc, fisheye, or mesh-warp PNG, JPG, and WebP images locally in your browser with WebGL and transparent PNG export. 💰
 
 ### Virus Check
 
