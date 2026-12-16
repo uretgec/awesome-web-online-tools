@@ -1,0 +1,9 @@
+name: "AutoCat JSON Formatter"
+url: https://autocatsol.com/dev/json-formatter.html
+category: json-formatter
+description: "Format, minify and validate JSON in the browser, keeping numbers and escapes exactly as written so long IDs are never rounded; nothing is uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-12'
+submitted_by: ij8055563-wq
