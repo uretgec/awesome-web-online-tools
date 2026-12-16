@@ -1,0 +1,8 @@
+name: "Mufeedo Image Compressor"
+url: https://mufeedo-site.github.io/en/image-compressor/
+category: image-optimizer
+description: "Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2026-12-16'
+submitted_by: mufeedo-site
