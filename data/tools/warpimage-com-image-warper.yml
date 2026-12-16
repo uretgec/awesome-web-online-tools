@@ -1,0 +1,9 @@
+name: "WarpImage Image Warper"
+url: https://warpimage.com/image-warper
+category: sketch-photoshop-alternatives
+description: "Bend, arc, fisheye, or mesh-warp PNG, JPG, and WebP images locally in your browser with WebGL and transparent PNG export."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-16'
+submitted_by: JerryLiang
