@@ -6,7 +6,7 @@ inspected with regular expressions. Heuristics are deliberately conservative: th
 """
 import base64, difflib, hashlib, html, ipaddress, os, re, socket, ssl, time
 from dataclasses import dataclass, field
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from urllib.parse import urljoin, urlparse, urlunparse
 
 import requests
@@ -209,8 +209,15 @@ def cert_days_left(host, port=443):
 
 def domain_age_days(host, session):
     dom = registrable(host)
-    r = session.get(f"https://rdap.org/domain/{dom}", timeout=15, headers={"User-Agent": UA})
-    r.raise_for_status()
+    for attempt in (0, 1):                      # the public RDAP service is flaky: one retry
+        try:
+            r = session.get(f"https://rdap.org/domain/{dom}", timeout=15, headers={"User-Agent": UA})
+            r.raise_for_status()
+            break
+        except Exception:
+            if attempt:
+                raise
+            time.sleep(2)
     for ev in r.json().get("events", []):
         if ev.get("eventAction") == "registration":
             d = datetime.fromisoformat(ev["eventDate"].replace("Z", "+00:00"))
@@ -324,21 +331,23 @@ def check_basic(url, session=None):
                 res.add("content", "warn", "page title suggests the site is offline, parked or a default page", "availability")
         check_body(res, text, fp.hostname)
 
-    # domain age
+    # domain age: this row is always present, so the reader never has to wonder why it is missing
     reg = registrable(fp.hostname)
+    limit = SETTINGS["young_domain_days"]
     if reg in SHARED_HOSTS:
-        res.add("domain", "info", f"hosted on a shared platform ({reg}); the platform's reputation says nothing about this tool")
+        res.add("domain", "info", f"hosted on a shared platform ({reg}); the platform's age says nothing about this tool, so a maintainer reviews it by hand")
     else:
         try:
             age = domain_age_days(fp.hostname, session)
-            if age is None:
-                res.add("domain", "info", "domain registration date unknown")
-            elif age < SETTINGS["young_domain_days"]:
-                res.add("domain", "warn", f"domain registered only {age} days ago", "security")
-            else:
-                res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
         except Exception:
-            res.add("domain", "info", "domain age lookup unavailable")
+            age = "unavailable"
+        if age is None or age == "unavailable":
+            res.add("domain", "warn", "domain age could not be determined (the registry did not answer); a maintainer will check it by hand")
+        elif age < limit:
+            eligible = (datetime.now(timezone.utc) + timedelta(days=limit - age)).date().isoformat()
+            res.add("domain", "warn", f"domain registered only {age} days ago. The list prefers domains older than {limit} days: eligible from {eligible}", "security")
+        else:
+            res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
     return res
 
 
@@ -533,7 +542,8 @@ def markdown(res):
     for f in res.findings:
         msg = re.sub(r"[|\r\n]", " ", f.message).replace("@", "(at)")
         out.append(f"| {ICON[f.level]} | {f.check} | {msg} |")
-    out += ["", "_Automated checks reduce risk but do not guarantee a site is safe. A maintainer reviews every submission._"]
+    out += ["", "_A ⚠️ row means a maintainer will take a closer look before deciding. It is not a rejection and you do not need to reply._",
+            "_Automated checks reduce risk but do not guarantee a site is safe. A maintainer reviews every submission._"]
     if any(f.check == "virustotal" and "Google Safebrowsing" in f.message for f in res.findings):
         out.append("_Advisory provided by Google._")
     return "\n".join(out) + "\n"

@@ -89,6 +89,7 @@ jobs:
               ['declined: policy', 'B60205', 'Declined: content policy'],
               ['declined: duplicate', 'B60205', 'Declined: already in the list'],
               ['declined: off-topic', 'B60205', 'Declined: outside the scope of the list'],
+              ['waiting: domain age', 'FBCA04', 'The domain is younger than the list prefers; eligible later'],
             ];
             for (const [name, color, description] of wanted) {
               try {
@@ -102,6 +103,14 @@ jobs:
             try {
               await github.rest.issues.removeLabel({ owner, repo, issue_number, name: 'legacy-queue' });
             } catch (e) { /* label was not there */ }
+            // A visible reason on the issue itself when the site is too young for the list yet.
+            const waiting = 'waiting: domain age';
+            const onIssue = (await github.rest.issues.listLabelsOnIssue({ owner, repo, issue_number })).data.map(l => l.name);
+            if (body.includes('eligible from') && !onIssue.includes(waiting)) {
+              await github.rest.issues.addLabels({ owner, repo, issue_number, labels: [waiting] });
+            } else if (!body.includes('eligible from') && onIssue.includes(waiting)) {
+              await github.rest.issues.removeLabel({ owner, repo, issue_number, name: waiting });
+            }
             const comments = await github.paginate(github.rest.issues.listComments, { owner, repo, issue_number });
             const mine = comments.find(c => c.user.type === 'Bot' && c.body.includes(marker));
             if (mine) {

@@ -71,6 +71,33 @@ class Thresholds(unittest.TestCase):
         self.assertEqual(self.domain_findings(50, 30)[0].level, "pass")     # limit lowered: no warning
         self.assertEqual(self.domain_findings(400, 90)[0].level, "pass")
 
+    def test_young_domain_message_explains_the_wait_and_gives_a_date(self):
+        f = self.domain_findings(20, 60)[0]
+        self.assertEqual(f.level, "warn")
+        self.assertIn("20 days ago", f.message); self.assertIn("older than 60 days", f.message); self.assertIn("eligible from", f.message)
+        import re, datetime as dt
+        date = re.search(r"eligible from (\d{4}-\d{2}-\d{2})", f.message).group(1)
+        self.assertEqual(date, (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=40)).date().isoformat())
+
+    def test_the_domain_row_is_always_there(self):
+        old_age = C.domain_age_days
+        try:
+            for outcome in (None, "boom"):
+                def fake(host, session, o=outcome):
+                    if o == "boom":
+                        raise RuntimeError("registry down")
+                    return o
+                C.domain_age_days = fake
+                r = C.check_basic(self.url, self.s)
+                rows = [f for f in r.findings if f.check == "domain"]
+                self.assertEqual(len(rows), 1); self.assertEqual(rows[0].level, "warn"); self.assertIn("by hand", rows[0].message)
+        finally:
+            C.domain_age_days = old_age
+
+    def test_the_comment_explains_what_a_warning_row_means(self):
+        r = C.Result(url="https://a.test/"); r.add("scope", "warn", "x", "policy")
+        self.assertIn("not a rejection", C.markdown(r))
+
     def test_vt_threshold(self):
         old = dict(C.SETTINGS)
         try:
@@ -91,7 +118,7 @@ class Suites(unittest.TestCase):
     def test_single_tools_pass_and_hints_only_warn(self):
         self.assertEqual(run()["errors"], [])
         i = run(description="Handy developer tools for quick checks on the go")
-        self.assertEqual(i["errors"], []); self.assertTrue(any("collection" in w for w in i["warnings"]))
+        self.assertEqual(i["errors"], []); self.assertTrue(any("Possible collection" in w for w in i["warnings"]))
 
     def test_the_issue_116_case_is_refused(self):
         i = run(name="Free Developer & AI Utility Hub",
@@ -100,9 +127,9 @@ class Suites(unittest.TestCase):
 
     def test_hints_only_warn(self):
         i = run(name="Peak Utility Pad")                       # "utility" alone is only a hint
-        self.assertEqual(i["errors"], []); self.assertTrue(any("hints" in w for w in i["warnings"]))
+        self.assertEqual(i["errors"], []); self.assertTrue(any("Possible collection" in w for w in i["warnings"]))
         i = run(description="Resize, crop, rotate, flip and convert pictures right in your browser quickly")   # five functions listed
-        self.assertEqual(i["errors"], []); self.assertTrue(any("hints" in w for w in i["warnings"]))
+        self.assertEqual(i["errors"], []); self.assertTrue(any("Possible collection" in w for w in i["warnings"]))
         i = run(name="Docker Hub Mirror Checker")             # "hub" is a hint, a real single tool name may contain it
         self.assertEqual(i["errors"], [])
 

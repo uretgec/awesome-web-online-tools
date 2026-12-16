@@ -40,7 +40,7 @@ HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other p
                 "Please submit the tool's own website (its own domain or the maker's project page) instead.")
 FORK_MESSAGE = ("Copies and forks of someone else's tool are not listed. Please submit the original project's own website instead.")
 TITLE_TOPIC_HINT = "The page title mentions a topic outside the scope of the list (crypto, trading, gambling or adult)."
-HINT_MESSAGE = "The name or description hints at a collection of tools; check that this is one specific tool."
+HINT_MESSAGE = "Possible collection of tools: a maintainer will confirm that this entry is one specific tool."
 
 
 def blocked_host(host):
@@ -268,7 +268,7 @@ def cmd_check(a):
             res.add("scope", "warn", TITLE_TOPIC_HINT, "policy")
         hints = [w for w in info["warnings"] if w == HINT_MESSAGE]
         if suite_hint(res.title or "") or SUITE_RE.search(res.title or ""):
-            hints.append("The page title hints at a collection of tools; check that this is one specific tool.")
+            hints.append("The page title mentions several tools: a maintainer will confirm that this entry is one specific tool.")
         info["warnings"] = [w for w in info["warnings"] if w != HINT_MESSAGE]
         for h in hints[:1]:   # one visible row in the check table, so the verdict reads REVIEW and not PASS
             res.add("scope", "warn", h, "policy")
