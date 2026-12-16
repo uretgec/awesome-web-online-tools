@@ -1,0 +1,9 @@
+name: "Temporary Mail"
+url: https://mail.4w.ink/
+category: fake-email-service
+description: "Free anonymous disposable email with instant inbox, custom prefix, multiple domains, auto cleanup and API access."
+pricing: freemium        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-16'
+submitted_by: Kunlun-Hub
