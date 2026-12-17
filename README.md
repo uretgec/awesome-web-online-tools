@@ -91,6 +91,8 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ## Web Online Services
 
+- [FileOnTap](https://fileontap.com/) - Free browser-based image and PDF converter; processing stays on the device, with no upload or account required.
+
 ### Avatar Generator
 
 - [Avataaars Generator](https://getavataaars.com/) - Free online avatar generator. 🆓
