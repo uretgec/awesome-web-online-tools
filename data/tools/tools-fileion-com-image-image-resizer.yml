@@ -1,0 +1,9 @@
+name: "Image Resizer"
+url: https://tools.fileion.com/image/image-resizer
+category: image-optimizer
+description: "Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-17'
+submitted_by: sjsiam
