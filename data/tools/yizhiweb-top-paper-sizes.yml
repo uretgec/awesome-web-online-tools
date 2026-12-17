@@ -1,0 +1,9 @@
+name: "Paper Size Chart & Pixel Calculator"
+url: https://yizhiweb.top/paper-sizes/
+category: converters
+description: "Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-17'
+submitted_by: yizhi-shi
