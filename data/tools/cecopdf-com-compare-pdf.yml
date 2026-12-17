@@ -1,0 +1,9 @@
+name: "CECO PDF Compare"
+url: https://cecopdf.com/compare-pdf
+category: diff-optimizer
+description: "Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed."
+pricing: freemium        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-17'
+submitted_by: ermallimaj
