@@ -1,0 +1,9 @@
+name: "Magic Hour AI Image Editor"
+url: https://magichour.ai/products/ai-image-editor
+category: image-optimizer
+description: "Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits."
+pricing: freemium        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-17'
+submitted_by: runshouse
