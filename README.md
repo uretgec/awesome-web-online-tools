@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**72 tools in 20 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**75 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -13,6 +13,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
+  - [Converters](#converters) (1)
   - [Crontab](#crontab) (2)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
@@ -28,7 +29,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (6)
+  - [Image Tools](#image-tools) (8)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
@@ -39,6 +40,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### 3D Printer File Generator
 
 - [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
+
+### Converters
+
+- [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
 
 ### Crontab
 
@@ -139,6 +144,8 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [Image Resizer](https://tools.fileion.com/image/image-resizer) - Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded. 🆓
+- [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
