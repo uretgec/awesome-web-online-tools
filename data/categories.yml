@@ -126,3 +126,7 @@
 - id: date-time-tools
   name: "Date & Time Tools"
   group: tools
+
+- id: diff-optimizer
+  name: "Diff Tools"
+  group: tools
