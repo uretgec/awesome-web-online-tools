@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**75 tools in 21 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**76 tools in 22 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -15,6 +15,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
   - [Converters](#converters) (1)
   - [Crontab](#crontab) (2)
+  - [Diff Tools](#diff-tools) (1)
   - [Education Tools](#education-tools) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (2)
@@ -49,6 +50,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
+
+### Diff Tools
+
+- [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
 
 ### Education Tools
 
