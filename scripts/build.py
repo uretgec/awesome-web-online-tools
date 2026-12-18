@@ -15,6 +15,7 @@ import settings
 ROOT = Path(__file__).resolve().parent.parent
 DATA, TPL = ROOT / "data", ROOT / "templates"
 ISSUE_URL = "https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml"
+REPORT_URL = ISSUE_URL.replace("add-tool.yml", "report-broken.yml")
 GROUPS = [("tools", "Web Online Tools"), ("services", "Web Online Services")]
 PRICING = {"free": "🆓", "freemium": "💰"}
 STATUSES = {"active", "archived"}
@@ -135,7 +136,7 @@ def render_readme(cats, tools):
     out = (TPL / "README.md.tpl").read_text(encoding="utf-8")
     for k, v in {"{{COUNT}}": str(len(active)), "{{CATEGORY_COUNT}}": str(used),
                  "{{TOC}}": "\n".join(toc), "{{CONTENT}}": "\n".join(body).rstrip(),
-                 "{{ISSUE_URL}}": ISSUE_URL}.items():
+                 "{{ISSUE_URL}}": ISSUE_URL, "{{REPORT_URL}}": REPORT_URL}.items():
         out = out.replace(k, v)
     return out.rstrip() + "\n"
 
@@ -154,7 +155,7 @@ def render_site(cats, tools):
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     page = (TPL / "index.html.tpl").read_text(encoding="utf-8")
-    page = page.replace("{{DATA_JSON}}", data).replace("{{ISSUE_URL}}", html.escape(ISSUE_URL))
+    page = page.replace("{{DATA_JSON}}", data).replace("{{ISSUE_URL}}", html.escape(ISSUE_URL)).replace("{{REPORT_URL}}", html.escape(REPORT_URL))
     return page.replace("{{UPDATED}}", datetime.date.today().isoformat()), payload
 
 

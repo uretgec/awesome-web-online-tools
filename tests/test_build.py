@@ -40,6 +40,17 @@ class Site(unittest.TestCase):
         self.assertEqual(used, {c["id"] for c in data["categories"]})
 
 
+class Disclaimer(unittest.TestCase):
+    def test_readme_and_site_carry_the_disclaimer_and_a_way_to_report(self):
+        cats, tools, _, _ = B.load()
+        readme = B.render_readme(cats, tools)
+        self.assertIn("## Disclaimer", readme); self.assertIn("at your own discretion and risk", readme)
+        self.assertIn("as is", readme); self.assertIn("template=report-broken.yml", readme)
+        page, _ = B.render_site(cats, tools)
+        self.assertIn("at your own discretion and risk", page); self.assertIn("template=report-broken.yml", page)
+        self.assertNotIn("{{", readme + page)
+
+
 class CheckData(unittest.TestCase):
     def test_check_data_ignores_a_stale_readme(self):
         import subprocess, shutil, tempfile

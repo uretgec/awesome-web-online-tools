@@ -35,6 +35,7 @@ button.on{background:var(--accent);border-color:var(--accent);color:#fff}
 .empty{padding:40px 0;text-align:center;color:var(--muted)}
 footer{margin-top:40px;color:var(--muted);font-size:14px}
 footer a{color:var(--accent)}
+footer .disc{margin-top:10px;font-size:13px}
 </style>
 </head>
 <body>
@@ -53,7 +54,8 @@ footer a{color:var(--accent)}
   </div>
   <div class="meta" id="meta"></div>
   <div class="grid" id="grid"></div>
-  <footer>Know a good tool? <a href="{{ISSUE_URL}}" rel="noopener noreferrer">Submit it</a>. Every submission is reviewed by a human. Updated {{UPDATED}}. <a href="tools.json">tools.json</a></footer>
+  <footer>Know a good tool? <a href="{{ISSUE_URL}}" rel="noopener noreferrer">Submit it</a>. Every submission is reviewed by a human. Updated {{UPDATED}}. <a href="tools.json">tools.json</a>
+  <p class="disc">Disclaimer: this is a list of links to third-party sites. Entries are checked automatically and reviewed by a maintainer, but we do not own, control or endorse them and cannot guarantee that they are safe. Visiting and using any tool is at your own discretion and risk; the list is provided &ldquo;as is&rdquo; without warranty or liability. Never enter passwords, keys or confidential data into a tool you do not trust. <a href="{{REPORT_URL}}" rel="noopener noreferrer">Report a problem or request removal</a>.</p></footer>
 </div>
 <script id="data" type="application/json">{{DATA_JSON}}</script>
 <script>
