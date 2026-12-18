@@ -1,0 +1,9 @@
+name: "Listing Photo Set Check"
+url: https://aicarvideo.com/tools/listing-photo-set-check/
+category: image-optimizer
+description: "Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-18'
+submitted_by: TRW123123
