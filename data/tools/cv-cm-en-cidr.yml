@@ -1,0 +1,9 @@
+name: "cv.cm Subnet Calculator"
+url: https://cv.cm/en/cidr/
+category: network-tools
+description: "IPv4 subnet calculator: network, broadcast, netmask, wildcard, host range and counts from CIDR or a netmask, plus IP range to CIDR blocks."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-18'
+submitted_by: mantoufan
