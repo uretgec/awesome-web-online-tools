@@ -1,0 +1,9 @@
+name: "Qiayan Cron Expression Parser"
+url: https://tools.qiayanai.com/tools/cron-expression-parser/
+category: crontab
+description: "Preview eight upcoming runs of a five- or six-field cron schedule in a selected time zone and UTC, including changes across daylight saving time."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-18'
+submitted_by: liu-cn
