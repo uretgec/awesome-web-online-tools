@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**76 tools in 22 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**78 tools in 22 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
 
@@ -30,7 +30,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (8)
+  - [Image Tools](#image-tools) (10)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
@@ -150,9 +150,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
 - [Image Resizer](https://tools.fileion.com/image/image-resizer) - Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded. 🆓
+- [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
+- [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
 
 ### Json Generators
