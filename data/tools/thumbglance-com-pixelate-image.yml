@@ -1,0 +1,9 @@
+name: "ThumbGlance Pixelate an Image"
+url: https://thumbglance.com/pixelate-image
+category: image-optimizer
+description: "Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-18'
+submitted_by: Ethereal49
