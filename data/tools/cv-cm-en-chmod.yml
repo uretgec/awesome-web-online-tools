@@ -1,0 +1,9 @@
+name: "cv.cm Chmod Calculator"
+url: https://cv.cm/en/chmod/
+category: converters
+description: "Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-19'
+submitted_by: mantoufan
