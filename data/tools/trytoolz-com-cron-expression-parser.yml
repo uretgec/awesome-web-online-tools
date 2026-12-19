@@ -1,0 +1,9 @@
+name: "TryToolz Cron Expression Parser"
+url: https://trytoolz.com/cron-expression-parser/
+category: cron-jobs
+description: "Explains a cron expression in plain English and lists its upcoming run times, free with no signup."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-19'
+submitted_by: adeel-tool
