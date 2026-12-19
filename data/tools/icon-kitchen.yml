@@ -1,0 +1,8 @@
+name: "Icon Kitchen"
+url: https://icon.kitchen/
+category: image-optimizer
+description: "Creates Android adaptive, iOS and web app icons from clipart, text or an image, with background, shape and padding options, and exports all sizes as a zip."
+pricing: free        # free | freemium
+status: active      # active | archived
+added_at: '2026-12-19'
+submitted_by: uretgec
