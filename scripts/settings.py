@@ -13,7 +13,8 @@ DEFAULTS = {
     "max_third_party_scripts": 10, # more third-party script hosts than this looks ad heavy
     "vt_malicious_fail": 3,        # this many VirusTotal engines saying "malicious" = fail
     "block_suites": True,          # refuse submissions that are a collection of tools
-    "max_per_host": 3,             # most entries allowed from one website (shared hosts like github.io are exempt)
+    "max_per_host": 3,             # most entries allowed from one website (shared platforms count per tenant)
+    "shared_host_requires_repo": True,  # sites on shared hosting (github.io, vercel.app, railway.app...) must link their source repository
     # A tool NAME with one of these words is refused (it is a collection, not one tool). Also refused as a new category name.
     "suite_block_words": ["toolbox", "toolkit", "tool hub", "utility hub", "utilities", "all-in-one", "suite", "collection", "bundle", "misc", "miscellaneous"],
     # Sites about these topics are out of scope for the list (crypto, trading, gambling, adult). Matched in the submitted

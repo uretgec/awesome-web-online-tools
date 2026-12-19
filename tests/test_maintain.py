@@ -46,6 +46,12 @@ class Scan(unittest.TestCase):
                  {"id": "old", "status": "archived", "name": "Casino", "description": "x" * 20, "url": "https://d.example.com"}]
         self.assertEqual(M.scan(tools, cfg=__import__("settings").DEFAULTS), [("coin", "off-topic"), ("box", "collection name"), ("post", "blocked host")])
 
+    def test_scan_lists_shared_hosting_without_a_repo(self):
+        tools = [{"id": "a", "status": "active", "name": "A", "description": "d" * 20, "url": "https://me.github.io/a"},
+                 {"id": "b", "status": "active", "name": "B", "description": "d" * 20, "url": "https://me.github.io/b", "repo": "https://github.com/me/b"},
+                 {"id": "c", "status": "active", "name": "C", "description": "d" * 20, "url": "https://c.example.com/"}]
+        self.assertEqual(M.scan(tools, cfg=__import__("settings").DEFAULTS), [("a", "shared hosting without a repository link")])
+
     def test_the_real_list_is_clean(self):
         self.assertEqual(M.scan(), [])
 

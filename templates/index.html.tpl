@@ -92,7 +92,7 @@ footer .disc{margin-top:10px;font-size:13px}
       tags.appendChild(el('span','tag',catName[t.category]));
       tags.appendChild(el('span','tag',t.pricing==='free'?'Free':'Freemium'));
       if(t.featured)tags.appendChild(el('span','tag','Editor\u2019s pick'));
-      if(t.repo){var r=el('span','tag');var ra=el('a',null,'Open source');ra.href=safe(t.repo);ra.rel='noopener noreferrer';ra.target='_blank';r.appendChild(ra);tags.appendChild(r)}
+      if(t.repo){var r=el('span','tag');var ra=el('a',null,'Source code');ra.href=safe(t.repo);ra.rel='noopener noreferrer';ra.target='_blank';r.appendChild(ra);tags.appendChild(r)}
       c.appendChild(tags);
       grid.appendChild(c);
     });

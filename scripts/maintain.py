@@ -60,6 +60,9 @@ def scan(tools=None, cfg=None):
         host = (urlparse(t["url"]).hostname or "").lower().removeprefix("www.")
         if any(host == b.lower() or host.endswith("." + b.lower()) for b in cfg["blocked_hosts"]):
             why.append("blocked host")
+        import checklib as _C
+        if cfg.get("shared_host_requires_repo") and _C.registrable(host) in _C.SHARED_HOSTS and not t.get("repo"):
+            why.append("shared hosting without a repository link")
         if why:
             hits.append((t["id"], ", ".join(why)))
     return hits

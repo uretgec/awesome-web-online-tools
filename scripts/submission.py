@@ -39,6 +39,8 @@ TOPIC_MESSAGE = ("This list is about general-purpose web tools. Sites about cryp
 HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other people's posts, shared chats, videos, apps or short links. "
                 "Please submit the tool's own website (its own domain or the maker's project page) instead.")
 FORK_MESSAGE = ("Copies and forks of someone else's tool are not listed. Please submit the original project's own website instead.")
+SHARED_REPO_MESSAGE = ("Sites on shared hosting platforms ({platform}) must link their source code repository so the tool can be reviewed. "
+                       "Please add the link in the \"Open source repository\" field (GitHub, GitLab, Codeberg or Bitbucket).")
 TITLE_TOPIC_HINT = "The page title mentions a topic outside the scope of the list (crypto, trading, gambling or adult)."
 HINT_MESSAGE = "Possible collection of tools: a maintainer will confirm that this entry is one specific tool."
 
@@ -166,6 +168,9 @@ def interpret(fields, checked, cats, tools, author, today=None):
         rp = urlparse(repo)
         if not (rp.scheme == "https" and rp.hostname in REPO_HOSTS and not re.search(r"\s", repo) and len(repo) <= 200):
             errors.append("Repository must be an https link on GitHub, GitLab, Codeberg or Bitbucket.")
+
+    if C.SETTINGS["shared_host_requires_repo"] and p.hostname and not repo and C.registrable(p.hostname.lower()) in C.SHARED_HOSTS:
+        errors.append(SHARED_REPO_MESSAGE.format(platform=C.registrable(p.hostname.lower())))
 
     relation = g("relation")
     if relation not in F.RELATION:

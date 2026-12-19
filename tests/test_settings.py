@@ -236,6 +236,19 @@ class Suites(unittest.TestCase):
         finally:
             C.SETTINGS.clear(); C.SETTINGS.update(old)
 
+    def test_shared_hosting_needs_a_repository_link(self):
+        for u in ("https://clipport-production.up.railway.app/tools/image-compressor/", "https://someone.github.io/tool/",
+                  "https://my-app.vercel.app/", "https://shop.pages.dev/x"):
+            self.assertTrue(any("must link their source code" in e for e in run(url=u)["errors"]), u)
+            self.assertFalse(any("must link their source code" in e for e in run(url=u, repo="https://github.com/o/r")["errors"]), u)
+        self.assertFalse(any("must link their source code" in e for e in run(url="https://tools.example.com/x")["errors"]))   # own domain: not required
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["shared_host_requires_repo"] = False
+            self.assertFalse(any("must link their source code" in e for e in run(url="https://someone.github.io/tool/")["errors"]))
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
+
     def test_shared_hosts_are_exempt(self):
         old = dict(C.SETTINGS)
         try:

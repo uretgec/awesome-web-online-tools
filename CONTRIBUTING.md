@@ -8,6 +8,7 @@ A tool is accepted when it:
 - works over HTTPS and does not force a download or install,
 - has no adult, gambling or other illegal content and no aggressive pop-up ads, and is not about crypto, blockchain or trading,
 - is one specific tool you like and use, not a collection or "all-in-one" site (link its own page and pick its category; submit several tools one by one),
+- if it runs on shared hosting (github.io, vercel.app, pages.dev, railway.app...), links its source code repository,
 - is not already in the list.
 
 Need a new category? Choose **Other** in the form and suggest a name; the maintainer confirms it in the pull request.

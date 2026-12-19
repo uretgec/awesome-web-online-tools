@@ -7,7 +7,7 @@
 
 **{{COUNT}} tools in {{CATEGORY_COUNT}} categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
-Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 open source
+Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
 ## Contents
 

@@ -55,7 +55,7 @@ def form(category_names):
          "attributes": {"label": L["pricing"], "options": list(PRICING)}, "validations": {"required": True}},
         _input("description", "description", "One sentence in English, max 160 characters, no links.",
                "Compress PNG and JPEG images without visible quality loss."),
-        _input("repo", "repo", "Link to the source code if the tool is open source (GitHub, GitLab, Codeberg or Bitbucket).",
+        _input("repo", "repo", "Link to the source code (GitHub, GitLab, Codeberg or Bitbucket). Required if the site runs on shared hosting such as github.io, vercel.app, pages.dev or railway.app.",
                "https://github.com/owner/repo", False),
         {"type": "dropdown", "id": "client_side",
          "attributes": {"label": L["client_side"], "description": "Does your input stay in your browser?",
