@@ -94,7 +94,7 @@ body:
   id: repo
   attributes:
     label: Open source repository
-    description: Link to the source code if the tool is open source (GitHub, GitLab, Codeberg or Bitbucket).
+    description: Link to the source code (GitHub, GitLab, Codeberg or Bitbucket). Required if the site runs on shared hosting such as github.io, vercel.app, pages.dev or railway.app.
     placeholder: https://github.com/owner/repo
   validations:
     required: false
