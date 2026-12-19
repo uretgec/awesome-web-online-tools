@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**80 tools in 23 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**83 tools in 23 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -13,7 +13,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
-  - [Converters](#converters) (1)
+  - [Converters](#converters) (2)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
   - [Education Tools](#education-tools) (1)
@@ -26,12 +26,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
-  - [Cron Jobs](#cron-jobs) (1)
+  - [Cron Jobs](#cron-jobs) (2)
   - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (10)
+  - [Image Tools](#image-tools) (11)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
@@ -46,6 +46,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Converters
 
 - [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
+- [SharkFoto SVG Converter](https://sharkfoto.com/free-tools/image/svg-converter/) - Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required. 🆓
 
 ### Crontab
 
@@ -116,6 +117,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Cron Jobs
 
 - [cron-job.org](https://cron-job.org/en/) - Free cron jobs, from every minute to once a year. 🆓
+- [TryToolz Cron Expression Parser](https://trytoolz.com/cron-expression-parser/) - Explains a cron expression in plain English and lists its upcoming run times, free with no signup. 🆓
 
 ### Dns Check
 
@@ -155,6 +157,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [Icon Kitchen](https://icon.kitchen/) - Creates Android adaptive, iOS and web app icons from clipart, text or an image, with background, shape and padding options, and exports all sizes as a zip. 🆓
 - [Image Resizer](https://tools.fileion.com/image/image-resizer) - Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded. 🆓
 - [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
