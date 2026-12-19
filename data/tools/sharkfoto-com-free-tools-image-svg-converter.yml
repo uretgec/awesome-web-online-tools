@@ -1,0 +1,9 @@
+name: "SharkFoto SVG Converter"
+url: https://sharkfoto.com/free-tools/image/svg-converter/
+category: converters
+description: "Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-19'
+submitted_by: eztalksapp
