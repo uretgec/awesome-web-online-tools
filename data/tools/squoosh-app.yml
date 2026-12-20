@@ -1,0 +1,10 @@
+name: "Squoosh"
+url: https://squoosh.app/
+category: image-optimizer
+description: "Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/GoogleChromeLabs/squoosh
+status: active      # active | archived
+added_at: '2026-12-20'
+submitted_by: uretgec
