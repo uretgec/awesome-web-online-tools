@@ -1,0 +1,9 @@
+name: "Picslimly JPEG Compressor"
+url: https://picslimly.com/compress-jpeg
+category: image-optimizer
+description: "Free browser-based JPEG compressor with live quality slider, 50/70/85/90 presets, clipboard paste, and zero server uploads."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-20'
+submitted_by: 5322071
