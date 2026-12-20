@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**84 tools in 23 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**86 tools in 24 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -17,6 +17,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
   - [Education Tools](#education-tools) (1)
+  - [Generators](#generators) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (2)
   - [Json Viewer](#json-viewer) (7)
@@ -31,7 +32,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (11)
+  - [Image Tools](#image-tools) (12)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
@@ -62,6 +63,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Education Tools
 
 - [BTHome Lab](https://uretgec.github.io/bthome-lab/) - Educational BTHome v2 BLE advertisement generator & decoder — build, encrypt (AES-CCM) and inspect full BLE packets byte-by-byte in your browser. 🆓 [🔓](https://github.com/uretgec/bthome-lab)
+
+### Generators
+
+- [BizGoat Changelog Entry Writer](https://bizgoat.io/tools/changelog-writer) - Turn a few lines about a release into a Markdown changelog entry, a 280-character post and a thank-you note for users who asked. 🆓
 
 ### Git Download
 
@@ -164,6 +169,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
+- [Squoosh](https://squoosh.app/) - Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded. 🆓 [🔓](https://github.com/GoogleChromeLabs/squoosh)
 - [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
 
