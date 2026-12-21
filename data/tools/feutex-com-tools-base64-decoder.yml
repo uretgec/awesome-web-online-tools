@@ -1,0 +1,9 @@
+name: "FeuTex Base64 Decoder"
+url: https://feutex.com/tools/base64-decoder/
+category: encoders-decoders
+description: "Decode padded Base64 into UTF-8 text locally from pasted input or a text file."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-21'
+submitted_by: bitpont
