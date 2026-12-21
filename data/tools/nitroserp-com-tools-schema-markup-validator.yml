@@ -1,0 +1,9 @@
+name: "NitroSERP JSON-LD Schema Markup Validator"
+url: https://www.nitroserp.com/tools/schema-markup-validator
+category: formatters-validators
+description: "Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-21'
+submitted_by: Faizan14289
