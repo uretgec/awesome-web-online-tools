@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**86 tools in 24 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**88 tools in 25 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -17,6 +17,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
   - [Education Tools](#education-tools) (1)
+  - [Formatters & Validators](#formatters--validators) (1)
   - [Generators](#generators) (1)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (2)
@@ -32,7 +33,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (12)
+  - [Image Tools](#image-tools) (13)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
@@ -63,6 +64,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Education Tools
 
 - [BTHome Lab](https://uretgec.github.io/bthome-lab/) - Educational BTHome v2 BLE advertisement generator & decoder — build, encrypt (AES-CCM) and inspect full BLE packets byte-by-byte in your browser. 🆓 [🔓](https://github.com/uretgec/bthome-lab)
+
+### Formatters & Validators
+
+- [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
 
 ### Generators
 
@@ -168,6 +173,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
+- [Picslimly JPEG Compressor](https://picslimly.com/compress-jpeg) - Free browser-based JPEG compressor with live quality slider, 50/70/85/90 presets, clipboard paste, and zero server uploads. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [Squoosh](https://squoosh.app/) - Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded. 🆓 [🔓](https://github.com/GoogleChromeLabs/squoosh)
 - [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
