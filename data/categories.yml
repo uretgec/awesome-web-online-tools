@@ -130,3 +130,7 @@
 - id: diff-optimizer
   name: "Diff Tools"
   group: tools
+
+- id: document-tools
+  name: "Document Tools"
+  group: tools
