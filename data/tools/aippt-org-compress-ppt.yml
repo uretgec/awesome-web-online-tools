@@ -1,0 +1,10 @@
+name: "PPT Compressor"
+url: https://aippt.org/compress-ppt
+category: document-tools
+description: "Reduce PPTX file size in your browser by recompressing slide images while keeping text, shapes and notes editable."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/dunwar/pptx-merge
+status: active      # active | archived
+added_at: '2026-12-21'
+submitted_by: dunwar
