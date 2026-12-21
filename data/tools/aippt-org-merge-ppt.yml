@@ -1,0 +1,10 @@
+name: "Merge PPT Online"
+url: https://aippt.org/merge-ppt
+category: document-tools
+description: "Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/dunwar/pptx-merge
+status: active      # active | archived
+added_at: '2026-12-21'
+submitted_by: dunwar
