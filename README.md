@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**90 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**91 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,7 +16,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Converters](#converters) (3)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
-  - [Document Tools](#document-tools) (1)
+  - [Document Tools](#document-tools) (2)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
   - [Formatters & Validators](#formatters--validators) (1)
@@ -66,6 +66,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Document Tools
 
 - [Merge PPT Online](https://aippt.org/merge-ppt) - Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
+- [PPT Compressor](https://aippt.org/compress-ppt) - Reduce PPTX file size in your browser by recompressing slide images while keeping text, shapes and notes editable. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
 
 ### Education Tools
 
