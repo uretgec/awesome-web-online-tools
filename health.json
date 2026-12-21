@@ -1,0 +1,1450 @@
+{
+ "generated_at": "2026-12-21T15:22:21+00:00",
+ "tools": {
+  "12hpy-com-tools-dns-propagation-checker": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.12hpy.com/tools/dns-propagation-checker",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "DNS propagation checker: has your change reached everyone? · 12happy",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "20minutemail-com": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "https://20minutemail.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "20 Minute Mail — Free Temporary Email & Disposable Inbox",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "500toolbox-com": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.500toolbox.com/tools/developer/json-formatter",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Formatter & Validator - Tree View, Repair & Diff",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "aicarvideo-com-tools-listing-photo-set-check": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "https://aicarvideo.com/tools/listing-photo-set-check/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Listing Photo Set Check – free car photo checker",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "awwapp-com": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 0,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "base64image-org": {
+   "checked_at": "2026-12-21T15:05:14+00:00",
+   "fail_streak": 0,
+   "final_url": "https://base64image.org/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Base64 Image Encoder & Decoder — Convert Image to Base64 Online",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "befunky-com": {
+   "checked_at": "2026-12-21T15:05:26+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.befunky.com/create/photo-editor/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free Online Photo Editor | BeFunky",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "bizgoat-io-tools-changelog-writer": {
+   "checked_at": "2026-12-21T15:05:27+00:00",
+   "fail_streak": 0,
+   "final_url": "https://bizgoat.io/tools/changelog-writer",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Changelog Entry Writer: Free Release Note Template Tool | BizGoat",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "bthome-lab": {
+   "checked_at": "2026-12-21T15:05:30+00:00",
+   "fail_streak": 0,
+   "final_url": "https://uretgec.github.io/bthome-lab/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "calculation-hub-com": {
+   "checked_at": "2026-12-21T15:05:30+00:00",
+   "fail_streak": 0,
+   "final_url": "https://calculation-hub.com/tools/json-formatter-validator",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON formatter and validator - Free browser tool | Calculation Hub",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "cecopdf-com-compare-pdf": {
+   "checked_at": "2026-12-21T15:05:40+00:00",
+   "fail_streak": 0,
+   "final_url": "https://cecopdf.com/compare-pdf",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Compare two PDFs and see exactly what changed — Free · CECO PDF",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "codebeautify-org": {
+   "checked_at": "2026-12-21T15:05:41+00:00",
+   "fail_streak": 0,
+   "final_url": "https://codebeautify.org/jsonviewer",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Best JSON Viewer and JSON Beautifier Online",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "codepen-io": {
+   "checked_at": "2026-12-21T15:05:42+00:00",
+   "fail_streak": 0,
+   "final_url": "https://codepen.io/pen/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 403,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "codigoaoponto-com": {
+   "checked_at": "2026-12-21T15:05:46+00:00",
+   "fail_streak": 0,
+   "final_url": "https://codigoaoponto.com/en/tools/regex-tester",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Regex Tester with Brazilian CPF, CNPJ, CEP and Plate Patterns",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "codigoaoponto-com-en-tools-brazilian-person-generator": {
+   "checked_at": "2026-12-21T15:05:45+00:00",
+   "fail_streak": 0,
+   "final_url": "https://codigoaoponto.com/en/tools/brazilian-person-generator",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Fake Brazilian Person Generator with CPF and Date of Birth",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "codigoaoponto-com-en-tools-credit-card-generator": {
+   "checked_at": "2026-12-21T15:05:46+00:00",
+   "fail_streak": 0,
+   "final_url": "https://codigoaoponto.com/en/tools/credit-card-generator",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Test Credit Card Generator with CVV and Expiry Date",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "compressor-io": {
+   "checked_at": "2026-12-21T15:05:46+00:00",
+   "fail_streak": 0,
+   "final_url": "https://compressor.io/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Compressor.io - optimize and compress JPEG photos and PNG images",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "cron-job-org": {
+   "checked_at": "2026-12-21T15:05:47+00:00",
+   "fail_streak": 0,
+   "final_url": "https://cron-job.org/en/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free cronjobs - from minutely to once a year. - cron-job.org",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "crontab-generator-org": {
+   "checked_at": "2026-12-21T15:05:47+00:00",
+   "fail_streak": 0,
+   "final_url": "https://crontab-generator.org/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Crontab Generator - Generate crontab syntax",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "crontab-guru": {
+   "checked_at": "2026-12-21T15:05:47+00:00",
+   "fail_streak": 0,
+   "final_url": "https://crontab.guru/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Crontab.guru - The cron schedule expression generator",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "cv-cm-en-chmod": {
+   "checked_at": "2026-12-21T15:05:48+00:00",
+   "fail_streak": 0,
+   "final_url": "https://cv.cm/en/chmod/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Chmod calculator — octal and rwx permissions — cv.cm",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "cv-cm-en-cidr": {
+   "checked_at": "2026-12-21T15:05:48+00:00",
+   "fail_streak": 0,
+   "final_url": "https://cv.cm/en/cidr/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Subnet calculator — IPv4 CIDR, mask, hosts — cv.cm",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "datahub-ac-cn": {
+   "checked_at": "2026-12-21T15:05:48+00:00",
+   "fail_streak": 0,
+   "final_url": "https://datahub.ac.cn/tools/json-formatter/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Formatter and Minifier Online | DataHub Tools",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "dns-google": {
+   "checked_at": "2026-12-21T15:05:48+00:00",
+   "fail_streak": 0,
+   "final_url": "https://dns.google/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Google Public DNS",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "dnsmap-io": {
+   "checked_at": "2026-12-21T15:05:49+00:00",
+   "fail_streak": 0,
+   "final_url": "https://dnsmap.io/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "DNSMap - Worldwide DNS Propagation Checker - Global test",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "downgit": {
+   "checked_at": "2026-12-21T15:05:49+00:00",
+   "fail_streak": 0,
+   "final_url": "https://minhaskamal.github.io/DownGit/#/home",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "DownGit",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "extendsclass-com": {
+   "checked_at": "2026-12-21T15:05:49+00:00",
+   "fail_streak": 0,
+   "final_url": "https://extendsclass.com/csv-generator.html",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Online CSV generator - Generate random SQL data",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "fakeinbox-com": {
+   "checked_at": "2026-12-21T15:05:50+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.fakeinbox.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Fakeinbox - Fakeinbox",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "fakemailgenerator-com": {
+   "checked_at": "2026-12-21T15:05:50+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.fakemailgenerator.com",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Fake Mail Generator - Free temporary email addresses",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "fakenamegenerator-com": {
+   "checked_at": "2026-12-21T15:05:50+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.fakenamegenerator.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 403,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "fontello-com": {
+   "checked_at": "2026-12-21T15:05:51+00:00",
+   "fail_streak": 0,
+   "final_url": "https://fontello.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Fontello - icon fonts generator",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "fotor-com": {
+   "checked_at": "2026-12-21T15:05:51+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.fotor.com/photo-editor-app/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Fotor - Free Online Photo Editing Tools",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "framesprite-com": {
+   "checked_at": "2026-12-21T15:05:53+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.framesprite.com/tools/sprite-sheet",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free Sprite Sheet Maker: Pack or Slice PNGs | FrameSprite",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "getavataaars-com": {
+   "checked_at": "2026-12-21T15:05:53+00:00",
+   "fail_streak": 0,
+   "final_url": "https://getavataaars.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Avataaars Generator - A free online avatar generator for anyone to make their beautiful personal avatar easily!",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "getsnapshrink-com": {
+   "checked_at": "2026-12-21T15:05:53+00:00",
+   "fail_streak": 0,
+   "final_url": "https://getsnapshrink.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "SnapShrink — Compress Images in Your Browser, No Upload",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "gitdownloadmanager-com": {
+   "checked_at": "2026-12-21T15:05:54+00:00",
+   "fail_streak": 0,
+   "final_url": "https://gitdownloadmanager.com",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Gitd Download Manager - gitd export",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "gitzip": {
+   "checked_at": "2026-12-21T15:05:54+00:00",
+   "fail_streak": 0,
+   "final_url": "https://kinolien.github.io/gitzip/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "GitZip",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "hexatar-com": {
+   "checked_at": "2026-12-21T15:05:54+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.hexatar.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Personal Branding | Design Your Unique Online Identity",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "httpbin-org": {
+   "checked_at": "2026-12-21T15:05:55+00:00",
+   "fail_streak": 0,
+   "final_url": "https://httpbin.org/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "httpbin.org",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "icon-kitchen": {
+   "checked_at": "2026-12-21T15:05:55+00:00",
+   "fail_streak": 0,
+   "final_url": "https://icon.kitchen/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "IconKitchen",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "intodns-com": {
+   "checked_at": "2026-12-21T15:05:56+00:00",
+   "fail_streak": 0,
+   "final_url": "https://intodns.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "intoDNS: checks DNS and mail servers health",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "jsbin-com": {
+   "checked_at": "2026-12-21T15:05:56+00:00",
+   "fail_streak": 0,
+   "final_url": "https://jsbin.com",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 403,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "jsfiddle-net": {
+   "checked_at": "2026-12-21T15:05:57+00:00",
+   "fail_streak": 0,
+   "final_url": "https://jsfiddle.net/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSFiddle - React, Tailwind, and code Playground",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "json-generator-com": {
+   "checked_at": "2026-12-21T15:05:58+00:00",
+   "fail_streak": 0,
+   "final_url": "https://next.json-generator.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Generator",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "json-to-table-com": {
+   "checked_at": "2026-12-21T15:05:58+00:00",
+   "fail_streak": 0,
+   "final_url": "https://json-to-table.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON to Table Converter | Free Online JSON Table Viewer",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "jsoneditoronline-org": {
+   "checked_at": "2026-12-21T15:05:58+00:00",
+   "fail_streak": 0,
+   "final_url": "https://jsoneditoronline.org/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Editor Online: edit JSON, format JSON, query JSON",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "jsonformatter-org": {
+   "checked_at": "2026-12-21T15:05:58+00:00",
+   "fail_streak": 0,
+   "final_url": "https://jsonformatter.org/json-editor",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Best JSON Editor Online",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "jsongen-pykaso-net": {
+   "checked_at": "2026-12-21T15:05:59+00:00",
+   "fail_streak": 0,
+   "final_url": "https://jsongen.pykaso.net/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "On-line JSON Generator",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "kit-chcbz-net-tools-json-pointer-exact-value-readback": {
+   "checked_at": "2026-12-21T15:05:59+00:00",
+   "fail_streak": 0,
+   "final_url": "https://kit.chcbz.net/tools/json-pointer-exact-value-readback/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Pointer checker: read exact values without rounding · Kit",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "kleki-com": {
+   "checked_at": "2026-12-21T15:05:59+00:00",
+   "fail_streak": 0,
+   "final_url": "https://kleki.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Kleki - Paint Tool",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "magichour-ai-products-ai-image-editor": {
+   "checked_at": "2026-12-21T15:05:59+00:00",
+   "fail_streak": 0,
+   "final_url": "https://magichour.ai/products/ai-image-editor",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free AI Image Editor Online (No Sign Up, No Watermark) | Magic Hour",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "mail-4w-ink": {
+   "checked_at": "2026-12-21T15:05:59+00:00",
+   "fail_streak": 0,
+   "final_url": "https://mail.4w.ink/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Temporary Mail - Free Anonymous Disposable Email, No Sign-Up",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "mockaroo-com": {
+   "checked_at": "2026-12-21T15:06:01+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.mockaroo.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Mockaroo - Random Data Generator and API Mocking Tool | JSON / CSV / SQL / Excel",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "mufeedo-site-github-io-en-image-compressor": {
+   "checked_at": "2026-12-21T15:06:02+00:00",
+   "fail_streak": 0,
+   "final_url": "https://mufeedo-site.github.io/en/image-compressor/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Compress Images Online: Shrink JPG and PNG Without Uploading | Mufeedo",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "namegenerator-in": {
+   "checked_at": "2026-12-21T15:06:02+00:00",
+   "fail_streak": 0,
+   "final_url": "https://namegenerator.in/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Name Generator in Virginia",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "ngrok-com": {
+   "checked_at": "2026-12-21T15:06:02+00:00",
+   "fail_streak": 0,
+   "final_url": "https://ngrok.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "ngrok: deliver your apps, APIs, and AI on local and prod",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "nip-io": {
+   "checked_at": "2026-12-21T15:06:02+00:00",
+   "fail_streak": 0,
+   "final_url": "https://nip.io/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Welcome to nip.io / sslip.io",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "nitroserp-com-tools-schema-markup-validator": {
+   "checked_at": "2026-12-21T15:06:02+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.nitroserp.com/tools/schema-markup-validator",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free JSON-LD Schema Markup Validator & Rich Results Checker",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "online-ctrl-h": {
+   "checked_at": "2026-12-21T15:06:04+00:00",
+   "fail_streak": 0,
+   "final_url": "https://ctrlh.pages.dev/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Find and Replace Text Online — Free Ctrl+H Tool with Regex",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "photopea-com": {
+   "checked_at": "2026-12-21T15:06:04+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.photopea.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Photopea | Online Photo Editor",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "picslimly-com-compress-jpeg": {
+   "checked_at": "2026-12-21T15:06:04+00:00",
+   "fail_streak": 0,
+   "final_url": "https://picslimly.com/compress-jpeg",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Compress JPEG Online Free — No Upload JPG Reducer | Picslimly",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "pixilart-com": {
+   "checked_at": "2026-12-21T15:06:04+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.pixilart.com/draw",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Pixilart - Free online pixel art drawing tool",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "pixlr-com": {
+   "checked_at": "2026-12-21T15:06:05+00:00",
+   "fail_streak": 0,
+   "final_url": "https://pixlr.com/express/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "AI Photo Editor free : Pixlr Express - free ai image editing online",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "profilephotomaker-com": {
+   "checked_at": "2026-12-21T15:06:05+00:00",
+   "fail_streak": 0,
+   "final_url": "https://profilephotomaker.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free Profile Picture Maker – PFP, DP & Profile Photo Maker Online",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "regex101-com": {
+   "checked_at": "2026-12-21T15:06:05+00:00",
+   "fail_streak": 0,
+   "final_url": "https://regex101.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "regex101: Online Regex Tester, Builder, Converter & Debugger",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "regexr-com": {
+   "checked_at": "2026-12-21T15:06:07+00:00",
+   "fail_streak": 1,
+   "final_url": "https://regexr.com/",
+   "issues": [
+    {
+     "check": "content",
+     "kind": "availability",
+     "level": "warn",
+     "message": "page title suggests the site is offline, parked or a default page"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "RegExr: Temporarily Offline",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "sharkfoto-com-free-tools-image-svg-converter": {
+   "checked_at": "2026-12-21T15:06:07+00:00",
+   "fail_streak": 0,
+   "final_url": "https://sharkfoto.com/free-tools/image/svg-converter/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "SVG Converter — Free Online SVG Converter | SharkFoto",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "silhouette3d": {
+   "checked_at": "2026-12-21T15:06:08+00:00",
+   "fail_streak": 0,
+   "final_url": "https://uretgec.github.io/silhouette3D/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Silhouette3D - Image to 3D Printer STL Generator",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "sketch-io": {
+   "checked_at": "2026-12-21T15:06:08+00:00",
+   "fail_streak": 0,
+   "final_url": "https://sketch.io/sketchpad/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Sketchpad - Draw, Create, Share!",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "sqlfiddle-com": {
+   "checked_at": "2026-12-21T15:06:08+00:00",
+   "fail_streak": 0,
+   "final_url": "https://sqlfiddle.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "SQL Fiddle - Online SQL Compiler for learning & practice",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "squoosh-app": {
+   "checked_at": "2026-12-21T15:06:10+00:00",
+   "fail_streak": 0,
+   "final_url": "https://squoosh.app/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Squoosh",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tableconvert-com": {
+   "checked_at": "2026-12-21T15:06:10+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tableconvert.com/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Table Convert - Free Online Table Converter and Generator",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "temp-mail-org": {
+   "checked_at": "2026-12-21T15:06:10+00:00",
+   "fail_streak": 0,
+   "final_url": "https://temp-mail.org/en/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Temp Mail - Disposable Temporary Email",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "thumbglance-com-pixelate-image": {
+   "checked_at": "2026-12-21T15:06:11+00:00",
+   "fail_streak": 0,
+   "final_url": "https://thumbglance.com/pixelate-image",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Pixelate an Image — ThumbGlance",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tinypng-com": {
+   "checked_at": "2026-12-21T15:06:12+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tinypng.com/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "TinyPNG – Image Compressor: AVIF, JPEG XL, WebP, PNG, JPEG",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tomai-uk": {
+   "checked_at": "2026-12-21T15:06:13+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tomai.uk/en/tools/temp-mail",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Temporary Email — Free Online — tomai.uk",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "toolnestzone-com": {
+   "checked_at": "2026-12-21T15:06:13+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.toolnestzone.com/tools/json-formatter/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "JSON Formatter — Format, Validate & Minify JSON Online",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tools-fileion-com-image-image-resizer": {
+   "checked_at": "2026-12-21T15:06:13+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tools.fileion.com/image/image-resizer",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Image Resizer: Resize Images Online by Pixels or %",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tools-qiayanai-com-tools-cron-expression-parser": {
+   "checked_at": "2026-12-21T15:06:13+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tools.qiayanai.com/tools/cron-expression-parser/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Cron Expression Parser Online",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "tools-thecitedbrand-com": {
+   "checked_at": "2026-12-21T15:06:15+00:00",
+   "fail_streak": 0,
+   "final_url": "https://tools.thecitedbrand.com/dns-leak-check/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "security",
+     "level": "warn",
+     "message": "domain registered only 62 days ago. The list prefers domains older than 90 days: eligible from 2027-01-18"
+    }
+   ],
+   "reported": "review",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "DNS Leak Check — Free WebRTC, IP & DNS Privacy Test",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "trytoolz-com-cron-expression-parser": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://trytoolz.com/cron-expression-parser/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Cron Expression Parser – Explain & Next Runs | TryToolz",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "underkb-pages-dev": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://underkb.pages.dev/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Compress Image to Exact KB Size — Free, No Upload | UnderKB",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "vectr-com": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://vectr.com/new",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Vectr",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "viewdns-info": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://viewdns.info/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "ViewDNS.info - Your trusted source for domain and IP intelligence!",
+   "verdict": "pass",
+   "vt_checked": "2026-12-15T01:47:24+00:00"
+  },
+  "virustotal-com": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.virustotal.com:443/gui/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "VirusTotal",
+   "verdict": "pass",
+   "vt_checked": "2026-12-09T22:03:48+00:00"
+  },
+  "warpimage-com-image-warper": {
+   "checked_at": "2026-12-21T15:06:16+00:00",
+   "fail_streak": 0,
+   "final_url": "https://warpimage.com/image-warper",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Free Image Warper Online — Bend, Curve & Mesh Warp Photos | WarpImage",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "whatsmydns-net": {
+   "checked_at": "2026-12-21T15:06:17+00:00",
+   "fail_streak": 0,
+   "final_url": "https://www.whatsmydns.net/",
+   "issues": [],
+   "reported": "",
+   "security_flag": false,
+   "status": 403,
+   "suggested_url": "",
+   "title": "",
+   "verdict": "pass",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  },
+  "yizhiweb-top-paper-sizes": {
+   "checked_at": "2026-12-21T15:06:17+00:00",
+   "fail_streak": 0,
+   "final_url": "https://yizhiweb.top/paper-sizes/",
+   "issues": [
+    {
+     "check": "domain",
+     "kind": "general",
+     "level": "warn",
+     "message": "domain age could not be determined (the registry did not answer); a maintainer will check it by hand"
+    }
+   ],
+   "reported": "",
+   "security_flag": false,
+   "status": 200,
+   "suggested_url": "",
+   "title": "Paper Size Chart — A, B, C, US, Envelopes & Pixels",
+   "verdict": "warn",
+   "vt_checked": "2026-12-21T15:22:21+00:00"
+  }
+ }
+}
