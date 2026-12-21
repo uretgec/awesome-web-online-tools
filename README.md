@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**88 tools in 25 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**90 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,7 +16,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Converters](#converters) (3)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
+  - [Document Tools](#document-tools) (1)
   - [Education Tools](#education-tools) (1)
+  - [Encoders & Decoders](#encoders--decoders) (1)
   - [Formatters & Validators](#formatters--validators) (1)
   - [Generators](#generators) (1)
   - [Git Download](#git-download) (3)
@@ -61,9 +63,17 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
 
+### Document Tools
+
+- [Merge PPT Online](https://aippt.org/merge-ppt) - Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
+
 ### Education Tools
 
 - [BTHome Lab](https://uretgec.github.io/bthome-lab/) - Educational BTHome v2 BLE advertisement generator & decoder — build, encrypt (AES-CCM) and inspect full BLE packets byte-by-byte in your browser. 🆓 [🔓](https://github.com/uretgec/bthome-lab)
+
+### Encoders & Decoders
+
+- [FeuTex Base64 Decoder](https://feutex.com/tools/base64-decoder/) - Decode padded Base64 into UTF-8 text locally from pasted input or a text file. 🆓
 
 ### Formatters & Validators
 
