@@ -345,7 +345,13 @@ def check_basic(url, session=None):
             res.add("domain", "warn", "domain age could not be determined (the registry did not answer); a maintainer will check it by hand")
         elif age < limit:
             eligible = (datetime.now(timezone.utc) + timedelta(days=limit - age)).date().isoformat()
-            res.add("domain", "warn", f"domain registered only {age} days ago. The list prefers domains older than {limit} days: eligible from {eligible}", "security")
+            moved = registrable(p.hostname or "") != reg      # the address we were given ends up on a different domain
+            if moved:
+                # The shared-hosting trick: get reviewed on a platform address, then move to a brand new domain.
+                res.add("domain", "fail", f"the tool moved to another domain ({reg}) that is only {age} days old. "
+                        f"The list prefers domains older than {limit} days (eligible from {eligible}); it needs a new review", "security")
+            else:
+                res.add("domain", "warn", f"domain registered only {age} days ago. The list prefers domains older than {limit} days: eligible from {eligible}", "security")
         else:
             res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
     return res

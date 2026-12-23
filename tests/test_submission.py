@@ -9,10 +9,10 @@ import formspec as F
 import submission as S
 
 CATS, TOOLS, _, _ = B.load()
-
+IMAGE_CAT = next(c["name"] for c in CATS if c["id"] == "image-optimizer")
 
 def body(**kw):
-    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": "Image Optimizer",
+    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": IMAGE_CAT,
          "new_category": "", "pricing": "Free", "description": "Pick colors from an image and copy their hex codes.",
          "repo": "", "client_side": "Yes", "relation": F.RELATION[-1], "checks": F.CHECKS}
     v.update(kw)
@@ -65,6 +65,14 @@ class Submission(unittest.TestCase):
         i = run(category=F.OTHER, new_category="Color Picker")
         self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "color-picker")
         self.assertEqual(run(category=F.OTHER, new_category="regexp")["data"]["category"], "regexp")  # existing name reused
+
+    def test_a_maker_must_know_how_the_tool_handles_data(self):
+        for answer in ("Not sure", ""):
+            i = run(relation=F.RELATION[0], client_side=answer)
+            self.assertTrue(any("you know how your tool handles data" in e for e in i["errors"]), answer)
+        self.assertEqual(run(relation=F.RELATION[0], client_side="No")["errors"], [])
+        self.assertEqual(run(relation=F.RELATION[0], client_side="Yes")["errors"], [])
+        self.assertEqual(run(relation=F.RELATION[-1], client_side="Not sure")["errors"], [])       # a user may not know
 
     def test_a_category_named_after_the_tool_is_refused(self):
         i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Base64 Image Converter")
