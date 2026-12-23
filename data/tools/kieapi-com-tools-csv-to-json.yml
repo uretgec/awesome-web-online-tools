@@ -1,0 +1,9 @@
+name: "SpideyData CSV to JSON Converter"
+url: https://kieapi.com/tools/csv-to-json
+category: converters
+description: "Turn CSV or TSV into a JSON array of objects, keeping leading zeros, long IDs and empty fields as strings."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: spideydata
