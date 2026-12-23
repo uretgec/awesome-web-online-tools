@@ -64,6 +64,7 @@ body:
     - Sprite Sheet & Game Dev Tools
     - Text Tools
     - Virus Check
+    - Website Security Check
     - Other (suggest a new category below)
   validations:
     required: true
