@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**91 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**94 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -13,7 +13,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
-  - [Converters](#converters) (3)
+  - [Converters](#converters) (6)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
   - [Document Tools](#document-tools) (2)
@@ -50,8 +50,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Converters
 
 - [cv.cm Chmod Calculator](https://cv.cm/en/chmod/) - Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command. 🆓
+- [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
+- [NavoKit Mermaid to PNG & SVG](https://www.navokit.com/en/tools/mermaid-to-image) - Renders Mermaid flowcharts, sequence, state, ER and Gantt diagrams locally to transparent PNG (up to 4x) or vector SVG, with four themes. 🆓 [🔓](https://github.com/Blackdcp/navokit)
 - [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
 - [SharkFoto SVG Converter](https://sharkfoto.com/free-tools/image/svg-converter/) - Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required. 🆓
+- [SpideyData CSV to JSON Converter](https://kieapi.com/tools/csv-to-json) - Turn CSV or TSV into a JSON array of objects, keeping leading zeros, long IDs and empty fields as strings. 🆓
 
 ### Crontab
 
