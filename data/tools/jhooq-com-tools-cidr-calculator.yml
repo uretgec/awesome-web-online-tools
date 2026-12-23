@@ -1,0 +1,9 @@
+name: "CIDR Calculator"
+url: https://jhooq.com/tools/cidr-calculator/
+category: network-tools
+description: "IPv4 and IPv6 CIDR calculator: usable hosts, IP range to CIDR, overlap check, merge and VLSM split, with AWS, Azure and Google Cloud reserved addresses."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: rahulwagh
