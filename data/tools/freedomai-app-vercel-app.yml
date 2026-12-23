@@ -1,0 +1,10 @@
+name: "Freedom AI"
+url: https://freedomai-app.vercel.app/?lang=en
+category: sketch-photoshop-alternatives
+description: "Real-time whiteboard on an infinite canvas with drawing, sticky notes, shapes and images; guest boards are deleted after 24 hours of inactivity."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/guhakim/Freedom-AI
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: guhakim
