@@ -1,0 +1,9 @@
+name: "SpideyData Schema Markup Validator"
+url: https://kieapi.com/tools/schema-markup-validator
+category: formatters-validators
+description: "Paste JSON-LD or HTML to check schema markup and see errors, warnings and fixes for common schema types."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: spideydata
