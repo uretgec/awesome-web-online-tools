@@ -79,6 +79,23 @@ class Thresholds(unittest.TestCase):
         date = re.search(r"eligible from (\d{4}-\d{2}-\d{2})", f.message).group(1)
         self.assertEqual(date, (dt.datetime.now(dt.timezone.utc) + dt.timedelta(days=40)).date().isoformat())
 
+    def test_moving_to_a_young_domain_after_review_is_a_failure(self):
+        old_age, old_cfg = C.domain_age_days, dict(C.SETTINGS)
+        try:
+            C.domain_age_days = lambda host, session: 20
+            C.SETTINGS["young_domain_days"] = 60
+            moved = C.check_basic(self.url.replace("/ok", "/redir"), self.s)     # localhost -> 127.0.0.1: a different domain
+            row = [f for f in moved.findings if f.check == "domain"][0]
+            self.assertEqual((row.level, row.kind), ("fail", "security")); self.assertIn("moved to another domain", row.message)
+            self.assertTrue(moved.security_flag)
+            same = C.check_basic(self.url, self.s)                                  # no move: still only a warning
+            self.assertEqual([f.level for f in same.findings if f.check == "domain"], ["warn"])
+            C.domain_age_days = lambda host, session: 400
+            old_moved = C.check_basic(self.url.replace("/ok", "/redir"), self.s)     # moved to an old domain: no failure
+            self.assertEqual([f.level for f in old_moved.findings if f.check == "domain"], ["pass"])
+        finally:
+            C.domain_age_days = old_age; C.SETTINGS.clear(); C.SETTINGS.update(old_cfg)
+
     def test_the_domain_row_is_always_there(self):
         old_age = C.domain_age_days
         try:

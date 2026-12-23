@@ -66,6 +66,14 @@ class Submission(unittest.TestCase):
         self.assertEqual(i["errors"], []); self.assertEqual(i["new_category"]["id"], "color-picker")
         self.assertEqual(run(category=F.OTHER, new_category="regexp")["data"]["category"], "regexp")  # existing name reused
 
+    def test_a_maker_must_know_how_the_tool_handles_data(self):
+        for answer in ("Not sure", ""):
+            i = run(relation=F.RELATION[0], client_side=answer)
+            self.assertTrue(any("you know how your tool handles data" in e for e in i["errors"]), answer)
+        self.assertEqual(run(relation=F.RELATION[0], client_side="No")["errors"], [])
+        self.assertEqual(run(relation=F.RELATION[0], client_side="Yes")["errors"], [])
+        self.assertEqual(run(relation=F.RELATION[-1], client_side="Not sure")["errors"], [])       # a user may not know
+
     def test_a_category_named_after_the_tool_is_refused(self):
         i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Base64 Image Converter")
         self.assertTrue(any("not the name of your own tool" in e for e in i["errors"]))
