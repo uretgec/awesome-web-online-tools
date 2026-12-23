@@ -1,0 +1,9 @@
+name: "Markdown to Clean HTML"
+url: https://runlumi.app/webapps/markdown-to-html
+category: converters
+description: "Converts Markdown into XSS-safe HTML with live preview, GFM tables, and HTML5 export locally in your browser, by Cloudjet Solutions Pte. Ltd."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: streamentry
