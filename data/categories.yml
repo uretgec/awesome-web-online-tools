@@ -135,3 +135,10 @@
   name: "Document Tools"
   group: tools
 
+- id: clipboard-sharing
+  name: "Clipboard Sharing"
+  group: services
+
+- id: website-security-check
+  name: "Website Security Check"
+  group: services

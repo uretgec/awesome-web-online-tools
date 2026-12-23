@@ -1,0 +1,10 @@
+name: "PasteHub"
+url: https://www.defu5.top/
+category: clipboard-sharing
+description: "Share text and images between devices via QR code, link, or 6-character code; no signup, expires after 10 minutes."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/Terrylol/pastehub
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: Terrylol

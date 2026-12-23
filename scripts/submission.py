@@ -41,6 +41,8 @@ HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other p
 FORK_MESSAGE = ("Copies and forks of someone else's tool are not listed. Please submit the original project's own website instead.")
 SHARED_REPO_MESSAGE = ("Sites on shared hosting platforms ({platform}) must link their source code repository so the tool can be reviewed. "
                        "Please add the link in the \"Open source repository\" field (GitHub, GitLab, Codeberg or Bitbucket).")
+MAKER_ANSWER_MESSAGE = ("As the maker or owner you know how your tool handles data. Please answer Yes or No to \"Processes data in the browser only?\" "
+                        "(\"Not sure\" is for people who are not the maker).")
 TITLE_TOPIC_HINT = "The page title mentions a topic outside the scope of the list (crypto, trading, gambling or adult)."
 HINT_MESSAGE = "Possible collection of tools: a maintainer will confirm that this entry is one specific tool."
 
@@ -177,6 +179,8 @@ def interpret(fields, checked, cats, tools, author, today=None):
         errors.append("Please say how you are related to the tool.")
     elif relation == F.FORK_RELATION:
         errors.append(FORK_MESSAGE)
+    elif relation == F.RELATION[0] and g("client_side") not in ("Yes", "No"):
+        errors.append(MAKER_ANSWER_MESSAGE)
     if not all(c in checked for c in F.CHECKS):
         errors.append("Please tick every box in the checklist.")
 
