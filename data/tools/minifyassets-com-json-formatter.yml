@@ -1,0 +1,9 @@
+name: "MinifyAssets JSON Formatter"
+url: https://minifyassets.com/json-formatter
+category: json-formatter
+description: "Pretty-prints JSON with 2-space indentation in your browser. Parses first, so invalid JSON errors; large 64-bit integers lose precision. Nothing uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: vimalroy
