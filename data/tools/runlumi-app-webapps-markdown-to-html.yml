@@ -1,0 +1,9 @@
+name: "Markdown to Clean HTML"
+url: https://runlumi.app/webapps/markdown-to-html
+category: converters
+description: "Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: streamentry
