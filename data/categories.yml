@@ -134,3 +134,7 @@
 - id: document-tools
   name: "Document Tools"
   group: tools
+
+- id: clipboard-sharing
+  name: "Clipboard Sharing"
+  group: services
