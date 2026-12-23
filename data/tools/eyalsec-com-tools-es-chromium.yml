@@ -1,0 +1,9 @@
+name: "es-chromium web scan"
+url: https://eyalsec.com/tools/es-chromium
+category: website-security-check
+description: "Scans a page you own for DOM XSS, showing where URL, referrer or message data reaches HTML or script. Free: 3 scans/week, 10 every two weeks signed in."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: eyal-gabay
