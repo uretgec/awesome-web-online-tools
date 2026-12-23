@@ -1,0 +1,10 @@
+name: "NavoKit Mermaid to PNG & SVG"
+url: https://www.navokit.com/en/tools/mermaid-to-image
+category: converters
+description: "Renders Mermaid flowcharts, sequence, state, ER and Gantt diagrams locally to transparent PNG (up to 4x) or vector SVG, with four themes."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/Blackdcp/navokit
+status: active      # active | archived
+added_at: '2026-12-23'
+submitted_by: Blackdcp
