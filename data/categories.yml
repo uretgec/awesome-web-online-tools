@@ -134,6 +134,7 @@
 - id: document-tools
   name: "Document Tools"
   group: tools
+
 - id: website-security-check
   name: "Website Security Check"
-  group: tools
+  group: services
