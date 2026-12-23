@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**94 tools in 27 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**95 tools in 28 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -30,6 +30,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
+  - [Clipboard Sharing](#clipboard-sharing) (1)
   - [Cron Jobs](#cron-jobs) (2)
   - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
@@ -138,6 +139,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Avataaars Generator](https://getavataaars.com/) - Free online avatar generator. 🆓
 - [Hexatar](https://www.hexatar.com/) - Create a scalable vector avatar and save it as SVG, PDF or PNG. 🆓
 - [Profile Photo Maker](https://profilephotomaker.com/) - Free profile picture maker that removes the background, centers the face and exports a circle, rounded or square photo. 🆓
+
+### Clipboard Sharing
+
+- [PasteHub](https://www.defu5.top/) - Share text and images between devices via QR code, link, or 6-character code; no signup, expires after 10 minutes. 🆓 [🔓](https://github.com/Terrylol/pastehub)
 
 ### Cron Jobs
 
