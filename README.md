@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**95 tools in 28 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**100 tools in 29 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -19,12 +19,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Document Tools](#document-tools) (2)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
-  - [Formatters & Validators](#formatters--validators) (1)
+  - [Formatters & Validators](#formatters--validators) (2)
   - [Generators](#generators) (1)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (2)
+  - [JSON Formatter](#json-formatter) (3)
   - [Json Viewer](#json-viewer) (7)
-  - [Network Tools](#network-tools) (1)
+  - [Network Tools](#network-tools) (2)
   - [Online Editor](#online-editor) (5)
   - [Regexp](#regexp) (4)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
@@ -39,8 +39,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Image Tools](#image-tools) (13)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
-  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (10)
+  - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
   - [Virus Check](#virus-check) (1)
+  - [Website Security Check](#website-security-check) (1)
 
 ## Web Online Tools
 
@@ -83,6 +84,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Formatters & Validators
 
 - [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
+- [SpideyData Schema Markup Validator](https://kieapi.com/tools/schema-markup-validator) - Paste JSON-LD or HTML to check schema markup and see errors, warnings and fixes for common schema types. 🆓
 
 ### Generators
 
@@ -98,6 +100,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
 - [Calculation Hub JSON Formatter & Validator](https://calculation-hub.com/tools/json-formatter-validator) - Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account. 🆓
+- [MinifyAssets JSON Formatter](https://minifyassets.com/json-formatter) - Pretty-prints JSON with 2-space indentation in your browser. Parses first, so invalid JSON errors; large 64-bit integers lose precision. Nothing uploaded. 🆓
 
 ### Json Viewer
 
@@ -111,6 +114,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Network Tools
 
+- [CIDR Calculator](https://jhooq.com/tools/cidr-calculator/) - IPv4 and IPv6 CIDR calculator: usable hosts, IP range to CIDR, overlap check, merge and VLSM split, with AWS, Azure and Google Cloud reserved addresses. 🆓
 - [cv.cm Subnet Calculator](https://cv.cm/en/cidr/) - IPv4 subnet calculator: network, broadcast, netmask, wildcard, host range and counts from CIDR or a netmask, plus IP range to CIDR blocks. 🆓
 
 ### Online Editor
@@ -214,6 +218,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [AWW App](https://awwapp.com) - Collaborative online whiteboard for sketches and ideas. 💰
 - [BeFunky](https://www.befunky.com/create/photo-editor/) - Online photo editor with effects, frames, graphics and text. 💰
 - [Fotor](https://www.fotor.com/photo-editor-app/) - Online photo editor and graphic design tool. 💰
+- [Freedom AI](https://freedomai-app.vercel.app/?lang=en) - Real-time whiteboard on an infinite canvas with drawing, sticky notes, shapes and images; guest boards are deleted after 24 hours of inactivity. 🆓 [🔓](https://github.com/guhakim/Freedom-AI)
 - [Kleki](https://kleki.com/) - Browser-based painting and image editing tool, no plug-ins required. 🆓
 - [Photopea](https://www.photopea.com/) - Browser-based photo editor with effects, filters and layers. 💰
 - [Pixilart](https://www.pixilart.com/draw) - Online pixel art tool for sprites and animated GIFs. 💰
@@ -224,6 +229,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Virus Check
 
 - [VirusTotal](https://www.virustotal.com/) - Analyze suspicious files and URLs for viruses, worms and trojans. 🆓 ⭐
+
+### Website Security Check
+
+- [es-chromium web scan](https://eyalsec.com/tools/es-chromium) - Scans a page you own for DOM XSS, showing where URL, referrer or message data reaches HTML or script. Free: 3 scans/week, 10 every two weeks signed in. 🆓
 
 ## Contributing
 
