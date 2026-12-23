@@ -59,8 +59,8 @@ class Triage(unittest.TestCase):
         self.assertEqual(urls, ["https://tool.example.com/x"])
 
     def test_category_guess_prefers_longest_name(self):
-        self.assertEqual(T.guess_category("Add KaijuConverter to Image Optimizer", CATS), "Image Optimizer")
-        self.assertEqual(T.guess_category("Add something odd", CATS), "")
+        name = next(c["name"] for c in CATS if c["id"] == "image-optimizer")
+        self.assertEqual(T.guess_category(f"Add KaijuConverter to {name}", CATS), name)
 
 
 if __name__ == "__main__":

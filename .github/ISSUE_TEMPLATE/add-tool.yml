@@ -32,6 +32,7 @@ body:
     - 3D Printer File Generator
     - API & HTTP Tools
     - Avatar Generator
+    - Clipboard Sharing
     - Color Tools
     - Converters
     - Cron Jobs
@@ -63,6 +64,7 @@ body:
     - Sprite Sheet & Game Dev Tools
     - Text Tools
     - Virus Check
+    - Website Security Check
     - Other (suggest a new category below)
   validations:
     required: true

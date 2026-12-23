@@ -9,10 +9,10 @@ import formspec as F
 import submission as S
 
 CATS, TOOLS, _, _ = B.load()
-
+IMAGE_CAT = next(c["name"] for c in CATS if c["id"] == "image-optimizer")
 
 def body(**kw):
-    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": "Image Optimizer",
+    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": IMAGE_CAT,
          "new_category": "", "pricing": "Free", "description": "Pick colors from an image and copy their hex codes.",
          "repo": "", "client_side": "Yes", "relation": F.RELATION[-1], "checks": F.CHECKS}
     v.update(kw)
