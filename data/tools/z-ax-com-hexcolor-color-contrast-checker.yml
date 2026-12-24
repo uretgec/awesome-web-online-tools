@@ -1,0 +1,9 @@
+name: "Color Contrast Checker (WCAG AA and AAA)"
+url: https://z-ax.com/hexcolor/color-contrast-checker/
+category: color-tools
+description: "Check the contrast ratio between a text color and a background color against WCAG AA and AAA, with a live preview and pass or fail for normal and large text."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: ricco020
