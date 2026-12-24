@@ -1,0 +1,9 @@
+name: "DevToolsKit JSON Formatter"
+url: https://www.devtoolskit.tech/tools/dev/json-formatter
+category: json-formatter
+description: "Format, validate and minify JSON in the browser with error highlighting; nothing is uploaded and no account is needed."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: Abdullah-070
