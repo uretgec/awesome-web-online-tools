@@ -1,0 +1,10 @@
+name: "CSV Key Diff by Order Check"
+url: https://lz020316.github.io/order-check/csv-diff.html
+category: diff-optimizer
+description: "Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/Lz020316/order-check
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: Lz020316
