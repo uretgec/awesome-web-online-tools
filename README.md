@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**111 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**112 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,7 +16,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Color Tools](#color-tools) (1)
   - [Converters](#converters) (6)
   - [Crontab](#crontab) (3)
-  - [Diff Tools](#diff-tools) (1)
+  - [Diff Tools](#diff-tools) (2)
   - [Document Tools](#document-tools) (3)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
@@ -72,6 +72,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Diff Tools
 
 - [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
+- [CSV Key Diff by Order Check](https://lz020316.github.io/order-check/csv-diff.html) - Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files. 🆓
 
 ### Document Tools
 
