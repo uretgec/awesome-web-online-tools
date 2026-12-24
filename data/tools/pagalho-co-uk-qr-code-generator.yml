@@ -1,0 +1,9 @@
+name: "PagalHo QR Code Generator"
+url: https://www.pagalho.co.uk/qr-code-generator
+category: generators
+description: "Create static QR codes for links, text or WiFi logins in your browser, with custom colours and PNG download, no sign-up."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: cryptobyhk-ux
