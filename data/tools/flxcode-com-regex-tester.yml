@@ -1,0 +1,9 @@
+name: "FLXCode Regex Tester"
+url: https://flxcode.com/regex-tester/
+category: regexp
+description: "Test JavaScript regular expressions with live matches, groups, flags and a replace preview, all in the browser."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: leszekru
