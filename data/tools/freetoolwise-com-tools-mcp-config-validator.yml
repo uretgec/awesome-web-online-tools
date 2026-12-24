@@ -1,0 +1,9 @@
+name: "FreeToolWise MCP Config Validator"
+url: https://www.freetoolwise.com/tools/mcp-config-validator
+category: formatters-validators
+description: "Validates mcp.json for Claude, Cursor and VS Code, flags wrong args/env types and hardcoded secrets, and masks keys before you share. Runs locally."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: TanbirAhamed
