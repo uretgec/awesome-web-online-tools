@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**109 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**111 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -27,7 +27,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (5)
+  - [Regexp](#regexp) (6)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -37,7 +37,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (13)
+  - [Image Tools](#image-tools) (14)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -140,6 +140,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Regexp
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
+- [FLXCode Regex Tester](https://flxcode.com/regex-tester/) - Test JavaScript regular expressions with live matches, groups, flags and a replace preview, all in the browser. 🆓
 - [NitroSERP GSC RE2 Regex Generator](https://www.nitroserp.com/tools/gsc-regex-generator) - Visual builder for RE2-compliant regular expressions for Google Search Console query and URL filters, with live match testing and 4,096-character validation. 🆓
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
 - [Regex Tester](https://codigoaoponto.com/en/tools/regex-tester) - Test JavaScript regular expressions with live match highlighting and capture groups. 🆓
@@ -204,6 +205,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [FLXCode Contact Sheet Maker](https://flxcode.com/contact-sheet/) - Put many photos on printable A4 or Letter pages as a PDF or PNG contact sheet, with nothing uploaded. 🆓
 - [Icon Kitchen](https://icon.kitchen/) - Creates Android adaptive, iOS and web app icons from clipart, text or an image, with background, shape and padding options, and exports all sizes as a zip. 🆓
 - [Image Resizer](https://tools.fileion.com/image/image-resizer) - Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded. 🆓
 - [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
