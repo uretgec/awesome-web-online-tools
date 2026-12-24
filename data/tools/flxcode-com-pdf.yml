@@ -1,0 +1,9 @@
+name: "FLXCode PDF Editor"
+url: https://flxcode.com/pdf/
+category: document-tools
+description: "Edit a PDF in the browser: merge, split, reorder, rotate, sign, redact and compress pages, with nothing uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: leszekru
