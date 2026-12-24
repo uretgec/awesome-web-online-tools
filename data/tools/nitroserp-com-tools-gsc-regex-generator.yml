@@ -1,0 +1,9 @@
+name: "NitroSERP GSC RE2 Regex Generator"
+url: https://www.nitroserp.com/tools/gsc-regex-generator
+category: regexp
+description: "Visual builder for RE2-compliant regular expressions for Google Search Console query and URL filters, with live match testing and 4,096-character validation."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: Faizan14289
