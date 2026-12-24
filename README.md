@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**112 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**113 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -20,7 +20,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Document Tools](#document-tools) (3)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
-  - [Formatters & Validators](#formatters--validators) (3)
+  - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (4)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (4)
@@ -90,6 +90,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Formatters & Validators
 
+- [FreeToolWise MCP Config Validator](https://www.freetoolwise.com/tools/mcp-config-validator) - Validates mcp.json for Claude, Cursor and VS Code, flags wrong args/env types and hardcoded secrets, and masks keys before you share. Runs locally. 🆓
 - [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
 - [NitroSERP RFC 9309 Robots.txt Tester](https://www.nitroserp.com/tools/robots-txt-tester) - Tests robots.txt rules against URLs using RFC 9309 longest-match precedence and wildcard matching for Googlebot, Bingbot, and AI search crawlers. 🆓
 - [SpideyData Schema Markup Validator](https://kieapi.com/tools/schema-markup-validator) - Paste JSON-LD or HTML to check schema markup and see errors, warnings and fixes for common schema types. 🆓
