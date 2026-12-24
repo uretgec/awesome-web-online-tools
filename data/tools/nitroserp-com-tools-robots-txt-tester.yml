@@ -1,0 +1,9 @@
+name: "NitroSERP RFC 9309 Robots.txt Tester"
+url: https://www.nitroserp.com/tools/robots-txt-tester
+category: formatters-validators
+description: "Tests robots.txt rules against URLs using RFC 9309 longest-match precedence and wildcard matching for Googlebot, Bingbot, and AI search crawlers."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: Faizan14289
