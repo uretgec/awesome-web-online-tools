@@ -1,0 +1,9 @@
+name: "WiFi QR Code Generator"
+url: https://z-ax.com/wifiqr/generator/
+category: generators
+description: "Generates a Wi-Fi join QR code (WPA, WEP or open) in your browser; download PNG or print an A4/A5 poster. The password never leaves the page."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: ricco020
