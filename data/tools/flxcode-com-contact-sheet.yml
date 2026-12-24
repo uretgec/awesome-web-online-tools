@@ -1,0 +1,9 @@
+name: "FLXCode Contact Sheet Maker"
+url: https://flxcode.com/contact-sheet/
+category: image-optimizer
+description: "Put many photos on printable A4 or Letter pages as a PDF or PNG contact sheet, with nothing uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: leszekru
