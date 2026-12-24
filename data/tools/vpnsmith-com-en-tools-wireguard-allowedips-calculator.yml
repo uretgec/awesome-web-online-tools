@@ -1,0 +1,9 @@
+name: "WireGuard AllowedIPs Calculator"
+url: https://www.vpnsmith.com/en/tools/wireguard-allowedips-calculator
+category: network-tools
+description: "Computes the WireGuard AllowedIPs line that routes everything except your LAN, private ranges or one IP, plus a ready peer block and route checks."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-24'
+submitted_by: ricco020
