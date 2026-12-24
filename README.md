@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**100 tools in 29 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**101 tools in 29 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -22,7 +22,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Formatters & Validators](#formatters--validators) (2)
   - [Generators](#generators) (1)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (3)
+  - [JSON Formatter](#json-formatter) (4)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (2)
   - [Online Editor](#online-editor) (5)
@@ -100,6 +100,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
 - [Calculation Hub JSON Formatter & Validator](https://calculation-hub.com/tools/json-formatter-validator) - Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account. 🆓
+- [DevToolsKit JSON Formatter](https://www.devtoolskit.tech/tools/dev/json-formatter) - Format, validate and minify JSON in the browser with error highlighting; nothing is uploaded and no account is needed. 🆓
 - [MinifyAssets JSON Formatter](https://minifyassets.com/json-formatter) - Pretty-prints JSON with 2-space indentation in your browser. Parses first, so invalid JSON errors; large 64-bit integers lose precision. Nothing uploaded. 🆓
 
 ### Json Viewer
