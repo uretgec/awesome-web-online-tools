@@ -17,7 +17,8 @@ diff --git a/.github/workflows/x.yml b/.github/workflows/x.yml
 +++ b/.github/workflows/x.yml
 +- [not a tool](https://evil.test) - nothing
 '''
-CATS, TOOLS, _, _ = B.load()
+import sys as _s, pathlib as _p; _s.path.insert(0, str(_p.Path(__file__).resolve().parent))
+from _fixtures import CATS, TOOLS   # fixed data: the live data/ folder may change at any time
 
 
 def item(**kw):
@@ -59,8 +60,8 @@ class Triage(unittest.TestCase):
         self.assertEqual(urls, ["https://tool.example.com/x"])
 
     def test_category_guess_prefers_longest_name(self):
-        name = next(c["name"] for c in CATS if c["id"] == "image-optimizer")
-        self.assertEqual(T.guess_category(f"Add KaijuConverter to {name}", CATS), name)
+        self.assertEqual(T.guess_category("Add KaijuConverter to Image Optimizer", CATS), "Image Optimizer")
+        self.assertEqual(T.guess_category("Add something odd", CATS), "")
 
 
 if __name__ == "__main__":

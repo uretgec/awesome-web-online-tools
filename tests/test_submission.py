@@ -8,11 +8,11 @@ import build as B
 import formspec as F
 import submission as S
 
-CATS, TOOLS, _, _ = B.load()
-IMAGE_CAT = next(c["name"] for c in CATS if c["id"] == "image-optimizer")
+from _fixtures import CATS, TOOLS   # fixed data: the live data/ folder may change at any time
+
 
 def body(**kw):
-    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": IMAGE_CAT,
+    v = {"name": "Color Thing", "url": "https://colorthing.example.com/app", "category": "Image Optimizer",
          "new_category": "", "pricing": "Free", "description": "Pick colors from an image and copy their hex codes.",
          "repo": "", "client_side": "Yes", "relation": F.RELATION[-1], "checks": F.CHECKS}
     v.update(kw)
@@ -44,6 +44,8 @@ class Submission(unittest.TestCase):
     def test_generated_file_passes_build_validation(self):
         import tempfile, shutil
         d = run()["data"]
+        real_cats, real_tools, _, _ = B.load()
+        d["category"] = real_cats[0]["id"]                  # whatever categories exist today
         tmp = Path(tempfile.mkdtemp()); shutil.copytree(B.DATA, tmp / "data")
         (tmp / "data" / "tools" / f"{d['id']}.yml").write_text(S.tool_yaml(d))
         old = B.DATA; B.DATA = tmp / "data"
@@ -51,7 +53,7 @@ class Submission(unittest.TestCase):
             _, tools, errors, _ = B.load()
         finally:
             B.DATA = old
-        self.assertEqual(errors, []); self.assertEqual(len(tools), len(TOOLS) + 1)
+        self.assertEqual(errors, []); self.assertEqual(len(tools), len(real_tools) + 1)
 
     def test_rejections(self):
         bad = [dict(url="http://colorthing.example.com"), dict(url="https://user:pw@x.example.com"), dict(url="javascript:alert(1)"),
