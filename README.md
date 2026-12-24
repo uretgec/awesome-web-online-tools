@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**101 tools in 29 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**107 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -13,20 +13,21 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (1)
+  - [Color Tools](#color-tools) (1)
   - [Converters](#converters) (6)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
   - [Document Tools](#document-tools) (2)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
-  - [Formatters & Validators](#formatters--validators) (2)
-  - [Generators](#generators) (1)
+  - [Formatters & Validators](#formatters--validators) (3)
+  - [Generators](#generators) (3)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (4)
   - [Json Viewer](#json-viewer) (7)
-  - [Network Tools](#network-tools) (2)
+  - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (5)
-  - [Regexp](#regexp) (4)
+  - [Regexp](#regexp) (5)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -48,6 +49,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### 3D Printer File Generator
 
 - [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
+
+### Color Tools
+
+- [Color Contrast Checker (WCAG AA and AAA)](https://z-ax.com/hexcolor/color-contrast-checker/) - Check the contrast ratio between a text color and a background color against WCAG AA and AAA, with a live preview and pass or fail for normal and large text. 🆓
 
 ### Converters
 
@@ -84,11 +89,14 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Formatters & Validators
 
 - [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
+- [NitroSERP RFC 9309 Robots.txt Tester](https://www.nitroserp.com/tools/robots-txt-tester) - Tests robots.txt rules against URLs using RFC 9309 longest-match precedence and wildcard matching for Googlebot, Bingbot, and AI search crawlers. 🆓
 - [SpideyData Schema Markup Validator](https://kieapi.com/tools/schema-markup-validator) - Paste JSON-LD or HTML to check schema markup and see errors, warnings and fixes for common schema types. 🆓
 
 ### Generators
 
 - [BizGoat Changelog Entry Writer](https://bizgoat.io/tools/changelog-writer) - Turn a few lines about a release into a Markdown changelog entry, a 280-character post and a thank-you note for users who asked. 🆓
+- [PagalHo QR Code Generator](https://www.pagalho.co.uk/qr-code-generator) - Create static QR codes for links, text or WiFi logins in your browser, with custom colours and PNG download, no sign-up. 🆓
+- [WiFi QR Code Generator](https://z-ax.com/wifiqr/generator/) - Generates a Wi-Fi join QR code (WPA, WEP or open) in your browser; download PNG or print an A4/A5 poster. The password never leaves the page. 🆓
 
 ### Git Download
 
@@ -117,6 +125,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [CIDR Calculator](https://jhooq.com/tools/cidr-calculator/) - IPv4 and IPv6 CIDR calculator: usable hosts, IP range to CIDR, overlap check, merge and VLSM split, with AWS, Azure and Google Cloud reserved addresses. 🆓
 - [cv.cm Subnet Calculator](https://cv.cm/en/cidr/) - IPv4 subnet calculator: network, broadcast, netmask, wildcard, host range and counts from CIDR or a netmask, plus IP range to CIDR blocks. 🆓
+- [WireGuard AllowedIPs Calculator](https://www.vpnsmith.com/en/tools/wireguard-allowedips-calculator) - Computes the WireGuard AllowedIPs line that routes everything except your LAN, private ranges or one IP, plus a ready peer block and route checks. 🆓
 
 ### Online Editor
 
@@ -129,6 +138,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Regexp
 
 - [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
+- [NitroSERP GSC RE2 Regex Generator](https://www.nitroserp.com/tools/gsc-regex-generator) - Visual builder for RE2-compliant regular expressions for Google Search Console query and URL filters, with live match testing and 4,096-character validation. 🆓
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
 - [Regex Tester](https://codigoaoponto.com/en/tools/regex-tester) - Test JavaScript regular expressions with live match highlighting and capture groups. 🆓
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
