@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**107 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**109 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -17,11 +17,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Converters](#converters) (6)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (1)
-  - [Document Tools](#document-tools) (2)
+  - [Document Tools](#document-tools) (3)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
   - [Formatters & Validators](#formatters--validators) (3)
-  - [Generators](#generators) (3)
+  - [Generators](#generators) (4)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (4)
   - [Json Viewer](#json-viewer) (7)
@@ -75,6 +75,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Document Tools
 
+- [FLXCode PDF Editor](https://flxcode.com/pdf/) - Edit a PDF in the browser: merge, split, reorder, rotate, sign, redact and compress pages, with nothing uploaded. 🆓
 - [Merge PPT Online](https://aippt.org/merge-ppt) - Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
 - [PPT Compressor](https://aippt.org/compress-ppt) - Reduce PPTX file size in your browser by recompressing slide images while keeping text, shapes and notes editable. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
 
@@ -96,6 +97,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [BizGoat Changelog Entry Writer](https://bizgoat.io/tools/changelog-writer) - Turn a few lines about a release into a Markdown changelog entry, a 280-character post and a thank-you note for users who asked. 🆓
 - [PagalHo QR Code Generator](https://www.pagalho.co.uk/qr-code-generator) - Create static QR codes for links, text or WiFi logins in your browser, with custom colours and PNG download, no sign-up. 🆓
+- [Strong Password Generator](https://z-ax.com/passwordgen/) - Generates random passwords (8-64 chars) with crypto.getRandomValues, optional look-alike exclusion and an entropy estimate in bits. Nothing is sent. 🆓
 - [WiFi QR Code Generator](https://z-ax.com/wifiqr/generator/) - Generates a Wi-Fi join QR code (WPA, WEP or open) in your browser; download PNG or print an A4/A5 poster. The password never leaves the page. 🆓
 
 ### Git Download
