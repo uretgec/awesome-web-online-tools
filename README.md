@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**118 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**119 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -37,7 +37,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (1)
-  - [Image Tools](#image-tools) (14)
+  - [Image Tools](#image-tools) (15)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -212,6 +212,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
+- [E-Labs Last Frame Extractor](https://www.elabsai.com/tools/last-frame-extractor/) - Save the last frame of a video as a full-size PNG in your browser, with no upload and no account. 🆓
 - [FLXCode Contact Sheet Maker](https://flxcode.com/contact-sheet/) - Put many photos on printable A4 or Letter pages as a PDF or PNG contact sheet, with nothing uploaded. 🆓
 - [Icon Kitchen](https://icon.kitchen/) - Creates Android adaptive, iOS and web app icons from clipart, text or an image, with background, shape and padding options, and exports all sizes as a zip. 🆓
 - [Image Resizer](https://tools.fileion.com/image/image-resizer) - Resize up to 50 images at once by pixels or percentage as JPG, PNG or WebP, in your browser with nothing uploaded. 🆓
