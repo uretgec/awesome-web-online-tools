@@ -1,0 +1,9 @@
+name: "systemd Service File Generator"
+url: https://coldwa.st/systemd-service-generator.html
+category: generators
+description: "Builds a systemd .service unit for Node.js, Python, Go or Java apps and flags relative paths, shell syntax and secrets in Environment= before you install it."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: ricco020
