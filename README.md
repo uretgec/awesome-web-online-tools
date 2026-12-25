@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**116 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**118 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,14 +16,14 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Color Tools](#color-tools) (1)
   - [Converters](#converters) (6)
   - [Crontab](#crontab) (3)
-  - [Diff Tools](#diff-tools) (2)
+  - [Diff Tools](#diff-tools) (3)
   - [Document Tools](#document-tools) (4)
   - [Education Tools](#education-tools) (1)
   - [Encoders & Decoders](#encoders--decoders) (1)
   - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (5)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (4)
+  - [JSON Formatter](#json-formatter) (5)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (5)
@@ -74,6 +74,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
 - [CSV Key Diff by Order Check](https://lz020316.github.io/order-check/csv-diff.html) - Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files. 🆓
+- [Prism translation JSON comparison](https://thamaraiselvans2005.github.io/prism/#catalog-demo) - Compare two translation JSON files locally to find missing keys, empty translations and changed placeholders. 🆓 [🔓](https://github.com/ThamaraiselvanS2005/prism)
 
 ### Document Tools
 
@@ -116,6 +117,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
 - [Calculation Hub JSON Formatter & Validator](https://calculation-hub.com/tools/json-formatter-validator) - Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account. 🆓
 - [DevToolsKit JSON Formatter](https://www.devtoolskit.tech/tools/dev/json-formatter) - Format, validate and minify JSON in the browser with error highlighting; nothing is uploaded and no account is needed. 🆓
+- [FormatSpot LLM JSON Repair & Schema Converter](https://formatspot.com/json-repair) - Free browser tool and REST API that repairs broken LLM JSON and converts JSON or CSV into YAML, SQL, TypeScript, Zod, and JSON Schema. 🆓
 - [MinifyAssets JSON Formatter](https://minifyassets.com/json-formatter) - Pretty-prints JSON with 2-space indentation in your browser. Parses first, so invalid JSON errors; large 64-bit integers lose precision. Nothing uploaded. 🆓
 
 ### Json Viewer
