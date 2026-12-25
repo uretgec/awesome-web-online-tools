@@ -1,0 +1,9 @@
+name: "FreeToolWise PDF Redact"
+url: https://www.freetoolwise.com/tools/pdf-redact
+category: document-tools
+description: "Redact PDF locally in your browser by rasterizing redacted areas into pixels so sensitive text cannot be recovered. No upload, no signup."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: TanbirAhamed
