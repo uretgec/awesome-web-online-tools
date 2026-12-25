@@ -1,0 +1,10 @@
+name: "Prism translation JSON comparison"
+url: https://thamaraiselvans2005.github.io/prism/#catalog-demo
+category: diff-optimizer
+description: "Compare two translation JSON files locally to find missing keys, empty translations and changed placeholders."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/ThamaraiselvanS2005/prism
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: ThamaraiselvanS2005
