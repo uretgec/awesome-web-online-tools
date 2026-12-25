@@ -1,0 +1,9 @@
+name: "FormatSpot LLM JSON Repair & Schema Converter"
+url: https://formatspot.com/json-repair
+category: json-formatter
+description: "Free browser tool and REST API that repairs broken LLM JSON and converts JSON or CSV into YAML, SQL, TypeScript, Zod, and JSON Schema."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: 5322071
