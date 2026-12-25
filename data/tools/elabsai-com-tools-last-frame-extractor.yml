@@ -1,0 +1,9 @@
+name: "E-Labs Last Frame Extractor"
+url: https://www.elabsai.com/tools/last-frame-extractor/
+category: image-optimizer
+description: "Save the last frame of a video as a full-size PNG in your browser, with no upload and no account."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: E-Labs-AI
