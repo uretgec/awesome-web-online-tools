@@ -1,0 +1,9 @@
+name: "PlotBed Studio"
+url: https://plot.deepfundai.com/
+category: 3d-printer-file-generator
+description: "Convert SVGs and Hershey fonts into zero-heat pen-plotter G-code with 2D safety zone checks and Z+15mm dry-run for 3D printers."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-25'
+submitted_by: lsustc
