@@ -1,0 +1,9 @@
+name: "4Dev MP4 to MP3"
+url: https://4dev.net/mp4-to-mp3
+category: converters
+description: "Extract MP3 audio from videos up to 2 GB in the browser, with trimming and bitrate choice. No upload, no sign-up."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: assafmatrix
