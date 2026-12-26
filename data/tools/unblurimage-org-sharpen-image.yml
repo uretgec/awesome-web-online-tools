@@ -1,0 +1,9 @@
+name: "UnblurImage.org Sharpener"
+url: https://unblurimage.org/sharpen-image
+category: image-optimizer
+description: "Sharpen edges at the original image size with unlimited local processing or optional cloud AI, then compare fine details at 200% before saving."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: dongan-beta
