@@ -1,0 +1,10 @@
+name: "Piskel"
+url: https://www.piskelapp.com/
+category: sprite-sheet-game-dev-tools
+description: "Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/piskelapp/piskel
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
