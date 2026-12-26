@@ -1,0 +1,10 @@
+name: "MDN HTTP Observatory"
+url: https://developer.mozilla.org/en-US/observatory
+category: website-security-check
+description: "Scan a site's HTTP headers and security configuration against best practices and get a graded report with actionable fixes."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/mozilla/http-observatory
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
