@@ -1,0 +1,10 @@
+name: "CyberChef"
+url: https://gchq.github.io/CyberChef/
+category: encoders-decoders
+description: "Chain encoding, hashing, encryption and parsing operations on text or files in your browser; recipes are shareable and nothing is uploaded."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/gchq/CyberChef
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
