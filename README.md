@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**123 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**129 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -13,12 +13,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
-  - [Color Tools](#color-tools) (1)
+  - [Color Tools](#color-tools) (2)
   - [Converters](#converters) (8)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (3)
   - [Document Tools](#document-tools) (4)
-  - [Education Tools](#education-tools) (1)
+  - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
   - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (5)
@@ -28,7 +28,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (6)
-  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (2)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Clipboard Sharing](#clipboard-sharing) (1)
@@ -36,13 +36,13 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
-  - [Font Generator](#font-generator) (1)
+  - [Font Generator](#font-generator) (2)
   - [Image Tools](#image-tools) (15)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
-  - [Virus Check](#virus-check) (1)
-  - [Website Security Check](#website-security-check) (1)
+  - [Virus Check](#virus-check) (2)
+  - [Website Security Check](#website-security-check) (2)
 
 ## Web Online Tools
 
@@ -54,6 +54,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Color Tools
 
 - [Color Contrast Checker (WCAG AA and AAA)](https://z-ax.com/hexcolor/color-contrast-checker/) - Check the contrast ratio between a text color and a background color against WCAG AA and AAA, with a live preview and pass or fail for normal and large text. 🆓
+- [OKLCH Color Picker & Converter](https://oklch.com/) - Pick and convert colours in OKLCH, paste HEX/RGB/HSL to convert, and check gamut limits for sRGB, P3 and Rec2020 in your browser. 🆓 [🔓](https://github.com/evilmartians/oklch-picker)
 
 ### Converters
 
@@ -88,6 +89,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Education Tools
 
 - [BTHome Lab](https://uretgec.github.io/bthome-lab/) - Educational BTHome v2 BLE advertisement generator & decoder — build, encrypt (AES-CCM) and inspect full BLE packets byte-by-byte in your browser. 🆓 [🔓](https://github.com/uretgec/bthome-lab)
+- [Python Tutor](https://pythontutor.com/) - Write Python, Java, C, C++ or JavaScript and step through execution to see variables, objects, pointers and stack frames change. 🆓
 
 ### Encoders & Decoders
 
@@ -160,6 +162,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Sprite Sheet & Game Dev Tools
 
 - [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
+- [Piskel](https://www.piskelapp.com/) - Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet. 🆓 [🔓](https://github.com/piskelapp/piskel)
 
 ## Web Online Services
 
@@ -210,6 +213,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Font Generator
 
 - [Fontello](https://fontello.com/) - Quickly pack vector icons into webfonts. 🆓
+- [google-webfonts-helper](https://gwfh.mranftl.com/fonts) - Download Google Fonts as woff2, woff, ttf, eot or svg with ready font-face CSS, so you can self-host them instead of loading from Google. 🆓 [🔓](https://github.com/majodev/google-webfonts-helper)
 
 ### Image Tools
 
@@ -256,10 +260,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Virus Check
 
 - [VirusTotal](https://www.virustotal.com/) - Analyze suspicious files and URLs for viruses, worms and trojans. 🆓 ⭐
+- [Jotti's malware scan](https://virusscan.jotti.org/) - Scan a suspicious file with several antivirus engines at once, up to 5 files per submission and 250 MB each, with no account. 🆓
 
 ### Website Security Check
 
 - [es-chromium web scan](https://eyalsec.com/tools/es-chromium) - Scans a page you own for DOM XSS, showing where URL, referrer or message data reaches HTML or script. Free: 3 scans/week, 10 every two weeks signed in. 🆓
+- [MDN HTTP Observatory](https://developer.mozilla.org/en-US/observatory) - Scan a site's HTTP headers and security configuration against best practices and get a graded report with actionable fixes. 🆓 [🔓](https://github.com/mozilla/http-observatory)
 
 ## Contributing
 
