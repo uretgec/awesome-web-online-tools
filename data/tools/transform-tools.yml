@@ -1,0 +1,10 @@
+name: "transform.tools"
+url: https://transform.tools/
+category: converters
+description: "Convert between JSON, TypeScript, GraphQL, Zod, CSS, JSX, HTML, YAML and more with live preview; nothing leaves the browser."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/ritz078/transform
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
