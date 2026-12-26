@@ -1,0 +1,9 @@
+name: "Python Tutor"
+url: https://pythontutor.com/
+category: education-tools
+description: "Write Python, Java, C, C++ or JavaScript and step through execution to see variables, objects, pointers and stack frames change."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
