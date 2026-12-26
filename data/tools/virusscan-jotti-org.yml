@@ -1,0 +1,9 @@
+name: "Jotti's malware scan"
+url: https://virusscan.jotti.org/
+category: virus-check
+description: "Scan a suspicious file with several antivirus engines at once, up to 5 files per submission and 250 MB each, with no account."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
