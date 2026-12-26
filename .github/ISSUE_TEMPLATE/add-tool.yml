@@ -116,6 +116,7 @@ body:
   id: relation
   attributes:
     label: Your relation to the tool
+    description: Makers and users are equally welcome. Please answer honestly.
     options:
     - I am the maker or owner of this tool
     - I host a copy or fork of someone else's tool
