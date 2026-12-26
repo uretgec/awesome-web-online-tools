@@ -1,0 +1,9 @@
+name: "E-Labs Video to Frames"
+url: https://www.elabsai.com/tools/video-to-frames/
+category: converters
+description: "Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: E-Labs-AI
