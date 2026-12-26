@@ -207,21 +207,119 @@ def cert_days_left(host, port=443):
     return int((ssl.cert_time_to_seconds(cert["notAfter"]) - time.time()) // 86400)
 
 
-def domain_age_days(host, session):
-    dom = registrable(host)
-    for attempt in (0, 1):                      # the public RDAP service is flaky: one retry
+_BOOTSTRAP = None
+_AGE_CACHE = {}
+DOMAIN_RE = re.compile(r"^[a-z0-9]([a-z0-9-]*[a-z0-9])?(\.[a-z0-9]([a-z0-9-]*[a-z0-9])?)+$")
+SERVER_RE = re.compile(r"^[a-z0-9][a-z0-9.-]{2,79}$")
+WHOIS_DATE_RE = re.compile(r"^\s*(?:creation date|created on|created|registered on|registration date|domain registration date|"
+                           r"domain name commencement date|registered)\s*[:.]*\s*(.+?)\s*$", re.I | re.M)
+WHOIS_FORMATS = ("%Y-%m-%d %H:%M:%S", "%Y-%m-%d", "%Y/%m/%d", "%d-%b-%Y", "%d-%B-%Y", "%d.%m.%Y", "%b %d %Y", "%d %b %Y", "%d %B %Y")
+
+
+def _age_from_events(doc):
+    for ev in doc.get("events", []):
+        if ev.get("eventAction") == "registration":
+            d = datetime.fromisoformat(ev["eventDate"].replace("Z", "+00:00"))
+            if d.tzinfo is None:
+                d = d.replace(tzinfo=timezone.utc)
+            return (datetime.now(timezone.utc) - d).days
+    return None
+
+
+def rdap_base_url(tld, session):
+    """The registry's own RDAP server, from IANA's bootstrap file (no third-party redirector in between)."""
+    global _BOOTSTRAP
+    if _BOOTSTRAP is None:
+        r = session.get("https://data.iana.org/rdap/dns.json", timeout=15, headers={"User-Agent": UA})
+        r.raise_for_status()
+        _BOOTSTRAP = r.json().get("services", [])
+    for tlds, urls in _BOOTSTRAP:
+        if tld in tlds and urls:
+            return ([u for u in urls if u.startswith("https://")] or urls)[0]
+    return None
+
+
+def age_via_registry_rdap(dom, session):
+    base = rdap_base_url(dom.rsplit(".", 1)[-1], session)
+    if not base:
+        return None
+    r = session.get(base.rstrip("/") + "/domain/" + dom, timeout=15, headers={"User-Agent": UA, "Accept": "application/rdap+json"})
+    r.raise_for_status()
+    return _age_from_events(r.json())
+
+
+def age_via_rdap_org(dom, session):
+    for attempt in (0, 1):                      # the public redirector is flaky: one retry
         try:
             r = session.get(f"https://rdap.org/domain/{dom}", timeout=15, headers={"User-Agent": UA})
             r.raise_for_status()
-            break
+            return _age_from_events(r.json())
         except Exception:
             if attempt:
                 raise
             time.sleep(2)
-    for ev in r.json().get("events", []):
-        if ev.get("eventAction") == "registration":
-            d = datetime.fromisoformat(ev["eventDate"].replace("Z", "+00:00"))
+
+
+def whois_query(server, query, port=43, timeout=10):
+    with socket.create_connection((server, port), timeout=timeout) as s:
+        s.sendall(query.encode("ascii") + b"\r\n")
+        chunks, size = [], 0
+        while size < 200_000:
+            c = s.recv(4096)
+            if not c:
+                break
+            chunks.append(c)
+            size += len(c)
+    return b"".join(chunks).decode("utf-8", "replace")
+
+
+def parse_whois_date(text):
+    text = text.strip().split(" (")[0]
+    try:
+        d = datetime.fromisoformat(text.replace("Z", "+00:00"))
+    except ValueError:
+        d = None
+        for fmt in WHOIS_FORMATS:
+            for candidate in (text, text[:len(text.split()[0])] if text.split() else text):
+                try:
+                    d = datetime.strptime(candidate, fmt)
+                    break
+                except ValueError:
+                    continue
+            if d:
+                break
+    if d is None:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=timezone.utc)
+
+
+def age_via_whois(dom, iana_server="whois.iana.org", port=43):
+    """Last resort for registries without RDAP: ask IANA which WHOIS server is responsible, then read the creation date."""
+    if not DOMAIN_RE.match(dom):
+        return None
+    m = re.search(r"^whois:\s*(\S+)", whois_query(iana_server, dom.rsplit(".", 1)[-1], port), re.M | re.I)
+    if not m or not SERVER_RE.match(m.group(1).lower()):
+        return None
+    for found in WHOIS_DATE_RE.findall(whois_query(m.group(1), dom, port)):
+        d = parse_whois_date(found)
+        if d:
             return (datetime.now(timezone.utc) - d).days
+    return None
+
+
+def domain_age_days(host, session):
+    """Age of the registration in days, or None when no source could tell (some registries publish no dates at all)."""
+    dom = registrable(host)
+    if dom in _AGE_CACHE:
+        return _AGE_CACHE[dom]
+    for step in (lambda: age_via_registry_rdap(dom, session), lambda: age_via_rdap_org(dom, session), lambda: age_via_whois(dom)):
+        try:
+            age = step()
+        except Exception:
+            age = None
+        if age is not None:
+            _AGE_CACHE[dom] = age
+            return age
     return None
 
 

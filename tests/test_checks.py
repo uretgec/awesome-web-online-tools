@@ -50,7 +50,12 @@ class Local(unittest.TestCase):
     def setUpClass(cls):
         cls.srv = serve(); cls.base = f"http://localhost:{cls.srv.server_port}"
         cls.s = requests.Session()
+        cls._real_age = C.domain_age_days
         C.domain_age_days = lambda host, session: 4000  # no network in tests
+
+    @classmethod
+    def tearDownClass(cls):
+        C.domain_age_days = cls._real_age
 
     def run_check(self, path):
         return C.check_basic(self.base + path, self.s)
@@ -126,7 +131,8 @@ class Upgrade(unittest.TestCase):
                         "-out", f"{d}/c.pem", "-days", "2", "-subj", "/CN=localhost"], check=True, capture_output=True)
         srv = serve((f"{d}/c.pem", f"{d}/k.pem"))
         s = requests.Session(); s.verify = False; s.trust_env = False  # self-signed test cert; ignore REQUESTS_CA_BUNDLE
-        C.domain_age_days = lambda host, session: 4000
+        real_age, C.domain_age_days = C.domain_age_days, (lambda host, session: 4000)
+        self.addCleanup(setattr, C, "domain_age_days", real_age)
         r = C.check_basic(f"http://localhost:{srv.server_port}/ok", s)
         self.assertEqual(r.suggested_url, f"https://localhost:{srv.server_port}/ok")
         self.assertTrue(find(r, "https", "warn"))

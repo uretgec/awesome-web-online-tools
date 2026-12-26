@@ -61,7 +61,8 @@ def form(category_names):
          "attributes": {"label": L["client_side"], "description": "Does your input stay in your browser?",
                         "options": CLIENT_OPTIONS}, "validations": {"required": False}},
         {"type": "dropdown", "id": "relation",
-         "attributes": {"label": L["relation"], "options": RELATION}, "validations": {"required": True}},
+         "attributes": {"label": L["relation"], "description": "Makers and users are equally welcome. Please answer honestly.",
+                        "options": RELATION}, "validations": {"required": True}},
         {"type": "checkboxes", "id": "checks",
          "attributes": {"label": L["checks"], "options": [{"label": c, "required": True} for c in CHECKS]}},
     ]
