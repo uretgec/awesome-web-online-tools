@@ -1,0 +1,10 @@
+name: "google-webfonts-helper"
+url: https://gwfh.mranftl.com/fonts
+category: font-generator
+description: "Download Google Fonts as woff2, woff, ttf, eot or svg with ready font-face CSS, so you can self-host them instead of loading from Google."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/majodev/google-webfonts-helper
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
