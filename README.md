@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**129 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**131 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -23,7 +23,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (5)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (5)
+  - [JSON Formatter](#json-formatter) (6)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
@@ -37,7 +37,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (2)
-  - [Image Tools](#image-tools) (15)
+  - [Image Tools](#image-tools) (16)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -120,6 +120,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### JSON Formatter
 
 - [500Toolbox JSON Formatter](https://www.500toolbox.com/tools/developer/json-formatter) - 500Toolbox JSON Formatter formats, validates and converts JSON in the browser for free. 🆓
+- [azweb.tools JSON Formatter](https://azweb.tools/json-formatter) - Format, validate, and pretty-print JSON locally in the browser without signup or server uploads. 🆓 [🔓](https://github.com/inventodia/azwebtools-transforms)
 - [Calculation Hub JSON Formatter & Validator](https://calculation-hub.com/tools/json-formatter-validator) - Format, minify, and validate JSON syntax in your browser without uploading your data or creating an account. 🆓
 - [DevToolsKit JSON Formatter](https://www.devtoolskit.tech/tools/dev/json-formatter) - Format, validate and minify JSON in the browser with error highlighting; nothing is uploaded and no account is needed. 🆓
 - [FormatSpot LLM JSON Repair & Schema Converter](https://formatspot.com/json-repair) - Free browser tool and REST API that repairs broken LLM JSON and converts JSON or CSV into YAML, SQL, TypeScript, Zod, and JSON Schema. 🆓
@@ -231,6 +232,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [Squoosh](https://squoosh.app/) - Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded. 🆓 [🔓](https://github.com/GoogleChromeLabs/squoosh)
 - [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
+- [UnblurImage.org Sharpener](https://unblurimage.org/sharpen-image) - Sharpen edges at the original image size with unlimited local processing or optional cloud AI, then compare fine details at 200% before saving. 🆓
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
 
 ### Json Generators
