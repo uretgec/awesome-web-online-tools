@@ -1,0 +1,10 @@
+name: "OKLCH Color Picker & Converter"
+url: https://oklch.com/
+category: color-tools
+description: "Pick and convert colours in OKLCH, paste HEX/RGB/HSL to convert, and check gamut limits for sRGB, P3 and Rec2020 in your browser."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/evilmartians/oklch-picker
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
