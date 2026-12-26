@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**120 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**123 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -14,19 +14,19 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [Color Tools](#color-tools) (1)
-  - [Converters](#converters) (7)
+  - [Converters](#converters) (8)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (3)
   - [Document Tools](#document-tools) (4)
   - [Education Tools](#education-tools) (1)
-  - [Encoders & Decoders](#encoders--decoders) (1)
+  - [Encoders & Decoders](#encoders--decoders) (2)
   - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (5)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (5)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
-  - [Online Editor](#online-editor) (5)
+  - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (6)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (1)
 - [Web Online Services](#web-online-services)
@@ -64,6 +64,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
 - [SharkFoto SVG Converter](https://sharkfoto.com/free-tools/image/svg-converter/) - Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required. 🆓
 - [SpideyData CSV to JSON Converter](https://kieapi.com/tools/csv-to-json) - Turn CSV or TSV into a JSON array of objects, keeping leading zeros, long IDs and empty fields as strings. 🆓
+- [transform.tools](https://transform.tools/) - Convert between JSON, TypeScript, GraphQL, Zod, CSS, JSX, HTML, YAML and more with live preview; nothing leaves the browser. 🆓 [🔓](https://github.com/ritz078/transform)
 
 ### Crontab
 
@@ -90,6 +91,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Encoders & Decoders
 
+- [CyberChef](https://gchq.github.io/CyberChef/) - Chain encoding, hashing, encryption and parsing operations on text or files in your browser; recipes are shareable and nothing is uploaded. 🆓 [🔓](https://github.com/gchq/CyberChef)
 - [FeuTex Base64 Decoder](https://feutex.com/tools/base64-decoder/) - Decode padded Base64 into UTF-8 text locally from pasted input or a text file. 🆓
 
 ### Formatters & Validators
@@ -141,6 +143,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [JSFiddle](https://jsfiddle.net/) - Test JavaScript, CSS and HTML online in a live code editor. 🆓 ⭐
 - [CodePen](https://codepen.io/pen/) - Front-end playground for HTML, CSS and JavaScript. 💰
+- [Excalidraw](https://excalidraw.com/) - Sketch hand-drawn style diagrams, flowcharts and wireframes in the browser with PNG and SVG export. 💰 [🔓](https://github.com/excalidraw/excalidraw)
 - [JS Bin](https://jsbin.com) - Live pastebin for HTML, CSS and JavaScript with several preprocessors. 🆓
 - [SQL Fiddle](https://sqlfiddle.com/) - Test and share database problems and their solutions online. 🆓
 - [TableConvert](https://tableconvert.com/) - Table editor that converts between CSV, HTML, Markdown, SQL, JSON and XML. 🆓
