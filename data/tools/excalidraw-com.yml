@@ -1,0 +1,10 @@
+name: "Excalidraw"
+url: https://excalidraw.com/
+category: online-editor
+description: "Sketch hand-drawn style diagrams, flowcharts and wireframes in the browser with PNG and SVG export."
+pricing: freemium        # free | freemium
+client_side: true
+repo: https://github.com/excalidraw/excalidraw
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: uretgec
