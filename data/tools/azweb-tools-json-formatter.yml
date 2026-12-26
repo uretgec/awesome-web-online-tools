@@ -1,0 +1,10 @@
+name: "azweb.tools JSON Formatter"
+url: https://azweb.tools/json-formatter
+category: json-formatter
+description: "Format, validate, and pretty-print JSON locally in the browser without signup or server uploads."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/inventodia/azwebtools-transforms
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: mony-fx
