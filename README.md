@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**136 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**139 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -14,9 +14,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (9)
+  - [Converters](#converters) (10)
   - [Crontab](#crontab) (3)
-  - [Diff Tools](#diff-tools) (3)
+  - [Diff Tools](#diff-tools) (4)
   - [Document Tools](#document-tools) (6)
   - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
@@ -42,7 +42,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
   - [Virus Check](#virus-check) (2)
-  - [Website Security Check](#website-security-check) (2)
+  - [Website Security Check](#website-security-check) (3)
 
 ## Web Online Tools
 
@@ -58,6 +58,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Converters
 
+- [4Dev MOV to MP4](https://4dev.net/mov-to-mp4) - Convert iPhone MOV videos up to 2 GB to MP4 in the browser, lossless or re-encoded to H.264, with trimming. No upload, no sign-up. 💰
 - [4Dev MP4 to MP3](https://4dev.net/mp4-to-mp3) - Extract MP3 audio from videos up to 2 GB in the browser, with trimming and bitrate choice. No upload, no sign-up. 💰
 - [cv.cm Chmod Calculator](https://cv.cm/en/chmod/) - Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command. 🆓
 - [E-Labs Video to Frames](https://www.elabsai.com/tools/video-to-frames/) - Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded. 🆓
@@ -77,6 +78,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Diff Tools
 
 - [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
+- [Compare Two Lists](https://comparetwolists.net/) - Compare unordered lists of IDs or spreadsheet columns in your browser to find matches, missing entries and duplicates without signing in. 🆓
 - [CSV Key Diff by Order Check](https://lz020316.github.io/order-check/csv-diff.html) - Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files. 🆓
 - [Prism translation JSON comparison](https://thamaraiselvans2005.github.io/prism/#catalog-demo) - Compare two translation JSON files locally to find missing keys, empty translations and changed placeholders. 🆓 [🔓](https://github.com/ThamaraiselvanS2005/prism)
 
@@ -273,6 +275,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [es-chromium web scan](https://eyalsec.com/tools/es-chromium) - Scans a page you own for DOM XSS, showing where URL, referrer or message data reaches HTML or script. Free: 3 scans/week, 10 every two weeks signed in. 🆓
 - [MDN HTTP Observatory](https://developer.mozilla.org/en-US/observatory) - Scan a site's HTTP headers and security configuration against best practices and get a graded report with actionable fixes. 🆓 [🔓](https://github.com/mozilla/http-observatory)
+- [PayPageGuard PCI 6.4.3 Script Checker](https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/pci-643-script-checker/) - Browser-local checker auditing checkout HTML scripts, Subresource Integrity (SRI) hashes, and CSP headers against PCI-DSS v4.0.1 Req 6.4.3. 🆓 [🔓](https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp)
 
 ## Contributing
 
