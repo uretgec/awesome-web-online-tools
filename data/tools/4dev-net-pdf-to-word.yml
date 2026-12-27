@@ -1,0 +1,9 @@
+name: "4Dev PDF to Word"
+url: https://4dev.net/pdf-to-word
+category: document-tools
+description: "Convert text-based PDFs to editable DOCX in the browser, with real tables and right-to-left Hebrew and Arabic text. No upload; 50 MB free."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-26'
+submitted_by: assafmatrix
