@@ -1,0 +1,9 @@
+name: "PDF tables to CSV and XLSX"
+url: https://www.mihaiserban.dev/tools/pdf-tables/
+category: document-tools
+description: "Turn the tables in a PDF into CSV or XLSX, with column lines you can correct before saving."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: mihaiserban
