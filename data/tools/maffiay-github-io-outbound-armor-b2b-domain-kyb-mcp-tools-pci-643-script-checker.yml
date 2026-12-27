@@ -1,0 +1,10 @@
+name: "PayPageGuard PCI 6.4.3 Script Checker"
+url: https://maffiay.github.io/outbound-armor-b2b-domain-kyb-mcp/tools/pci-643-script-checker/
+category: website-security-check
+description: "Browser-local checker auditing checkout HTML scripts, Subresource Integrity (SRI) hashes, and CSP headers against PCI-DSS v4.0.1 Req 6.4.3."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/Maffiay/outbound-armor-b2b-domain-kyb-mcp
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: Maffiay
