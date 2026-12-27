@@ -1,0 +1,9 @@
+name: "4Dev MOV to MP4"
+url: https://4dev.net/mov-to-mp4
+category: converters
+description: "Convert iPhone MOV videos up to 2 GB to MP4 in the browser, lossless or re-encoded to H.264, with trimming. No upload, no sign-up."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: assafmatrix
