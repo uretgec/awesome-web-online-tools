@@ -1,0 +1,9 @@
+name: "Compare Two Lists"
+url: https://comparetwolists.net/
+category: diff-optimizer
+description: "Compare unordered lists of IDs or spreadsheet columns in your browser to find matches, missing entries and duplicates without signing in."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: muujaa1000-jack
