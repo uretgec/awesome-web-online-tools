@@ -1,0 +1,9 @@
+name: "Design Pattern Generator"
+url: https://www.mihaiserban.dev/design-pattern-generator/
+category: generators
+description: "Design perforated metal panels with adjustable cutouts and fades, then export DXF, SVG or PDF for laser cutting."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: mihaiserban
