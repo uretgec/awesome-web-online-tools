@@ -1,0 +1,9 @@
+name: "Sprite sheet maker and cutter"
+url: https://www.mihaiserban.dev/tools/sprite-sheet/
+category: sprite-sheet-game-dev-tools
+description: "Pack pictures into one sprite sheet with CSS and JSON coordinates, or cut a sheet back into single PNG frames."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-27'
+submitted_by: mihaiserban
