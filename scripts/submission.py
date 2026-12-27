@@ -257,6 +257,47 @@ def comment(info, safety_md):
     return "\n".join(out) + "\n"
 
 
+def site_of(url):
+    """What counts as "one website": the registrable domain, or on shared platforms the tenant's own host."""
+    host = B.norm_url(url)[0]
+    return host if C.registrable(host) in C.SHARED_HOSTS else C.registrable(host)
+
+
+def over_limit(url, number, open_issues, tools):
+    """For a NEW submission: is this website already full (listed tools plus earlier open submissions)?
+    Only lower issue numbers count, so when many arrive at once the first ones stay."""
+    site = site_of(url)
+    listed = [t for t in tools if t["status"] == "active" and site_of(t["url"]) == site]
+    seen = {B.norm_url(t["url"])[1] for t in listed}
+    earlier = []
+    for it in sorted(open_issues, key=lambda x: x["number"]):
+        if it["number"] >= number:
+            continue
+        other = parse(it.get("body") or "")[0].get(F.L["url"], "").strip()
+        if not other.startswith("https://") or not urlparse(other).hostname or site_of(other) != site:
+            continue
+        key = B.norm_url(other)[1]
+        if key not in seen:
+            seen.add(key)
+            earlier.append(it["number"])
+    if len(listed) + len(earlier) < C.SETTINGS["max_per_host"]:
+        return None
+    return {"site": site, "listed": len(listed), "issues": earlier}
+
+
+def over_limit_comment(hit, author):
+    who = f" @{author}" if re.fullmatch(r"[A-Za-z0-9-]{1,39}", author or "") else ""
+    limit = C.SETTINGS["max_per_host"]
+    have = [f"{hit['listed']} already in the list"] if hit["listed"] else []
+    if hit["issues"]:
+        have.append("open submissions " + ", ".join(f"#{n}" for n in hit["issues"]))
+    how = ("If you prefer this tool over one of your open submissions, close that one first and then submit this tool again through the form."
+           if hit["issues"] else "The places for this website are taken by tools that are already listed.")
+    return "\n".join([MARKER, "## Submission check", "",
+                      f"Hi{who}, thank you! We accept at most **{limit}** tools from one website, so that no single site fills the list.", "",
+                      f"{code(hit['site'])} already has {' and '.join(have)}, so this one is closed automatically.", "", how, ""])
+
+
 def load_all():
     cats, tools, errors, _ = B.load()
     if errors:
@@ -269,6 +310,17 @@ def cmd_check(a):
     cats, tools = load_all()
     fields, checked = parse(Path(a.body_file).read_text(encoding="utf-8"))
     info = interpret(fields, checked, cats, tools, os.environ.get("ISSUE_AUTHOR", ""))
+    # Too many from one website: close it without spending the VirusTotal quota on it.
+    flag = getattr(a, "over_limit_flag", None)
+    url = fields.get(F.L["url"], "").strip()
+    if flag and info["url_ok"] and getattr(a, "open_issues", None):
+        opened = json.loads(Path(a.open_issues).read_text(encoding="utf-8"))
+        hit = over_limit(url, a.issue, opened, tools)
+        if hit:
+            Path(a.out).write_text(over_limit_comment(hit, os.environ.get("ISSUE_AUTHOR", "")), encoding="utf-8")
+            Path(flag).write_text("closed", encoding="utf-8")
+            print(f"over the limit for {hit['site']}")
+            return
     safety = ""
     if info["url_ok"] and not any("already in the list" in e for e in info["errors"]):
         url = fields.get(F.L["url"], "").strip()
@@ -315,6 +367,8 @@ def main():
     ap = argparse.ArgumentParser()
     sub = ap.add_subparsers(dest="cmd", required=True)
     c = sub.add_parser("check"); c.add_argument("--body-file", required=True); c.add_argument("--out", required=True)
+    c.add_argument("--issue", type=int); c.add_argument("--open-issues", help="JSON of open issues (number, body)")
+    c.add_argument("--over-limit-flag", help="file written when the website is full; only given for new submissions")
     b = sub.add_parser("build"); b.add_argument("--body-file", required=True); b.add_argument("--issue", required=True)
     b.add_argument("--pr-body", required=True); b.add_argument("--id-file", required=True)
     a = ap.parse_args()

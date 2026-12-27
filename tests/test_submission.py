@@ -5,6 +5,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import yaml
 import build as B
+import checklib as C
 import formspec as F
 import submission as S
 
@@ -75,6 +76,31 @@ class Submission(unittest.TestCase):
         self.assertEqual(run(relation=F.RELATION[0], client_side="No")["errors"], [])
         self.assertEqual(run(relation=F.RELATION[0], client_side="Yes")["errors"], [])
         self.assertEqual(run(relation=F.RELATION[-1], client_side="Not sure")["errors"], [])       # a user may not know
+
+    def test_website_limit_counts_listed_tools_and_earlier_open_submissions(self):
+        def issue(n, url):
+            return {"number": n, "body": body(url=url)}
+        burst = [issue(n, f"https://many.example.org/tool-{n}") for n in range(10, 20)]      # ten at once
+        kept = [n for n in range(10, 20) if not S.over_limit(f"https://many.example.org/tool-{n}", n, burst, TOOLS)]
+        self.assertEqual(kept, [10, 11, 12])
+        hit = S.over_limit("https://many.example.org/tool-13", 13, burst, TOOLS)
+        self.assertEqual(hit["issues"], [10, 11, 12])
+        text = S.over_limit_comment(hit, "octocat")
+        self.assertIn("at most **3**", text); self.assertIn("#10, #11, #12", text); self.assertIn("submit this tool again", text)
+        self.assertIsNone(S.over_limit("https://other.example.net/a", 30, burst, TOOLS))       # another website
+        self.assertIsNone(S.over_limit("https://me.github.io/a", 30, [issue(1, "https://you.github.io/b")] * 5, TOOLS))   # other tenant
+
+    def test_website_limit_follows_the_setting(self):
+        old = dict(C.SETTINGS)
+        try:
+            C.SETTINGS["max_per_host"] = 1
+            hit = S.over_limit("https://tinypng.com/other", 5, [], TOOLS)                      # one tool already listed
+            self.assertEqual((hit["listed"], hit["issues"]), (1, []))
+            self.assertIn("at most **1**", S.over_limit_comment(hit, "x"))
+            C.SETTINGS["max_per_host"] = 2
+            self.assertIsNone(S.over_limit("https://tinypng.com/other", 5, [], TOOLS))
+        finally:
+            C.SETTINGS.clear(); C.SETTINGS.update(old)
 
     def test_a_category_named_after_the_tool_is_refused(self):
         i = run(name="Base64 Image Converter", category=F.OTHER, new_category="Base64 Image Converter")

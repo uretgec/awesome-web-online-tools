@@ -2,6 +2,7 @@
 build.py renders .github/ISSUE_TEMPLATE/add-tool.yml from this (categories included),
 submission.py parses the issue body that GitHub produces from it."""
 import yaml
+import settings
 
 L = {
     "name": "Tool name",
@@ -43,7 +44,8 @@ def _input(id_, key, desc, placeholder, required=True):
 
 def form(category_names):
     body = [
-        {"type": "markdown", "attributes": {"value": INTRO}},
+        {"type": "markdown", "attributes": {"value": INTRO + f" One website can have at most {settings.load()['max_per_host']} tools in the list: "
+                                                             "please submit only your best ones, further ones are closed automatically."}},
         _input("name", "name", "The name of the one specific tool you use, not of a collection of tools.", "TinyPNG"),
         _input("url", "url", "Link directly to the tool's own page (not a homepage with many tools, a post on another platform, or a short link). Must start with https://", "https://example.com/tool"),
         {"type": "dropdown", "id": "category",
