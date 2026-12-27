@@ -96,6 +96,34 @@ class Local(unittest.TestCase):
         self.assertTrue(find(self.run_check("/empty"), "content", "warn"))
 
 
+class NotVerifiedByUs(unittest.TestCase):
+    """A site that blocks our network must never come out as PASS just because VirusTotal could open it."""
+    @classmethod
+    def setUpClass(cls):
+        cls.srv = serve(); cls.base = f"http://localhost:{cls.srv.server_port}"
+
+    def setUp(self):
+        real_age, real_sleep = C.domain_age_days, C.time.sleep
+        self.addCleanup(setattr, C, "domain_age_days", real_age)
+        self.addCleanup(setattr, C.time, "sleep", real_sleep)
+        C.domain_age_days, C.time.sleep = (lambda host, session: 10), (lambda seconds: None)
+
+    def vt_opens_it(self, r):
+        C.apply_vt(r, {"stats": {"harmless": 60}, "results": {}, "code": 200, "title": "ok"}, r.url)
+
+    def test_failed_request_still_checks_the_age_and_stays_review(self):
+        r = C.check_basic("http://localhost:1/", requests.Session())        # nothing listens there
+        self.vt_opens_it(r)
+        self.assertEqual(r.verdict, "warn"); self.assertTrue(find(r, "unverified", "warn"))
+        self.assertIn("eligible from", find(r, "domain", "warn")[0].message)
+        self.assertFalse(r.availability_fail)                               # still not counted as dead
+
+    def test_error_page_means_content_was_not_inspected(self):
+        r = C.check_basic(self.base + "/nope", requests.Session())
+        self.vt_opens_it(r)
+        self.assertTrue(find(r, "unverified", "warn")); self.assertNotEqual(r.verdict, "pass")
+
+
 class Safety(unittest.TestCase):
     def setUp(self): C.ALLOW_PRIVATE = False
     def tearDown(self): C.ALLOW_PRIVATE = True

@@ -19,7 +19,7 @@ REPORT_URL = ISSUE_URL.replace("add-tool.yml", "report-broken.yml")
 GROUPS = [("tools", "Web Online Tools"), ("services", "Web Online Services")]
 PRICING = {"free": "🆓", "freemium": "💰"}
 STATUSES = {"active", "archived"}
-ACCEPTABLE = {"content", "redirects", "changed", "cloaking", "categories", "virustotal", "https", "domain", "reachable"}
+ACCEPTABLE = {"content", "redirects", "changed", "cloaking", "categories", "virustotal", "https", "domain", "reachable", "unverified"}
 REQUIRED = ["name", "url", "category", "description", "pricing", "status", "added_at", "submitted_by"]
 SLUG_RE = re.compile(r"^[a-z0-9]+(?:-[a-z0-9]+)*$")
 

@@ -347,6 +347,32 @@ def check_body(res, text, final_host):
         res.add("content", "warn", f"loads scripts from {len(third)} third-party hosts", "policy")
 
 
+def check_domain(res, original_host, final_host, session):
+    # domain age: this row is always present, so the reader never has to wonder why it is missing
+    reg = registrable(final_host)
+    limit = SETTINGS["young_domain_days"]
+    if reg in SHARED_HOSTS:
+        res.add("domain", "info", f"hosted on a shared platform ({reg}); the platform's age says nothing about this tool, so a maintainer reviews it by hand")
+    else:
+        try:
+            age = domain_age_days(final_host, session)
+        except Exception:
+            age = "unavailable"
+        if age is None or age == "unavailable":
+            res.add("domain", "warn", "domain age could not be determined (the registry did not answer); a maintainer will check it by hand")
+        elif age < limit:
+            eligible = (datetime.now(timezone.utc) + timedelta(days=limit - age)).date().isoformat()
+            moved = registrable(original_host or "") != reg      # the address we were given ends up on a different domain
+            if moved:
+                # The shared-hosting trick: get reviewed on a platform address, then move to a brand new domain.
+                res.add("domain", "fail", f"the tool moved to another domain ({reg}) that is only {age} days old. "
+                        f"The list prefers domains older than {limit} days (eligible from {eligible}); it needs a new review", "security")
+            else:
+                res.add("domain", "warn", f"domain registered only {age} days ago. The list prefers domains older than {limit} days: eligible from {eligible}", "security")
+        else:
+            res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
+
+
 def check_basic(url, session=None):
     """Everything that needs no API key."""
     session = session or requests.Session()
@@ -370,6 +396,9 @@ def check_basic(url, session=None):
     if out is None:
         out = fetch(session, target, res)
         if out is None:
+            res.add("unverified", "warn", "our own request failed, so HTTPS, the certificate and the page content could not be checked; "
+                    "a maintainer must verify them by hand")
+            check_domain(res, p.hostname, p.hostname, session)
             return res
     r, body, hops = out
     final = hops[-1]
@@ -391,6 +420,9 @@ def check_basic(url, session=None):
         res.add("reachable", "warn", f"HTTP {code}: blocks automated checks, verify manually", "availability")
     else:
         res.add("reachable", "fail", f"HTTP {code}", "availability")
+
+    if not 200 <= code < 300:
+        res.add("unverified", "warn", f"the page content could not be inspected (HTTP {code}); a maintainer must look at it by hand")
 
     # https
     if fp.scheme == "https":
@@ -429,29 +461,7 @@ def check_basic(url, session=None):
                 res.add("content", "warn", "page title suggests the site is offline, parked or a default page", "availability")
         check_body(res, text, fp.hostname)
 
-    # domain age: this row is always present, so the reader never has to wonder why it is missing
-    reg = registrable(fp.hostname)
-    limit = SETTINGS["young_domain_days"]
-    if reg in SHARED_HOSTS:
-        res.add("domain", "info", f"hosted on a shared platform ({reg}); the platform's age says nothing about this tool, so a maintainer reviews it by hand")
-    else:
-        try:
-            age = domain_age_days(fp.hostname, session)
-        except Exception:
-            age = "unavailable"
-        if age is None or age == "unavailable":
-            res.add("domain", "warn", "domain age could not be determined (the registry did not answer); a maintainer will check it by hand")
-        elif age < limit:
-            eligible = (datetime.now(timezone.utc) + timedelta(days=limit - age)).date().isoformat()
-            moved = registrable(p.hostname or "") != reg      # the address we were given ends up on a different domain
-            if moved:
-                # The shared-hosting trick: get reviewed on a platform address, then move to a brand new domain.
-                res.add("domain", "fail", f"the tool moved to another domain ({reg}) that is only {age} days old. "
-                        f"The list prefers domains older than {limit} days (eligible from {eligible}); it needs a new review", "security")
-            else:
-                res.add("domain", "warn", f"domain registered only {age} days ago. The list prefers domains older than {limit} days: eligible from {eligible}", "security")
-        else:
-            res.add("domain", "pass", f"domain is {age // 365}y {age % 365 // 30}m old" if age >= 365 else f"domain is {age} days old")
+    check_domain(res, p.hostname, fp.hostname, session)
     return res
 
 
