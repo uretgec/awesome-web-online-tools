@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**131 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**136 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -14,21 +14,21 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (8)
+  - [Converters](#converters) (9)
   - [Crontab](#crontab) (3)
   - [Diff Tools](#diff-tools) (3)
-  - [Document Tools](#document-tools) (4)
+  - [Document Tools](#document-tools) (6)
   - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
   - [Formatters & Validators](#formatters--validators) (4)
-  - [Generators](#generators) (5)
+  - [Generators](#generators) (6)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (6)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (6)
-  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (2)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (3)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Clipboard Sharing](#clipboard-sharing) (1)
@@ -58,6 +58,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Converters
 
+- [4Dev MP4 to MP3](https://4dev.net/mp4-to-mp3) - Extract MP3 audio from videos up to 2 GB in the browser, with trimming and bitrate choice. No upload, no sign-up. 💰
 - [cv.cm Chmod Calculator](https://cv.cm/en/chmod/) - Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command. 🆓
 - [E-Labs Video to Frames](https://www.elabsai.com/tools/video-to-frames/) - Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded. 🆓
 - [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
@@ -81,9 +82,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Document Tools
 
+- [4Dev PDF to Word](https://4dev.net/pdf-to-word) - Convert text-based PDFs to editable DOCX in the browser, with real tables and right-to-left Hebrew and Arabic text. No upload; 50 MB free. 💰
 - [FLXCode PDF Editor](https://flxcode.com/pdf/) - Edit a PDF in the browser: merge, split, reorder, rotate, sign, redact and compress pages, with nothing uploaded. 🆓
 - [FreeToolWise PDF Redact](https://www.freetoolwise.com/tools/pdf-redact) - Redact PDF locally in your browser by rasterizing redacted areas into pixels so sensitive text cannot be recovered. No upload, no signup. 🆓
 - [Merge PPT Online](https://aippt.org/merge-ppt) - Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
+- [PDF tables to CSV and XLSX](https://www.mihaiserban.dev/tools/pdf-tables/) - Turn the tables in a PDF into CSV or XLSX, with column lines you can correct before saving. 🆓
 - [PPT Compressor](https://aippt.org/compress-ppt) - Reduce PPTX file size in your browser by recompressing slide images while keeping text, shapes and notes editable. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
 
 ### Education Tools
@@ -106,6 +109,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Generators
 
 - [BizGoat Changelog Entry Writer](https://bizgoat.io/tools/changelog-writer) - Turn a few lines about a release into a Markdown changelog entry, a 280-character post and a thank-you note for users who asked. 🆓
+- [Design Pattern Generator](https://www.mihaiserban.dev/design-pattern-generator/) - Design perforated metal panels with adjustable cutouts and fades, then export DXF, SVG or PDF for laser cutting. 🆓
 - [PagalHo QR Code Generator](https://www.pagalho.co.uk/qr-code-generator) - Create static QR codes for links, text or WiFi logins in your browser, with custom colours and PNG download, no sign-up. 🆓
 - [Strong Password Generator](https://z-ax.com/passwordgen/) - Generates random passwords (8-64 chars) with crypto.getRandomValues, optional look-alike exclusion and an entropy estimate in bits. Nothing is sent. 🆓
 - [systemd Service File Generator](https://coldwa.st/systemd-service-generator.html) - Builds a systemd .service unit for Node.js, Python, Go or Java apps and flags relative paths, shell syntax and secrets in Environment= before you install it. 🆓
@@ -164,6 +168,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
 - [Piskel](https://www.piskelapp.com/) - Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet. 🆓 [🔓](https://github.com/piskelapp/piskel)
+- [Sprite sheet maker and cutter](https://www.mihaiserban.dev/tools/sprite-sheet/) - Pack pictures into one sprite sheet with CSS and JSON coordinates, or cut a sheet back into single PNG frames. 🆓
 
 ## Web Online Services
 
