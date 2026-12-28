@@ -1,9 +1,10 @@
 name: "RegExr"
 url: https://regexr.com/
 category: regexp
-description: "Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE)."
+description: "RegExr is a HTML/JS based tool for creating, testing, and learning about Regular Expressions."
 pricing: free        # free | freemium
 featured: true
+repo: https://github.com/gskinner/regexr/
 status: active      # active | archived
 added_at: '2018-03-01'
 submitted_by: legacy
