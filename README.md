@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**143 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**144 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -23,7 +23,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Formatters & Validators](#formatters--validators) (4)
   - [Generators](#generators) (6)
   - [Git Download](#git-download) (3)
-  - [JSON Formatter](#json-formatter) (6)
+  - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
@@ -133,6 +133,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [DevToolsKit JSON Formatter](https://www.devtoolskit.tech/tools/dev/json-formatter) - Format, validate and minify JSON in the browser with error highlighting; nothing is uploaded and no account is needed. 🆓
 - [FormatSpot LLM JSON Repair & Schema Converter](https://formatspot.com/json-repair) - Free browser tool and REST API that repairs broken LLM JSON and converts JSON or CSV into YAML, SQL, TypeScript, Zod, and JSON Schema. 🆓
 - [MinifyAssets JSON Formatter](https://minifyassets.com/json-formatter) - Pretty-prints JSON with 2-space indentation in your browser. Parses first, so invalid JSON errors; large 64-bit integers lose precision. Nothing uploaded. 🆓
+- [WebToolkit Pro JSON Formatter & Validator](https://wtkpro.site/tools/json-formatter/) - Formats, minifies and validates JSON locally in Monaco, repairs trailing commas and single quotes, and reports the error line and column. Handles ~10 MB. 🆓
 
 ### Json Viewer
 
