@@ -1,0 +1,9 @@
+name: "WebToolkit Pro JSON Formatter & Validator"
+url: https://wtkpro.site/tools/json-formatter/
+category: json-formatter
+description: "Formats, minifies and validates JSON locally in Monaco, repairs trailing commas and single quotes, and reports the error line and column. Handles ~10 MB."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-28'
+submitted_by: abusufyan-netizen
