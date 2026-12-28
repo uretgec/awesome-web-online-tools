@@ -1,0 +1,10 @@
+name: "Clipboard Share"
+url: https://www.clipboardapp.org/en/
+category: clipboard-sharing
+description: "Send text, screenshots or files between your devices. Others on the same network can see shared items by default, use a room for private data."
+pricing: free        # free | freemium
+client_side: false
+repo: https://github.com/Kangchanghwan/only_ai_project
+status: active      # active | archived
+added_at: '2026-12-28'
+submitted_by: Kangchanghwan
