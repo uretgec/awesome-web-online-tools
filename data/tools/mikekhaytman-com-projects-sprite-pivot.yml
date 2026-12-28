@@ -1,0 +1,9 @@
+name: "Sprite Rest Pivot Preview"
+url: https://mikekhaytman.com/projects/sprite-pivot/
+category: sprite-sheet-game-dev-tools
+description: "Preview a PNG sprite sheet original vs bottom-aligned to spot animation jitter, with per-frame pivot shifts and stepping. Export needs the paid editor."
+pricing: freemium        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-28'
+submitted_by: mkhaytman87
