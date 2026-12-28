@@ -1,0 +1,9 @@
+name: "AnonArk Promptfoo Deadline Checker"
+url: https://anonark.com/article-media/promptfoo-deadline
+category: diff-optimizer
+description: "Compare prompt or provider columns in a Promptfoo JSON export to see which test cases gained or lost a passing result under the same time limit."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-28'
+submitted_by: mkhaytman87
