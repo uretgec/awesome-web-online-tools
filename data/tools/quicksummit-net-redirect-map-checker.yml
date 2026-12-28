@@ -1,0 +1,9 @@
+name: "QuickSummit Redirect Map Checker"
+url: https://quicksummit.net/redirect-map-checker/
+category: diff-optimizer
+description: "Compare a current redirect CSV with a proposed import to find added, changed and retained paths and detect loops across both files."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-28'
+submitted_by: mkhaytman87
