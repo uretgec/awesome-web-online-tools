@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**142 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**143 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -31,7 +31,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (4)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
-  - [Clipboard Sharing](#clipboard-sharing) (1)
+  - [Clipboard Sharing](#clipboard-sharing) (2)
   - [Cron Jobs](#cron-jobs) (2)
   - [Dns Check](#dns-check) (7)
   - [Fake Data Generators](#fake-data-generators) (7)
@@ -185,6 +185,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Clipboard Sharing
 
+- [Clipboard Share](https://www.clipboardapp.org/en/) - Send text, screenshots or files between your devices. Others on the same network can see shared items by default, use a room for private data. 🆓 [🔓](https://github.com/Kangchanghwan/only_ai_project)
 - [PasteHub](https://www.defu5.top/) - Share text and images between devices via QR code, link, or 6-character code; no signup, expires after 10 minutes. 🆓 [🔓](https://github.com/Terrylol/pastehub)
 
 ### Cron Jobs
