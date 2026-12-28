@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**139 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**142 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,7 +16,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Color Tools](#color-tools) (2)
   - [Converters](#converters) (10)
   - [Crontab](#crontab) (3)
-  - [Diff Tools](#diff-tools) (4)
+  - [Diff Tools](#diff-tools) (6)
   - [Document Tools](#document-tools) (6)
   - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
@@ -28,7 +28,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (6)
-  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (3)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (4)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Clipboard Sharing](#clipboard-sharing) (1)
@@ -77,10 +77,12 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Diff Tools
 
+- [AnonArk Promptfoo Deadline Checker](https://anonark.com/article-media/promptfoo-deadline) - Compare prompt or provider columns in a Promptfoo JSON export to see which test cases gained or lost a passing result under the same time limit. 🆓
 - [CECO PDF Compare](https://cecopdf.com/compare-pdf) - Compare two versions of a PDF and see every changed place on each page, numbered, with the words, form fields and pages that changed. 💰
 - [Compare Two Lists](https://comparetwolists.net/) - Compare unordered lists of IDs or spreadsheet columns in your browser to find matches, missing entries and duplicates without signing in. 🆓
 - [CSV Key Diff by Order Check](https://lz020316.github.io/order-check/csv-diff.html) - Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files. 🆓
 - [Prism translation JSON comparison](https://thamaraiselvans2005.github.io/prism/#catalog-demo) - Compare two translation JSON files locally to find missing keys, empty translations and changed placeholders. 🆓 [🔓](https://github.com/ThamaraiselvanS2005/prism)
+- [QuickSummit Redirect Map Checker](https://quicksummit.net/redirect-map-checker/) - Compare a current redirect CSV with a proposed import to find added, changed and retained paths and detect loops across both files. 🆓
 
 ### Document Tools
 
@@ -170,6 +172,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
 - [Piskel](https://www.piskelapp.com/) - Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet. 🆓 [🔓](https://github.com/piskelapp/piskel)
+- [Sprite Rest Pivot Preview](https://mikekhaytman.com/projects/sprite-pivot/) - Preview a PNG sprite sheet original vs bottom-aligned to spot animation jitter, with per-frame pivot shifts and stepping. Export needs the paid editor. 💰
 - [Sprite sheet maker and cutter](https://www.mihaiserban.dev/tools/sprite-sheet/) - Pack pictures into one sprite sheet with CSS and JSON coordinates, or cut a sheet back into single PNG frames. 🆓
 
 ## Web Online Services
