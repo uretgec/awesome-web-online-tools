@@ -161,7 +161,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Regexp
 
-- [RegExr](https://regexr.com/) - Regex tester with syntax highlighting, cheat sheet and community patterns (JS and PCRE). 🆓 ⭐
+- [RegExr](https://regexr.com/) - RegExr is a HTML/JS based tool for creating, testing, and learning about Regular Expressions. 🆓 ⭐ [🔓](https://github.com/gskinner/regexr/)
 - [FLXCode Regex Tester](https://flxcode.com/regex-tester/) - Test JavaScript regular expressions with live matches, groups, flags and a replace preview, all in the browser. 🆓
 - [NitroSERP GSC RE2 Regex Generator](https://www.nitroserp.com/tools/gsc-regex-generator) - Visual builder for RE2-compliant regular expressions for Google Search Console query and URL filters, with live match testing and 4,096-character validation. 🆓
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
