@@ -1,0 +1,9 @@
+name: "MinifyAssets CSS Minifier"
+url: https://minifyassets.com/css-minifier
+category: css-html-tools
+description: "Removes whitespace and comments and shortens colors and zeros in your browser, without uploading your CSS or reordering its rules."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: vimalroy
