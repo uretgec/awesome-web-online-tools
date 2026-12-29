@@ -59,6 +59,11 @@ class Workflows(unittest.TestCase):
         branch = re.search(r"/(\^add-tool\\/\(\\d\+\)[^/]+)/", m)
         self.assertTrue(branch)
 
+    def test_weekly_check_reminds_about_waiting_submissions(self):
+        t = text("health-check.yml")
+        self.assertIn('--label "waiting: domain age"', t); self.assertIn("--waiting waiting.json", t); self.assertIn("ready_new", t)
+        self.assertIn("'waiting: domain age'", text("check-submission.yml"))     # the label both sides rely on
+
     def test_readme_is_regenerated_on_its_own_branch_after_merge(self):
         t = text("readme-sync.yml")
         self.assertIn("bot/readme-sync", t); self.assertIn("signed_commit.py", t)

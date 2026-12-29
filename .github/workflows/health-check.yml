@@ -3,6 +3,7 @@ name: Tool health check
 # Every Monday (and on demand) all tools are re-checked. Results are kept on the "health-data" branch so the next run
 # knows what changed. Problems go into ONE GitHub issue labelled "health": it is updated in place, you are
 # only notified when something new shows up, and it closes itself when everything is fine again.
+# The same issue also lists submissions labelled "waiting: domain age" whose date has come (a reminder to /recheck them).
 # Nothing is ever removed or merged automatically.
 on:
   schedule:
@@ -39,13 +40,22 @@ jobs:
             git show FETCH_HEAD:health.json > health.json || rm -f health.json
           fi
 
+      - name: List submissions waiting for their domain age
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          # Only a reminder: if this fails, the health check itself still runs.
+          gh issue list --repo "$REPO" --state open --label "waiting: domain age" --limit 500 --json number,title,comments > waiting.json \
+            || { echo "::warning::could not list the waiting submissions"; rm -f waiting.json; }
+
       - name: Check all tools
         env:
           # Optional. If the secrets are not set, these checks are skipped.
           GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
           VT_LIMIT: ${{ inputs.vt_limit || '60' }}
-        run: python scripts/check_all.py --health health.json --report report.md --summary summary.md --status status.json --vt-limit "$VT_LIMIT"
+        run: python scripts/check_all.py --health health.json --report report.md --summary summary.md --status status.json --waiting waiting.json --vt-limit "$VT_LIMIT"
 
       - name: Job summary
         if: always()
@@ -89,10 +99,10 @@ jobs:
               const body = fs.readFileSync('report.md', 'utf8') + `\n_Checked ${new Date().toISOString().slice(0, 10)}. Full table: ${runUrl}_\n`;
               if (existing) {
                 await github.rest.issues.update({ owner, repo, issue_number: existing.number, body });
-                if (status.new.length) {
-                  const ids = status.new.map(i => '`' + i + '`').join(', ');
-                  await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: `New findings this week: ${ids}` });
-                }
+                const news = [];
+                if (status.new.length) news.push('New findings this week: ' + status.new.map(i => '`' + i + '`').join(', '));
+                if (status.ready_new.length) news.push('Submissions ready for another look: ' + status.ready_new.map(n => '#' + n).join(', '));
+                if (news.length) await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: news.join('\n\n') });
               } else {
                 await github.rest.issues.create({ owner, repo, title: 'Weekly tool health report', body, labels: [label] });
               }

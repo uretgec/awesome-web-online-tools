@@ -1,4 +1,5 @@
 import copy, json, re, sys, unittest
+import xml.etree.ElementTree as ET
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
@@ -56,6 +57,33 @@ class Interface(unittest.TestCase):
         page, _ = self.render()
         self.assertNotIn("prefers-color-scheme", page); self.assertIn("color-scheme:only light", page)
         self.assertIsNone(re.search(r"<(?:script|img|iframe)[^>]+src=|<link[^>]+stylesheet|@import|url\(", page))
+
+
+class Recent(unittest.TestCase):
+    def tools(self, n):
+        return [dict(TOOLS[0], id=f"t{i:02}", name=f"Tool <{i}> & co", url=f"https://t{i}.example.com/?a=1&b=2",
+                     category="regexp", added_at=f"2026-01-{i:02}") for i in range(1, n + 1)]
+
+    def test_newest_first_limited_and_without_archived_tools(self):
+        tools = self.tools(28); tools[27]["status"] = "archived"
+        self.assertEqual([t["id"] for t in B.recent(tools, 3)], ["t27", "t26", "t25"])
+        payload = B.render_site(CATS, tools)[1]
+        self.assertEqual(payload["recent"][0], "t27"); self.assertLessEqual(len(payload["recent"]), B.RECENT)
+        self.assertEqual({t["id"]: t["added"] for t in payload["tools"]}["t27"], "2026-01-27")
+
+    def test_feed_is_valid_escaped_rss(self):
+        root = ET.fromstring(B.render_feed(CATS, self.tools(2)).encode("utf-8"))
+        items = root.findall("channel/item")
+        self.assertEqual((root.tag, root.get("version"), len(items)), ("rss", "2.0", 2))
+        self.assertEqual(items[0].findtext("title"), "Tool <2> & co")
+        self.assertEqual(items[0].findtext("link"), "https://t2.example.com/?a=1&b=2")
+        self.assertEqual(items[0].findtext("category"), "Regexp")
+        self.assertEqual(items[0].findtext("pubDate"), "Fri, 02 Jan 2026 00:00:00 GMT")
+        self.assertEqual((items[0].findtext("guid"), items[0].find("guid").get("isPermaLink")), ("awesome-web-online-tools:t02", "false"))
+
+    def test_page_and_readme_point_to_the_feed(self):
+        self.assertIn('type="application/rss+xml"', B.render_site(CATS, self.tools(1))[0])
+        self.assertIn("feed.xml", B.render_readme(CATS, self.tools(1)))
 
 
 class Disclaimer(unittest.TestCase):

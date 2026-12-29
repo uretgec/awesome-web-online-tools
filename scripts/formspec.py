@@ -46,7 +46,9 @@ def intro():
 - **Originals only:** copies and forks of someone else's tool are not listed.
 - **Shared hosting:** a site on github.io, vercel.app, pages.dev or similar must link its source code repository.
 - **At most {cfg['max_per_host']} tools from one website.** Please submit only your best ones, further ones are closed automatically.
-- **New domains:** we prefer domains older than {cfg['young_domain_days']} days. A younger one may have to wait."""
+- **New domains:** we prefer domains older than {cfg['young_domain_days']} days. A younger one may have to wait.
+
+By submitting you agree that your entry (name, link and description) is published in the public domain under CC0 1.0, like the rest of the list."""
 
 
 def _input(id_, key, desc, placeholder, required=True):

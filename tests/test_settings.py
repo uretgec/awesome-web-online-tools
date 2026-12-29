@@ -3,6 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import _defaults  # noqa: F401  (pins the default settings; must come before checklib)
 import yaml
 import build as B
 import checklib as C

@@ -20,6 +20,8 @@ Need a new category? Choose **Other** in the form and suggest a name; the mainta
 
 Please use the form rather than a pull request: `README.md` is generated from `data/`, so pull requests that edit it cannot be merged.
 
+By submitting a tool you agree that your entry (name, link and description) is published under [CC0 1.0](data/LICENSE), like the rest of the list. Code is under the [MIT License](LICENSE).
+
 ## Broken or unsafe tools
 Use the **Report a broken or unsafe tool** issue form. The list is also re-checked automatically every week.
 
@@ -32,7 +34,7 @@ Use the **Report a broken or unsafe tool** issue form. The list is also re-check
 - To decline a submission add one of the labels `declined`, `declined: collection`, `declined: unsafe`, `declined: policy`, `declined: duplicate` or `declined: off-topic` to its issue: the submitter gets a friendly explanation and the issue is closed as not planned. To approve, add `approved`. The labels are created automatically.
 - The numbers used by the checks (young domain age, how many weeks until "probably dead", suite blocking, entries per website...) are in `data/settings.yml`.
 - Tool pull requests only contain `data/tools/<id>.yml`. After merging, a **Sync README** pull request regenerates `README.md` (and the form) from master. It never conflicts; merge it when convenient. If a submission issue was not checked (no `submission` label), run **Check submission** manually with the issue number.
-- Every Monday the whole list is re-checked. Findings land in **one** issue labelled `health`; it is updated in place and closes itself when everything is fine. Results are kept on the `health-data` branch.
+- Every Monday the whole list is re-checked. Findings land in **one** issue labelled `health`; it is updated in place and closes itself when everything is fine. It also lists submissions labelled `waiting: domain age` whose date has come: comment `/recheck` on them. Results are kept on the `health-data` branch.
 - Nothing is removed automatically. To drop a tool run `python scripts/maintain.py archive <id> "reason"` (it edits the tool file and rebuilds README and site), then commit.
 - A warning you reviewed and accept can be silenced per tool: `python scripts/maintain.py accept <id> <check>` (for example `reachable` for a site that blocks bots). Failures cannot be accepted.
 - Tool sites that block GitHub's network (HTTP 403, timeouts) are cross-checked through VirusTotal's own visit when the `VT_API_KEY` secret is set.

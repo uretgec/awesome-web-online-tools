@@ -6,6 +6,7 @@ Usage:
   python scripts/build.py --check    # validate only; fail if README.md is stale
 """
 import argparse, datetime, html, json, re, sys
+from email.utils import format_datetime
 from pathlib import Path
 from urllib.parse import urlparse
 import yaml
@@ -15,6 +16,8 @@ import settings
 ROOT = Path(__file__).resolve().parent.parent
 DATA, TPL = ROOT / "data", ROOT / "templates"
 ISSUE_URL = "https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml"
+SITE_URL = "https://uretgec.github.io/awesome-web-online-tools/"
+RECENT = 30   # tools in the "Recently added" view and in the RSS feed
 REPORT_URL = ISSUE_URL.replace("add-tool.yml", "report-broken.yml")
 GROUPS = [("tools", "Web Online Tools"), ("services", "Web Online Services")]
 PRICING = {"free": "🆓", "freemium": "💰"}
@@ -141,6 +144,40 @@ def render_readme(cats, tools):
     return out.rstrip() + "\n"
 
 
+def recent(tools, limit=RECENT):
+    """The newest listed tools, newest first."""
+    active = sorted((t for t in tools if t["status"] == "active"), key=lambda t: t["name"].casefold())
+    return sorted(active, key=lambda t: str(t.get("added_at", "")), reverse=True)[:limit]
+
+
+def render_feed(cats, tools):
+    """RSS 2.0 with the newest tools. The dates come from the data, so the same data always gives the same feed."""
+    names, x = {c["id"]: c["name"] for c in cats}, html.escape
+    items = []
+    for t in recent(tools):
+        day = datetime.datetime.fromisoformat(str(t["added_at"])).replace(tzinfo=datetime.timezone.utc)
+        items.append(f"""<item>
+<title>{x(t['name'])}</title>
+<link>{x(t['url'])}</link>
+<description>{x(t['description'])}</description>
+<category>{x(names[t['category']])}</category>
+<guid isPermaLink="false">awesome-web-online-tools:{x(t['id'])}</guid>
+<pubDate>{format_datetime(day, usegmt=True)}</pubDate>
+</item>
+""")
+    return f"""<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<channel>
+<title>Awesome Web Online Tools: recently added</title>
+<link>{SITE_URL}?view=new</link>
+<atom:link href="{SITE_URL}feed.xml" rel="self" type="application/rss+xml"/>
+<description>New free web tools for developers and designers, reviewed by a human.</description>
+<language>en</language>
+{''.join(items)}</channel>
+</rss>
+"""
+
+
 def render_site(cats, tools):
     gname = dict(GROUPS)
     active = [t for t in tools if t["status"] == "active"]
@@ -151,8 +188,9 @@ def render_site(cats, tools):
         "tools": [{"id": t["id"], "name": t["name"], "url": t["url"], "category": t["category"],
                    "description": t["description"], "pricing": t["pricing"],
                    "featured": bool(t.get("featured")), "repo": t.get("repo") or "",
-                   "client_side": t.get("client_side") is True}
+                   "client_side": t.get("client_side") is True, "added": str(t.get("added_at", ""))}
                   for t in sorted(active, key=lambda t: (not t.get("featured"), t["name"].casefold()))],
+        "recent": [t["id"] for t in recent(tools)],
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
     page = (TPL / "index.html.tpl").read_text(encoding="utf-8")
@@ -198,6 +236,7 @@ def main():
     site.mkdir(exist_ok=True)
     (site / "index.html").write_text(page, encoding="utf-8")
     (site / "tools.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
+    (site / "feed.xml").write_text(render_feed(cats, tools), encoding="utf-8")
     (site / ".nojekyll").write_text("")
     (site / "robots.txt").write_text("User-agent: *\nAllow: /\n")
     print(f"built README.md and site/ ({len(payload['tools'])} tools, {len(payload['categories'])} categories)")

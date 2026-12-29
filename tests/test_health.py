@@ -102,6 +102,49 @@ class LookupFailed(unittest.TestCase):
         self.assertEqual(self.week(VT_API_KEY="k"), ["warn", "pass"])       # "b" was never sent, like any tool over the weekly quota
 
 
+def waiting(number, day, title="[Add tool] Nice Tool", author="github-actions", marker="<!-- tool-check -->"):
+    return {"number": number, "title": title, "comments": [
+        {"author": {"login": "someone"}, "body": "is it eligible from 2020-01-01 already?"},
+        {"author": {"login": author}, "body": f"{marker}\n| domain registered only 3 days ago: eligible from {day} |"}]}
+
+
+class ReadyForAnotherLook(unittest.TestCase):
+    def test_only_submissions_whose_date_has_come_oldest_first(self):
+        found = A.ready([waiting(3, "2027-01-20"), waiting(2, "2027-01-18"), waiting(4, "2027-01-21")], "2027-01-20")
+        self.assertEqual([(r["number"], r["since"], r["name"]) for r in found], [(2, "2027-01-18", "Nice Tool"), (3, "2027-01-20", "Nice Tool")])
+
+    def test_only_the_check_comment_of_the_bot_counts(self):
+        self.assertEqual(A.ready([waiting(1, "2020-01-01", author="someone"), waiting(2, "2020-01-01", marker=""),
+                                  {"number": 3, "title": "x", "comments": []}], "2027-01-20"), [])
+
+    def test_titles_are_sanitized(self):
+        text = A.ready_section(A.ready([waiting(1, "2020-01-01", title="[Add tool] @all `x` [y](http://e)")], "2027-01-20"))
+        self.assertNotIn("@all", text); self.assertNotIn("[y]", text); self.assertIn("#1 ", text); self.assertIn("/recheck", text)
+
+    def week(self, tmp, items, up=True):
+        def fake(url, session=None):
+            r = C.Result(url=url, final_url=url, status=200, title="T", checked_at="t")
+            r.add("reachable", "pass" if up else "fail", "x", "availability"); return r
+        argv = ["x", "--health", f"{tmp}/h.json", "--report", f"{tmp}/r.md", "--status", f"{tmp}/s.json", "--waiting", f"{tmp}/w.json", "--no-gsb", "--no-vt"]
+        Path(f"{tmp}/w.json").unlink(missing_ok=True)
+        if items is not None:
+            Path(f"{tmp}/w.json").write_text(json.dumps(items))
+        tools = {f"t{i}": {"url": f"https://t{i}.test/", "accepted": []} for i in range(10)}
+        with mock.patch.object(C, "check_basic", fake), mock.patch.object(A, "load_tools", lambda only=None: tools), mock.patch.object(sys, "argv", argv):
+            A.main()
+        report = Path(f"{tmp}/r.md")
+        return json.loads(Path(f"{tmp}/s.json").read_text())["ready_new"], report.read_text() if report.exists() else ""
+
+    def test_weekly_run_reports_each_submission_as_new_only_once(self):
+        tmp, a, b = tempfile.mkdtemp(), waiting(1, "2020-01-01"), waiting(2, "2020-01-02")
+        new, text = self.week(tmp, [a]); self.assertEqual(new, [1]); self.assertIn("Ready for another look", text)   # even with healthy tools
+        new, text = self.week(tmp, [a, b]); self.assertEqual(new, [2]); self.assertIn("#1 ", text); self.assertIn("#2 ", text)
+        new, text = self.week(tmp, [a, b], up=False); self.assertEqual((new, text), ([], ""))      # runner offline: nothing changes
+        new, text = self.week(tmp, None); self.assertEqual((new, text), ([], ""))                  # list could not be read
+        self.assertEqual(self.week(tmp, [a, b])[0], [])                                          # and nobody is announced twice
+        self.assertEqual(self.week(tmp, []), ([], ""))                                           # all handled
+
+
 class Lifecycle(unittest.TestCase):
     """Four weekly runs: one failure, a repeat, the same problem again, then recovery."""
     def run_week(self, tmp, up):

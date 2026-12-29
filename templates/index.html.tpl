@@ -7,6 +7,7 @@
 <title>Awesome Web Online Tools</title>
 <meta name="description" content="Free, online, no-install web tools for developers and designers. Checked automatically, approved by a human.">
 <link rel="canonical" href="https://uretgec.github.io/awesome-web-online-tools/">
+<link rel="alternate" type="application/rss+xml" title="Recently added tools" href="feed.xml">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Awesome Web Online Tools">
 <meta property="og:description" content="Free, online, no-install web tools for developers and designers. Checked automatically, approved by a human.">
@@ -51,6 +52,7 @@ button,input{font:inherit;color:inherit}
 
 .group h2{font-size:20px;letter-spacing:-.01em;margin:0;padding:22px 12px 8px}
 .group:first-child h2{padding-top:4px}
+.group .note{margin:-4px 0 10px;padding:0 12px;color:var(--muted)}
 .group ul{list-style:none;margin:0;padding:0}
 .row{position:relative;scroll-margin:132px 0 12px;display:grid;grid-template-columns:minmax(0,1fr) auto 40px;column-gap:14px;align-items:center;padding:9px 4px 9px 12px;border-top:1px solid var(--line)}
 .row:hover{background:var(--mist)}
@@ -90,7 +92,7 @@ footer p{max-width:95ch;margin:0 0 10px}
   .rail{position:static;display:flex;gap:4px;max-height:none;overflow-x:auto;margin:0 -16px 12px;padding:4px 16px 10px;scrollbar-width:none;border-bottom:1px solid var(--line)}
   .rail h2{display:none}
   .rail a{flex:none;white-space:nowrap;padding:7px 10px}
-  .group h2{padding-left:0}
+  .group h2,.group .note{padding-left:0}
   .row{grid-template-columns:minmax(0,1fr) 40px;padding-left:0}
   .row p{grid-column:1}
   .facts{grid-column:1;order:1;padding-top:3px;flex-wrap:wrap}
@@ -124,7 +126,7 @@ footer p{max-width:95ch;margin:0 0 10px}
   </div>
   <noscript><p>This page needs JavaScript. The same list is available <a href="https://github.com/uretgec/awesome-web-online-tools#readme">on GitHub</a>.</p></noscript>
   <footer>
-    <p>Favorites are saved only in this browser. &ldquo;Runs in browser&rdquo; is what the submitter told us; we cannot guarantee it. Updated {{UPDATED}}. <a href="tools.json">Download the list as JSON</a>.</p>
+    <p>Favorites are saved only in this browser. &ldquo;Runs in browser&rdquo; is what the submitter told us; we cannot guarantee it. Updated {{UPDATED}}. <a href="tools.json">Download the list as JSON</a> or <a href="feed.xml">follow new tools by RSS</a>. The list is public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener noreferrer">CC0 1.0</a>).</p>
     <p>Disclaimer: this is a list of links to third-party sites. Entries are checked automatically and reviewed by a maintainer, but we do not own, control or endorse them and cannot guarantee that they are safe. Visiting and using any tool is at your own discretion and risk; the list is provided &ldquo;as is&rdquo; without warranty or liability. Never enter passwords, keys or confidential data into a tool you do not trust. <a href="{{REPORT_URL}}" rel="noopener noreferrer">Report a problem or request removal</a>.</p>
   </footer>
 </div>
@@ -138,9 +140,10 @@ footer p{max-width:95ch;margin:0 0 10px}
   const groups=[...new Set(D.categories.map(c=>c.group))].sort().reverse();      // Tools, then Services
   const cats=groups.flatMap(g=>D.categories.filter(c=>c.group===g));
   const FILTERS={free:t=>t.pricing==='free',picks:t=>t.featured,browser:t=>t.client_side,source:t=>!!t.repo};
+  const newest=new Map(D.recent.map((id,i)=>[id,i]));                          // id: position, newest first
   const FAV_KEY='awot-favorites';
   let favs=loadFavs();
-  let state=readUrl();                        // {cat, fav, q, f:Set}: the address bar always describes the view
+  let state=readUrl();                        // {cat, view, q, f:Set}: the address bar always describes the view
 
   // ---- favorites: only in this browser ----
   function loadFavs(){
@@ -155,12 +158,12 @@ footer p{max-width:95ch;margin:0 0 10px}
   // ---- address ----
   function readUrl(){
     const p=new URLSearchParams(location.search), c=p.get('category');
-    return {cat:catName.has(c)?c:'',fav:p.get('view')==='favorites',q:p.get('q')||'',
+    return {cat:catName.has(c)?c:'',view:['favorites','new'].includes(p.get('view'))?p.get('view'):'',q:p.get('q')||'',
             f:new Set((p.get('filter')||'').split(',').filter(x=>Object.hasOwn(FILTERS,x)))};
   }
   function urlFor(s){
     const p=new URLSearchParams();
-    if(s.fav)p.set('view','favorites');else if(s.cat)p.set('category',s.cat);
+    if(s.view)p.set('view',s.view);else if(s.cat)p.set('category',s.cat);
     if(s.q.trim())p.set('q',s.q.trim());
     if(s.f.size)p.set('filter',[...s.f].join(','));
     return location.pathname+(p.size?'?'+p.toString().replace(/%2C/g,','):'');
@@ -226,6 +229,13 @@ footer p{max-width:95ch;margin:0 0 10px}
   }
   const group=(title,tools,ws,showCat)=>el('section',{class:'group'},el('h2',null,title),el('ul',null,...tools.map(t=>row(t,ws,showCat))));
 
+  function byDay(tools,ws){                   // newest first, one heading per day
+    const days=new Map();
+    tools.sort((a,b)=>newest.get(a.id)-newest.get(b.id)).forEach(t=>days.set(t.added,(days.get(t.added)||[]).concat(t)));
+    const parts=[...days].map(([d,ts])=>group(new Date(d+'T00:00:00Z').toLocaleDateString('en-US',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}),ts,ws,true));
+    parts[0].querySelector('h2').after(el('p',{class:'note'},'The newest '+D.recent.length+' tools. ',el('a',{href:'feed.xml'},'Follow by RSS'),'.'));
+    return parts;
+  }
   function matching(ws){                      // search and filters, before the category
     return D.tools.map(t=>[t,score(t,ws)]).filter(([t,s])=>s>=0&&[...state.f].every(f=>FILTERS[f](t)))
       .sort((a,b)=>a[1]-b[1]).map(x=>x[0]);
@@ -245,31 +255,33 @@ footer p{max-width:95ch;margin:0 0 10px}
     };
     const top=rail.scrollTop, left=rail.scrollLeft;
     rail.replaceChildren(
-      link('All tools',found.length,{cat:'',fav:false},!state.cat&&!state.fav),
-      link('Favorites',found.filter(t=>favs.has(t.id)).length,{cat:'',fav:true},state.fav),
+      link('All tools',found.length,{cat:'',view:''},!state.cat&&!state.view),
+      link('Recently added',found.filter(t=>newest.has(t.id)).length,{cat:'',view:'new'},state.view==='new'),
+      link('Favorites',found.filter(t=>favs.has(t.id)).length,{cat:'',view:'favorites'},state.view==='favorites'),
       ...groups.flatMap(g=>[el('h2',null,g.replace(/^Web Online /,'')),
-        ...cats.filter(c=>c.group===g).map(c=>link(c.name,n.get(c.id)||0,{cat:c.id,fav:false},!state.fav&&state.cat===c.id))]));
+        ...cats.filter(c=>c.group===g).map(c=>link(c.name,n.get(c.id)||0,{cat:c.id,view:''},!state.view&&state.cat===c.id))]));
     rail.scrollTop=top;rail.scrollLeft=left;
   }
   function emptyNote(){
     const narrowed=state.q.trim()||state.f.size;
-    if(state.fav&&!narrowed)return el('div',{class:'empty'},el('p',null,'No favorites yet. Use the star next to a tool to keep it here.'),
-      button('Show all tools',()=>go({fav:false},true)));
-    const elsewhere=(state.cat||state.fav)?matching(words(state.q)).length:0;
+    if(state.view==='favorites'&&!narrowed)return el('div',{class:'empty'},el('p',null,'No favorites yet. Use the star next to a tool to keep it here.'),
+      button('Show all tools',()=>go({view:''},true)));
+    const elsewhere=(state.cat||state.view)?matching(words(state.q)).length:0;
     return el('div',{class:'empty'},el('p',null,'No tools match here.'),
-      elsewhere?button('Show '+elsewhere+' in all categories',()=>go({cat:'',fav:false},true))
+      elsewhere?button('Show '+elsewhere+' in all categories',()=>go({cat:'',view:''},true))
                :button('Clear search and filters',()=>{q.value='';go({q:'',f:new Set()},true);q.focus()}));
   }
   function button(text,fn){const b=el('button',{type:'button'},text);b.addEventListener('click',fn);return b}
 
   function render(){
     const ws=words(state.q);
-    const shown=matching(ws).filter(t=>state.fav?favs.has(t.id):!state.cat||t.category===state.cat);
+    const shown=matching(ws).filter(t=>state.view==='favorites'?favs.has(t.id):state.view==='new'?newest.has(t.id):!state.cat||t.category===state.cat);
     chips.forEach(b=>b.setAttribute('aria-pressed',state.f.has(b.dataset.f)));
     drawRail(ws);
     let parts;
     if(!shown.length)parts=[emptyNote()];
-    else if(state.fav)parts=[group('Favorites',shown,ws,true)];
+    else if(state.view==='new')parts=byDay(shown,ws);
+    else if(state.view==='favorites')parts=[group('Favorites',shown,ws,true)];
     else if(state.cat)parts=[group(catName.get(state.cat),shown,ws,false)];
     else if(ws.length)parts=[group('Best matches',shown,ws,true)];
     else parts=cats.map(c=>[c,shown.filter(t=>t.category===c.id)]).filter(x=>x[1].length).map(([c,ts])=>group(c.name,ts,ws,false));

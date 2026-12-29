@@ -19,6 +19,7 @@ import checklib as C
 ROOT = Path(__file__).resolve().parent.parent
 REDIR_CHECKS = {"redirects", "changed", "cloaking"}
 
+BOT_LOGINS = {"github-actions", "github-actions[bot]"}
 SECTIONS = [
     ("security", "🚨 Possible security problems (review now)", lambda x: x["level"] == "fail" and x["kind"] == "security"),
     ("down", "❌ Not reachable or showing an offline page in several checks in a row (probably dead)", lambda x: x["level"] in ("warn", "fail") and x["kind"] == "availability"),
@@ -95,6 +96,24 @@ def report(health, alert_after):
     return "\n".join(out), kinds
 
 
+def ready(items, today):
+    """Submissions labelled "waiting: domain age" whose date has come, oldest first. `items` comes from `gh issue list`."""
+    found = []
+    for it in items:
+        dates = [m.group(1) for c in it.get("comments") or []
+                 if (c.get("author") or {}).get("login") in BOT_LOGINS and "<!-- tool-check -->" in c["body"]
+                 and (m := re.search(r"eligible from (\d{4}-\d{2}-\d{2})", c["body"]))]
+        if dates and dates[-1] <= today:
+            found.append({"number": it["number"], "since": dates[-1], "name": clean(it["title"].replace("[Add tool]", ""), 80).strip()})
+    return sorted(found, key=lambda r: (r["since"], r["number"]))
+
+
+def ready_section(found):
+    return "\n".join(["## ⏰ Ready for another look",
+                      "The domains of these submissions should be old enough now. Comment `/recheck` on an issue to run its checks again.", ""]
+                     + [f"- #{r['number']} `{r['name'] or 'no name'}`: eligible since {r['since']}" for r in found]) + "\n"
+
+
 def summary(health):
     order = {"fail": 0, "warn": 1, "pass": 2}
     icon = {"fail": "❌", "warn": "⚠️", "pass": "✅"}
@@ -115,6 +134,7 @@ def main():
     ap.add_argument("--report")
     ap.add_argument("--summary", help="write a full markdown table of every tool")
     ap.add_argument("--status", help="write a small JSON file for the workflow (outage, attention, new)")
+    ap.add_argument("--waiting", help="JSON of open submissions waiting for their domain age (number, title, comments)")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vt-limit", type=int, default=20)
@@ -125,7 +145,8 @@ def main():
 
     tools = load_tools(a.only)
     hp = Path(a.health)
-    old = json.loads(hp.read_text())["tools"] if hp.exists() else {}
+    before = json.loads(hp.read_text()) if hp.exists() else {}
+    old, told = before.get("tools", {}), before.get("ready", [])      # told: waiting submissions already announced
 
     with ThreadPoolExecutor(a.workers) as ex:
         results = dict(zip(tools, ex.map(lambda t: C.check_basic(t["url"], requests.Session()), tools.values())))
@@ -185,7 +206,14 @@ def main():
     if not outage:
         for i in health:
             health[i]["reported"] = kinds.get(i, "")
-    hp.write_text(json.dumps({"generated_at": C.now_iso(), "tools": health}, ensure_ascii=False,
+    ready_new = []
+    if a.waiting and Path(a.waiting).exists() and not outage:
+        found = ready(json.loads(Path(a.waiting).read_text(encoding="utf-8")), C.now_iso()[:10])
+        ready_new = [r["number"] for r in found if r["number"] not in told]
+        told = [r["number"] for r in found]
+        if found:
+            text = (text or "# Weekly tool health report\n") + "\n" + ready_section(found)
+    hp.write_text(json.dumps({"generated_at": C.now_iso(), "ready": told, "tools": health}, ensure_ascii=False,
                              indent=1, sort_keys=True) + "\n", encoding="utf-8")
     counts = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in ("pass", "warn", "fail")}
     print(f"checked {len(health)} tools: {counts}; virustotal: {len(vt_done)}; needing attention: {len(kinds)} ({len(new)} new)")
@@ -197,7 +225,7 @@ def main():
         else:
             Path(a.report).unlink(missing_ok=True)
     if a.status:
-        Path(a.status).write_text(json.dumps({"outage": outage, "attention": len(kinds), "new": new}), encoding="utf-8")
+        Path(a.status).write_text(json.dumps({"outage": outage, "attention": len(kinds), "new": new, "ready_new": ready_new}), encoding="utf-8")
 
 
 if __name__ == "__main__":
