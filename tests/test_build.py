@@ -2,7 +2,9 @@ import copy, json, re, sys, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
+sys.path.insert(0, str(Path(__file__).resolve().parent))
 import build as B
+from _fixtures import CATS, TOOLS
 
 
 class Site(unittest.TestCase):
@@ -38,6 +40,22 @@ class Site(unittest.TestCase):
         _, _, data = self.page(self.tools)
         used = {t["category"] for t in data["tools"]}
         self.assertEqual(used, {c["id"] for c in data["categories"]})
+
+
+class Interface(unittest.TestCase):
+    """Fixed data: what the page needs from the build, whatever is in the live list."""
+    def render(self, **extra):
+        return B.render_site(CATS, [dict(TOOLS[0], **extra)])
+
+    def test_runs_in_browser_is_only_claimed_when_the_data_says_so(self):
+        for value, want in ((True, True), (False, False), (None, False)):
+            self.assertIs(self.render(client_side=value)[1]["tools"][0]["client_side"], want)
+        self.assertIs(self.render()[1]["tools"][0]["client_side"], False)       # not answered is not a yes
+
+    def test_page_is_light_only_and_loads_nothing_from_outside(self):
+        page, _ = self.render()
+        self.assertNotIn("prefers-color-scheme", page); self.assertIn("color-scheme:only light", page)
+        self.assertIsNone(re.search(r"<(?:script|img|iframe)[^>]+src=|<link[^>]+stylesheet|@import|url\(", page))
 
 
 class Disclaimer(unittest.TestCase):

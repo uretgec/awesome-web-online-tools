@@ -150,7 +150,8 @@ def render_site(cats, tools):
                        for c in sorted(cats, key=lambda c: c["name"].casefold()) if c["id"] in used],
         "tools": [{"id": t["id"], "name": t["name"], "url": t["url"], "category": t["category"],
                    "description": t["description"], "pricing": t["pricing"],
-                   "featured": bool(t.get("featured")), "repo": t.get("repo") or ""}
+                   "featured": bool(t.get("featured")), "repo": t.get("repo") or "",
+                   "client_side": t.get("client_side") is True}
                   for t in sorted(active, key=lambda t: (not t.get("featured"), t["name"].casefold()))],
     }
     data = json.dumps(payload, ensure_ascii=False).replace("</", "<\\/")
