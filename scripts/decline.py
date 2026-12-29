@@ -23,6 +23,8 @@ LABELS = {
                                    "HTTPS, and have no adult, gambling or other illegal content)"),
     "declined: off-topic": ("B60205", "it is outside the scope of the list, which focuses on web tools for developers and designers. "
                             "Marketing, business and social media tools, and crypto, blockchain, trading, gambling and adult sites are not accepted"),
+    "declined: no reply": ("B60205", "we asked a question here and did not get an answer. If you are still interested, reply here "
+                                     "and we will take another look"),
     "declined: duplicate": ("B60205", "a very similar tool is already in the list, or this website already has the maximum number of entries"),
 }
 

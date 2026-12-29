@@ -3,7 +3,8 @@ name: Tool health check
 # Every Monday (and on demand) all tools are re-checked. Results are kept on the "health-data" branch so the next run
 # knows what changed. Problems go into ONE GitHub issue labelled "health": it is updated in place, you are
 # only notified when something new shows up, and it closes itself when everything is fine again.
-# The same issue also lists submissions labelled "waiting: domain age" whose date has come (a reminder to /recheck them).
+# The same issue also lists submissions labelled "waiting: domain age" whose date has come (a reminder to /recheck them)
+# and issues labelled "question": who replied, and who has been silent for a while.
 # Nothing is ever removed or merged automatically.
 on:
   schedule:
@@ -40,7 +41,7 @@ jobs:
             git show FETCH_HEAD:health.json > health.json || rm -f health.json
           fi
 
-      - name: List submissions waiting for their domain age
+      - name: List waiting submissions and open questions
         env:
           GH_TOKEN: ${{ github.token }}
           REPO: ${{ github.repository }}
@@ -48,6 +49,8 @@ jobs:
           # Only a reminder: if this fails, the health check itself still runs.
           gh issue list --repo "$REPO" --state open --label "waiting: domain age" --limit 500 --json number,title,comments > waiting.json \
             || { echo "::warning::could not list the waiting submissions"; rm -f waiting.json; }
+          gh issue list --repo "$REPO" --state open --label question --limit 500 --json number,title,author,createdAt,comments > questions.json \
+            || { echo "::warning::could not list the questions"; rm -f questions.json; }
 
       - name: Check all tools
         env:
@@ -55,7 +58,7 @@ jobs:
           GSB_API_KEY: ${{ secrets.GSB_API_KEY }}
           VT_API_KEY: ${{ secrets.VT_API_KEY }}
           VT_LIMIT: ${{ inputs.vt_limit || '60' }}
-        run: python scripts/check_all.py --health health.json --report report.md --summary summary.md --status status.json --waiting waiting.json --vt-limit "$VT_LIMIT"
+        run: python scripts/check_all.py --health health.json --report report.md --summary summary.md --status status.json --waiting waiting.json --questions questions.json --vt-limit "$VT_LIMIT"
 
       - name: Job summary
         if: always()
@@ -102,6 +105,7 @@ jobs:
                 const news = [];
                 if (status.new.length) news.push('New findings this week: ' + status.new.map(i => '`' + i + '`').join(', '));
                 if (status.ready_new.length) news.push('Submissions ready for another look: ' + status.ready_new.map(n => '#' + n).join(', '));
+                if (status.questions_new.length) news.push('Questions to look at: ' + status.questions_new.map(n => '#' + n).join(', '));
                 if (news.length) await github.rest.issues.createComment({ owner, repo, issue_number: existing.number, body: news.join('\n\n') });
               } else {
                 await github.rest.issues.create({ owner, repo, title: 'Weekly tool health report', body, labels: [label] });

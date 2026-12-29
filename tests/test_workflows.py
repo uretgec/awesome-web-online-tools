@@ -64,6 +64,10 @@ class Workflows(unittest.TestCase):
         self.assertIn('--label "waiting: domain age"', t); self.assertIn("--waiting waiting.json", t); self.assertIn("ready_new", t)
         self.assertIn("'waiting: domain age'", text("check-submission.yml"))     # the label both sides rely on
 
+    def test_weekly_check_lists_questions(self):
+        t = text("health-check.yml")
+        self.assertIn("--label question", t); self.assertIn("--questions questions.json", t); self.assertIn("questions_new", t)
+
     def test_readme_is_regenerated_on_its_own_branch_after_merge(self):
         t = text("readme-sync.yml")
         self.assertIn("bot/readme-sync", t); self.assertIn("signed_commit.py", t)

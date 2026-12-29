@@ -12,6 +12,7 @@
 """
 import argparse, json, os, re
 from concurrent.futures import ThreadPoolExecutor
+from datetime import date, timedelta
 from pathlib import Path
 import requests, yaml
 import checklib as C
@@ -96,6 +97,10 @@ def report(health, alert_after):
     return "\n".join(out), kinds
 
 
+def tool_name(title):
+    return clean(title.replace("[Add tool]", ""), 80).strip() or "no name"
+
+
 def ready(items, today):
     """Submissions labelled "waiting: domain age" whose date has come, oldest first. `items` comes from `gh issue list`."""
     found = []
@@ -104,14 +109,46 @@ def ready(items, today):
                  if (c.get("author") or {}).get("login") in BOT_LOGINS and "<!-- tool-check -->" in c["body"]
                  and (m := re.search(r"eligible from (\d{4}-\d{2}-\d{2})", c["body"]))]
         if dates and dates[-1] <= today:
-            found.append({"number": it["number"], "since": dates[-1], "name": clean(it["title"].replace("[Add tool]", ""), 80).strip()})
+            found.append({"number": it["number"], "since": dates[-1], "name": tool_name(it["title"])})
     return sorted(found, key=lambda r: (r["since"], r["number"]))
 
 
 def ready_section(found):
     return "\n".join(["## ⏰ Ready for another look",
                       "The domains of these submissions should be old enough now. Comment `/recheck` on an issue to run its checks again.", ""]
-                     + [f"- #{r['number']} `{r['name'] or 'no name'}`: eligible since {r['since']}" for r in found]) + "\n"
+                     + [f"- #{r['number']} `{r['name']}`: eligible since {r['since']}" for r in found]) + "\n"
+
+
+def questions(items, today, wait_days):
+    """Open issues labelled "question", split by who spoke last: (the submitter replied, no reply for wait_days).
+    Only maintainers and the submitter count; bots, other people and commands such as /recheck do not."""
+    limit = (date.fromisoformat(today) - timedelta(days=wait_days)).isoformat()
+    replied, silent = [], []
+    for it in items:
+        answered, since = False, it["createdAt"]
+        for c in sorted(it.get("comments") or [], key=lambda c: c["createdAt"]):
+            maintainer = c.get("authorAssociation") in ("OWNER", "MEMBER", "COLLABORATOR")
+            submitter = (c.get("author") or {}).get("login") == (it.get("author") or {}).get("login")
+            if (maintainer or submitter) and not c["body"].startswith("/"):
+                answered, since = not maintainer, c["createdAt"]
+        row = {"number": it["number"], "since": since[:10], "name": tool_name(it["title"])}
+        if answered:
+            replied.append(row)
+        elif row["since"] <= limit:
+            silent.append(row)
+    return tuple(sorted(x, key=lambda r: (r["since"], r["number"])) for x in (replied, silent))
+
+
+def questions_section(replied, silent, wait_days):
+    out = ["## 💬 Questions", ""]
+    if replied:
+        out += ["**They replied, your turn**", ""] + [f"- #{r['number']} `{r['name']}`: replied on {r['since']}" for r in replied] + [""]
+    if silent:
+        out += [f"**No reply for {wait_days} days or more**", "",
+                "Look at the issue first: some people answer by editing its text (see \"edited\" at the top of the issue). "
+                "To close one, add the label `declined: no reply`.", ""]
+        out += [f"- #{r['number']} `{r['name']}`: waiting since {r['since']}" for r in silent] + [""]
+    return "\n".join(out)
 
 
 def summary(health):
@@ -135,6 +172,7 @@ def main():
     ap.add_argument("--summary", help="write a full markdown table of every tool")
     ap.add_argument("--status", help="write a small JSON file for the workflow (outage, attention, new)")
     ap.add_argument("--waiting", help="JSON of open submissions waiting for their domain age (number, title, comments)")
+    ap.add_argument("--questions", help="JSON of open issues labelled question (number, title, author, createdAt, comments)")
     ap.add_argument("--only", nargs="*")
     ap.add_argument("--workers", type=int, default=6)
     ap.add_argument("--vt-limit", type=int, default=20)
@@ -146,7 +184,8 @@ def main():
     tools = load_tools(a.only)
     hp = Path(a.health)
     before = json.loads(hp.read_text()) if hp.exists() else {}
-    old, told = before.get("tools", {}), before.get("ready", [])      # told: waiting submissions already announced
+    old, told = before.get("tools", {}), before.get("ready", [])      # told, told_q: what was already announced
+    told_q = before.get("questions", [])
 
     with ThreadPoolExecutor(a.workers) as ex:
         results = dict(zip(tools, ex.map(lambda t: C.check_basic(t["url"], requests.Session()), tools.values())))
@@ -213,7 +252,16 @@ def main():
         told = [r["number"] for r in found]
         if found:
             text = (text or "# Weekly tool health report\n") + "\n" + ready_section(found)
-    hp.write_text(json.dumps({"generated_at": C.now_iso(), "ready": told, "tools": health}, ensure_ascii=False,
+    questions_new = []
+    if a.questions and Path(a.questions).exists() and not outage:
+        wait = C.SETTINGS["question_wait_days"]
+        replied, silent = questions(json.loads(Path(a.questions).read_text(encoding="utf-8")), C.now_iso()[:10], wait)
+        keys = {f"{r['number']} {kind} {r['since']}": r["number"] for kind, rows in (("replied", replied), ("silent", silent)) for r in rows}
+        questions_new = [n for k, n in keys.items() if k not in told_q]
+        told_q = list(keys)
+        if keys:
+            text = (text or "# Weekly tool health report\n") + "\n" + questions_section(replied, silent, wait)
+    hp.write_text(json.dumps({"generated_at": C.now_iso(), "ready": told, "questions": told_q, "tools": health}, ensure_ascii=False,
                              indent=1, sort_keys=True) + "\n", encoding="utf-8")
     counts = {v: sum(1 for h in health.values() if h["verdict"] == v) for v in ("pass", "warn", "fail")}
     print(f"checked {len(health)} tools: {counts}; virustotal: {len(vt_done)}; needing attention: {len(kinds)} ({len(new)} new)")
@@ -225,7 +273,7 @@ def main():
         else:
             Path(a.report).unlink(missing_ok=True)
     if a.status:
-        Path(a.status).write_text(json.dumps({"outage": outage, "attention": len(kinds), "new": new, "ready_new": ready_new}), encoding="utf-8")
+        Path(a.status).write_text(json.dumps({"outage": outage, "attention": len(kinds), "new": new, "ready_new": ready_new, "questions_new": questions_new}), encoding="utf-8")
 
 
 if __name__ == "__main__":

@@ -18,6 +18,10 @@ class Decline(unittest.TestCase):
         t = D.render("declined: collection", "octocat", "o/r")
         self.assertIn("collection of many tools", t); self.assertIn("one tool on it you use", t)
 
+    def test_no_reply_message_leaves_the_door_open(self):
+        t = D.render("declined: no reply", "octocat", "o/r")
+        self.assertIn("did not get an answer", t); self.assertIn("reply here", t)
+
     def test_unknown_label_and_bad_login(self):
         with self.assertRaises(SystemExit): D.render("declined: nonsense", "x", "o/r")
         t = D.render("declined", "a b; rm -rf /", "o/r")

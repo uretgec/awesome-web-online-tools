@@ -3,6 +3,7 @@
 
 young_domain_days: 90         # a website domain younger than this many days gets a warning
 dead_after_weeks: 2           # failing this many weekly checks in a row = "probably dead"
+question_wait_days: 14        # the weekly report lists a "question" issue without a reply after this many days
 cert_warn_days: 14            # warn when the HTTPS certificate expires within this many days
 parked_min_chars: 300         # a page with less text than this looks parked or empty
 max_third_party_scripts: 10   # more third-party script hosts than this looks ad heavy

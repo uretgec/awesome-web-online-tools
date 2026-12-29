@@ -99,6 +99,7 @@ jobs:
               ['declined: policy', 'B60205', 'Declined: content policy'],
               ['declined: duplicate', 'B60205', 'Declined: already in the list'],
               ['declined: off-topic', 'B60205', 'Declined: outside the scope of the list'],
+              ['declined: no reply', 'B60205', 'Declined: no answer to our question'],
               ['over-limit', 'CCCCCC', 'Closed automatically: this website already has the maximum number of tools'],
               ['waiting: domain age', 'FBCA04', 'The domain is younger than the list prefers; eligible later'],
             ];

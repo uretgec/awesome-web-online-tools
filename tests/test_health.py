@@ -145,6 +145,58 @@ class ReadyForAnotherLook(unittest.TestCase):
         self.assertEqual(self.week(tmp, []), ([], ""))                                           # all handled
 
 
+def asked(number, *comments, title="[Add tool] Nice Tool"):
+    """comments: (who, day[, text]) with who = owner, submitter, bot or other."""
+    who = {"owner": ("boss", "OWNER"), "submitter": ("sam", "NONE"), "bot": ("github-actions", "NONE"), "other": ("eve", "NONE")}
+    return {"number": number, "title": title, "author": {"login": "sam"}, "createdAt": "2027-01-01T08:00:00Z", "comments": [
+        {"author": {"login": who[c[0]][0]}, "authorAssociation": who[c[0]][1], "createdAt": f"{c[1]}T10:00:00Z", "body": c[2] if len(c) > 2 else "text"}
+        for c in comments]}
+
+
+class Questions(unittest.TestCase):
+    TODAY = "2027-01-30"
+
+    def sort(self, *items):
+        replied, silent = A.questions(items, self.TODAY, 14)
+        return [r["number"] for r in replied], [r["number"] for r in silent]
+
+    def test_the_last_word_decides(self):
+        self.assertEqual(self.sort(asked(1, ("owner", "2027-01-10")), asked(2, ("owner", "2027-01-10"), ("submitter", "2027-01-11"))), ([2], [1]))
+        self.assertEqual(self.sort(asked(1, ("submitter", "2027-01-05"), ("owner", "2027-01-06"))), ([], [1]))      # asked again
+
+    def test_no_reply_is_listed_only_after_the_wait_oldest_first(self):
+        self.assertEqual(self.sort(asked(1, ("owner", "2027-01-17"))), ([], []))
+        self.assertEqual(self.sort(asked(1, ("owner", "2027-01-16")), asked(2, ("owner", "2027-01-12"))), ([], [2, 1]))
+
+    def test_bots_other_people_and_commands_do_not_count(self):
+        self.assertEqual(self.sort(asked(1, ("owner", "2027-01-10"), ("bot", "2027-01-29"), ("other", "2027-01-29"))), ([], [1]))
+        self.assertEqual(self.sort(asked(1, ("owner", "2027-01-10"), ("submitter", "2027-01-11"), ("owner", "2027-01-12", "/recheck"))), ([1], []))
+
+    def test_a_label_without_any_comment_is_not_forgotten(self):
+        self.assertEqual(self.sort(asked(1)), ([], [1]))
+
+    def test_section_is_sanitized_and_warns_about_edited_issues(self):
+        text = A.questions_section(*A.questions([asked(1, ("submitter", "2027-01-11"), title="@all [x](http://e)"), asked(2)], self.TODAY, 14), 14)
+        self.assertNotIn("@all", text); self.assertNotIn("[x]", text); self.assertIn("#1 ", text); self.assertIn("#2 ", text)
+        self.assertIn("edited", text); self.assertIn("declined: no reply", text)
+
+    def test_weekly_run_announces_a_question_once_and_again_after_a_reply(self):
+        tmp = tempfile.mkdtemp()
+        def fake(url, session=None):
+            r = C.Result(url=url, final_url=url, status=200, title="T", checked_at="t"); r.add("reachable", "pass", "x", "availability"); return r
+        def week(*items):
+            Path(f"{tmp}/q.json").write_text(json.dumps(items))
+            argv = ["x", "--health", f"{tmp}/h.json", "--report", f"{tmp}/r.md", "--status", f"{tmp}/s.json", "--questions", f"{tmp}/q.json", "--no-gsb", "--no-vt"]
+            with mock.patch.object(C, "check_basic", fake), mock.patch.object(A, "load_tools", lambda only=None: {"a": {"url": "https://a.test/", "accepted": []}}), \
+                 mock.patch.object(C, "now_iso", lambda: "2027-01-30T06:00:00+00:00"), mock.patch.object(sys, "argv", argv):
+                A.main()
+            return json.loads(Path(f"{tmp}/s.json").read_text())["questions_new"], Path(f"{tmp}/r.md").exists()
+        silent = asked(1, ("owner", "2027-01-10"))
+        self.assertEqual(week(silent), ([1], True)); self.assertEqual(week(silent), ([], True))
+        self.assertEqual(week(asked(1, ("owner", "2027-01-10"), ("submitter", "2027-01-29"))), ([1], True))
+        self.assertEqual(week(), ([], False))
+
+
 class Lifecycle(unittest.TestCase):
     """Four weekly runs: one failure, a repeat, the same problem again, then recovery."""
     def run_week(self, tmp, up):
