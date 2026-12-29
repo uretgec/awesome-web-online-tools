@@ -1,0 +1,9 @@
+name: "MinifyAssets Regex Tester"
+url: https://minifyassets.com/regex-tester
+category: regexp
+description: "Tests JavaScript regex in your browser with live matches, positions and capture groups. A worker with a 2-second timeout stops runaway patterns."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: vimalroy
