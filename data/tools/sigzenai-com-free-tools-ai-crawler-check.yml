@@ -1,0 +1,9 @@
+name: "Sigzen AI Crawler Check"
+url: https://sigzenai.com/free-tools/ai-crawler-check
+category: formatters-validators
+description: "Checks a site's robots.txt against 16 named AI crawlers and shows, bot by bot, whether each may crawl and the rule that decides it."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: sigzenai
