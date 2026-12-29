@@ -142,3 +142,7 @@
 - id: website-security-check
   name: "Website Security Check"
   group: services
+
+- id: llm-infrastructure-tools
+  name: "LLM Infrastructure Tools"
+  group: tools
