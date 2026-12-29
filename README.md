@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**144 tools in 30 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**148 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -14,20 +14,21 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (10)
+  - [Converters](#converters) (11)
   - [Crontab](#crontab) (3)
+  - [CSS & HTML Tools](#css--html-tools) (1)
   - [Diff Tools](#diff-tools) (6)
   - [Document Tools](#document-tools) (6)
   - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
-  - [Formatters & Validators](#formatters--validators) (4)
+  - [Formatters & Validators](#formatters--validators) (5)
   - [Generators](#generators) (6)
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
-  - [Regexp](#regexp) (6)
+  - [Regexp](#regexp) (7)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (4)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -65,6 +66,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
 - [NavoKit Mermaid to PNG & SVG](https://www.navokit.com/en/tools/mermaid-to-image) - Renders Mermaid flowcharts, sequence, state, ER and Gantt diagrams locally to transparent PNG (up to 4x) or vector SVG, with four themes. 🆓 [🔓](https://github.com/Blackdcp/navokit)
 - [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
+- [QuickSummit Shopify Redirect Map Builder](https://quicksummit.net/shopify-redirect-map-builder/) - Match old product paths to Shopify handles by SKU and export two CSVs, one for draft redirects and one for paths that need review. 🆓
 - [SharkFoto SVG Converter](https://sharkfoto.com/free-tools/image/svg-converter/) - Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required. 🆓
 - [SpideyData CSV to JSON Converter](https://kieapi.com/tools/csv-to-json) - Turn CSV or TSV into a JSON array of objects, keeping leading zeros, long IDs and empty fields as strings. 🆓
 - [transform.tools](https://transform.tools/) - Convert between JSON, TypeScript, GraphQL, Zod, CSS, JSX, HTML, YAML and more with live preview; nothing leaves the browser. 🆓 [🔓](https://github.com/ritz078/transform)
@@ -74,6 +76,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Crontab Guru](https://crontab.guru/) - Easy editor for crontab schedules with plain-English explanations. 🆓 ⭐
 - [Crontab Generator](https://crontab-generator.org/) - Generate your crontab line easily. 🆓
 - [Qiayan Cron Expression Parser](https://tools.qiayanai.com/tools/cron-expression-parser/) - Preview eight upcoming runs of a five- or six-field cron schedule in a selected time zone and UTC, including changes across daylight saving time. 🆓
+
+### CSS & HTML Tools
+
+- [MinifyAssets CSS Minifier](https://minifyassets.com/css-minifier) - Removes whitespace and comments and shortens colors and zeros in your browser, without uploading your CSS or reordering its rules. 🆓
 
 ### Diff Tools
 
@@ -108,6 +114,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [FreeToolWise MCP Config Validator](https://www.freetoolwise.com/tools/mcp-config-validator) - Validates mcp.json for Claude, Cursor and VS Code, flags wrong args/env types and hardcoded secrets, and masks keys before you share. Runs locally. 🆓
 - [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
 - [NitroSERP RFC 9309 Robots.txt Tester](https://www.nitroserp.com/tools/robots-txt-tester) - Tests robots.txt rules against URLs using RFC 9309 longest-match precedence and wildcard matching for Googlebot, Bingbot, and AI search crawlers. 🆓
+- [Sigzen AI Crawler Check](https://sigzenai.com/free-tools/ai-crawler-check) - Checks a site's robots.txt against 16 named AI crawlers and shows, bot by bot, whether each may crawl and the rule that decides it. 🆓
 - [SpideyData Schema Markup Validator](https://kieapi.com/tools/schema-markup-validator) - Paste JSON-LD or HTML to check schema markup and see errors, warnings and fixes for common schema types. 🆓
 
 ### Generators
@@ -164,6 +171,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [RegExr](https://regexr.com/) - RegExr is a HTML/JS based tool for creating, testing, and learning about Regular Expressions. 🆓 ⭐ [🔓](https://github.com/gskinner/regexr/)
 - [FLXCode Regex Tester](https://flxcode.com/regex-tester/) - Test JavaScript regular expressions with live matches, groups, flags and a replace preview, all in the browser. 🆓
+- [MinifyAssets Regex Tester](https://minifyassets.com/regex-tester) - Tests JavaScript regex in your browser with live matches, positions and capture groups. A worker with a 2-second timeout stops runaway patterns. 🆓
 - [NitroSERP GSC RE2 Regex Generator](https://www.nitroserp.com/tools/gsc-regex-generator) - Visual builder for RE2-compliant regular expressions for Google Search Console query and URL filters, with live match testing and 4,096-character validation. 🆓
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
 - [Regex Tester](https://codigoaoponto.com/en/tools/regex-tester) - Test JavaScript regular expressions with live match highlighting and capture groups. 🆓
