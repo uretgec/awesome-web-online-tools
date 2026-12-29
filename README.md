@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**148 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**149 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -14,7 +14,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (11)
+  - [Converters](#converters) (12)
   - [Crontab](#crontab) (3)
   - [CSS & HTML Tools](#css--html-tools) (1)
   - [Diff Tools](#diff-tools) (6)
@@ -61,6 +61,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [4Dev MOV to MP4](https://4dev.net/mov-to-mp4) - Convert iPhone MOV videos up to 2 GB to MP4 in the browser, lossless or re-encoded to H.264, with trimming. No upload, no sign-up. 💰
 - [4Dev MP4 to MP3](https://4dev.net/mp4-to-mp3) - Extract MP3 audio from videos up to 2 GB in the browser, with trimming and bitrate choice. No upload, no sign-up. 💰
+- [Anyshim URL to Markdown](https://anyshim.com/en/url-to-markdown) - Converts public web pages to Markdown with source links in your browser, using a cloud gateway when needed to fetch a page. 🆓
 - [cv.cm Chmod Calculator](https://cv.cm/en/chmod/) - Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command. 🆓
 - [E-Labs Video to Frames](https://www.elabsai.com/tools/video-to-frames/) - Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded. 🆓
 - [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
