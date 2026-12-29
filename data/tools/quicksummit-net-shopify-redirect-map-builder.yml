@@ -1,0 +1,9 @@
+name: "QuickSummit Shopify Redirect Map Builder"
+url: https://quicksummit.net/shopify-redirect-map-builder/
+category: converters
+description: "Match old product paths to Shopify handles by SKU and export two CSVs, one for draft redirects and one for paths that need review."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: mkhaytman87
