@@ -7,7 +7,27 @@ labels:
 body:
 - type: markdown
   attributes:
-    value: 'Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically. We list the specific tools you like and use, one entry per tool: please do not submit collections of tools. Crypto, trading, gambling and adult sites are out of scope. One website can have at most 3 tools in the list: please submit only your best ones, further ones are closed automatically.'
+    value: 'Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically.
+
+
+      **Please read this first, so you do not spend time on a submission we cannot accept:**
+
+
+      - **Scope:** web tools for developers and designers. Marketing, business and social media tools are off-topic, and so are crypto, blockchain, trading, gambling and adult sites.
+
+      - **Language:** the interface must be available in English.
+
+      - **Price:** free or freemium. The core features must work without paying and without an account.
+
+      - **One specific tool per submission,** linked to its own page. No collections of tools or all-in-one sites.
+
+      - **Originals only:** copies and forks of someone else''s tool are not listed.
+
+      - **Shared hosting:** a site on github.io, vercel.app, pages.dev or similar must link its source code repository.
+
+      - **At most 3 tools from one website.** Please submit only your best ones, further ones are closed automatically.
+
+      - **New domains:** we prefer domains older than 90 days. A younger one may have to wait.'
 - type: input
   id: name
   attributes:
@@ -105,7 +125,7 @@ body:
   id: client_side
   attributes:
     label: Processes data in the browser only?
-    description: Does your input stay in your browser?
+    description: Does your input stay in your browser? If you are the maker or owner, please answer Yes or No.
     options:
     - 'Yes'
     - 'No'
