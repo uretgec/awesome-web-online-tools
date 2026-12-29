@@ -1,0 +1,9 @@
+name: "Anyshim URL to Markdown"
+url: https://anyshim.com/en/url-to-markdown
+category: converters
+description: "Converts public web pages to Markdown with source links in your browser, using a cloud gateway when needed to fetch a page."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: yoandaso
