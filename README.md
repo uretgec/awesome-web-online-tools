@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**148 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/
+**148 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -306,4 +306,4 @@ Found something broken, unsafe or misleading, or do you own a listed site and wa
 
 ## License
 
-No License.
+The code is under the [MIT License](LICENSE). The list itself (everything in `data/`, and the README and `tools.json` generated from it) is dedicated to the public domain under [CC0 1.0](data/LICENSE). The listed tools, their names and trademarks belong to their owners.
