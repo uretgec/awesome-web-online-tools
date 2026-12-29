@@ -30,10 +30,23 @@ CHECKS = [
     "The site has no adult, gambling or other illegal content",
     "I searched the list and this tool is not already in it",
 ]
-INTRO = ("Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security "
-         "reputation) and then reviewed by a maintainer. Nothing is merged automatically. "
-         "We list the specific tools you like and use, one entry per tool: please do not submit collections of tools. "
-         "Crypto, trading, gambling and adult sites are out of scope.")
+
+
+def intro():
+    """Everything that can get a submission refused, told before the form is filled in."""
+    cfg = settings.load()
+    return f"""Thanks for contributing! Your submission is checked automatically (site reachable, HTTPS, security reputation) and then reviewed by a maintainer. Nothing is merged automatically.
+
+**Please read this first, so you do not spend time on a submission we cannot accept:**
+
+- **Scope:** web tools for developers and designers. Marketing, business and social media tools are off-topic, and so are crypto, blockchain, trading, gambling and adult sites.
+- **Language:** the interface must be available in English.
+- **Price:** free or freemium. The core features must work without paying and without an account.
+- **One specific tool per submission,** linked to its own page. No collections of tools or all-in-one sites.
+- **Originals only:** copies and forks of someone else's tool are not listed.
+- **Shared hosting:** a site on github.io, vercel.app, pages.dev or similar must link its source code repository.
+- **At most {cfg['max_per_host']} tools from one website.** Please submit only your best ones, further ones are closed automatically.
+- **New domains:** we prefer domains older than {cfg['young_domain_days']} days. A younger one may have to wait."""
 
 
 def _input(id_, key, desc, placeholder, required=True):
@@ -44,8 +57,7 @@ def _input(id_, key, desc, placeholder, required=True):
 
 def form(category_names):
     body = [
-        {"type": "markdown", "attributes": {"value": INTRO + f" One website can have at most {settings.load()['max_per_host']} tools in the list: "
-                                                             "please submit only your best ones, further ones are closed automatically."}},
+        {"type": "markdown", "attributes": {"value": intro()}},
         _input("name", "name", "The name of the one specific tool you use, not of a collection of tools.", "TinyPNG"),
         _input("url", "url", "Link directly to the tool's own page (not a homepage with many tools, a post on another platform, or a short link). Must start with https://", "https://example.com/tool"),
         {"type": "dropdown", "id": "category",
@@ -60,7 +72,7 @@ def form(category_names):
         _input("repo", "repo", "Link to the source code (GitHub, GitLab, Codeberg or Bitbucket). Required if the site runs on shared hosting such as github.io, vercel.app, pages.dev or railway.app.",
                "https://github.com/owner/repo", False),
         {"type": "dropdown", "id": "client_side",
-         "attributes": {"label": L["client_side"], "description": "Does your input stay in your browser?",
+         "attributes": {"label": L["client_side"], "description": "Does your input stay in your browser? If you are the maker or owner, please answer Yes or No.",
                         "options": CLIENT_OPTIONS}, "validations": {"required": False}},
         {"type": "dropdown", "id": "relation",
          "attributes": {"label": L["relation"], "description": "Makers and users are equally welcome. Please answer honestly.",

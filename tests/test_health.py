@@ -1,6 +1,7 @@
 import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).resolve().parent)); import _defaults  # noqa: E401  pins default settings
 import json, os, sys, tempfile, unittest
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import checklib as C
@@ -74,6 +75,31 @@ class LooksDown(unittest.TestCase):
         self.assertTrue(r.looks_down); self.assertFalse(r.availability_fail)
         A.accept(r, ["content"]); self.assertFalse(r.looks_down)
         self.assertFalse(res().looks_down)
+
+
+class LookupFailed(unittest.TestCase):
+    """The weekly run follows the same rule: a failed safety lookup is not a PASS, but it is no finding to report either."""
+    def week(self, **env):
+        def fake(url, session=None):
+            r = C.Result(url=url, final_url=url, status=200, title="T", checked_at="t")
+            r.add("reachable", "pass", "HTTP 200", "availability"); return r
+        tmp = tempfile.mkdtemp()
+        tools = {i: {"url": f"https://{i}.test/", "accepted": []} for i in ("a", "b")}
+        argv = ["x", "--health", f"{tmp}/h.json", "--report", f"{tmp}/r.md", "--status", f"{tmp}/s.json"]
+        with mock.patch.object(C, "check_basic", fake), mock.patch.object(A, "load_tools", lambda only=None: tools), \
+             mock.patch.object(C, "gsb_lookup", side_effect=OSError("x")), mock.patch.object(C.VirusTotal, "report", side_effect=OSError("x")), \
+             mock.patch.object(sys, "argv", argv), mock.patch.dict(os.environ):
+            os.environ.pop("VT_API_KEY", None); os.environ.pop("GSB_API_KEY", None); os.environ.update(env)
+            A.main()
+        health = json.loads(Path(f"{tmp}/h.json").read_text())["tools"]
+        self.assertEqual(json.loads(Path(f"{tmp}/s.json").read_text())["attention"], 0)
+        return [health[i]["verdict"] for i in ("a", "b")]
+
+    def test_safe_browsing_error_covers_every_tool(self):
+        self.assertEqual(self.week(GSB_API_KEY="k"), ["warn", "warn"])
+
+    def test_virustotal_error_marks_the_tool_it_failed_on(self):
+        self.assertEqual(self.week(VT_API_KEY="k"), ["warn", "pass"])       # "b" was never sent, like any tool over the weekly quota
 
 
 class Lifecycle(unittest.TestCase):

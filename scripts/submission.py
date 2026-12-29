@@ -34,7 +34,7 @@ REPO_HOSTS = {"github.com", "gitlab.com", "codeberg.org", "bitbucket.org"}
 MARKER = "<!-- tool-check -->"
 
 
-TOPIC_MESSAGE = ("This list is about general-purpose web tools. Sites about crypto, blockchain, trading, gambling or adult content are "
+TOPIC_MESSAGE = ("This list is about web tools for developers and designers. Sites about crypto, blockchain, trading, gambling or adult content are "
                  "outside its scope and are not accepted. You are welcome to submit a different tool.")
 HOST_MESSAGE = ("This link points to a page on {host}, a site that hosts other people's posts, shared chats, videos, apps or short links. "
                 "Please submit the tool's own website (its own domain or the maker's project page) instead.")

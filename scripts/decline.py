@@ -22,7 +22,7 @@ LABELS = {
     "declined: policy": ("B60205", "it does not fit the content policy of the list (the core of the tool must be free to use, work over "
                                    "HTTPS, and have no adult, gambling or other illegal content)"),
     "declined: off-topic": ("B60205", "it is outside the scope of the list, which focuses on web tools for developers and designers. "
-                            "Crypto, blockchain, trading, gambling and adult sites are not accepted"),
+                            "Marketing, business and social media tools, and crypto, blockchain, trading, gambling and adult sites are not accepted"),
     "declined: duplicate": ("B60205", "a very similar tool is already in the list, or this website already has the maximum number of entries"),
 }
 

@@ -3,3 +3,5 @@
 __pycache__
 MIGRATION_NOTES.md
 site/
+.claude
+CLAUDE.md

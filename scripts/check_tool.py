@@ -18,7 +18,7 @@ def run(url, use_gsb=True, use_vt=True, session=None):
             try:
                 C.apply_gsb(res, C.gsb_lookup([url, res.final_url or url], gkey, session))
             except Exception as e:
-                res.add("safe-browsing", "info", f"lookup failed ({type(e).__name__})")
+                C.lookup_failed(res, "safe-browsing", "Google Safe Browsing", e)
         else:
             res.add("safe-browsing", "skip", "GSB_API_KEY not set")
     if use_vt:
@@ -26,7 +26,7 @@ def run(url, use_gsb=True, use_vt=True, session=None):
             try:
                 C.apply_vt(res, C.VirusTotal(vkey, session).report(res.final_url or url), res.final_url or url)
             except Exception as e:
-                res.add("virustotal", "info", f"lookup failed ({type(e).__name__})")
+                C.lookup_failed(res, "virustotal", "VirusTotal", e)
         elif not vkey:
             res.add("virustotal", "skip", "VT_API_KEY not set")
     return res

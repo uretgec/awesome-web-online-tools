@@ -433,7 +433,7 @@ def check_basic(url, session=None):
             lvl = "warn" if days < SETTINGS["cert_warn_days"] else "pass"
             res.add("tls", lvl, f"certificate valid, {days} days left", "availability")
         except Exception:
-            res.add("tls", "info", "could not read certificate expiry")
+            res.add("tls", "warn", "could not read when the certificate expires; a maintainer will check it by hand")
     else:
         res.add("https", "fail", "final page is served over plain http (no https available)", "policy")
 
@@ -463,6 +463,11 @@ def check_basic(url, session=None):
 
     check_domain(res, p.hostname, fp.hostname, session)
     return res
+
+
+def lookup_failed(res, check, service, err):
+    """A safety lookup that was tried but gave no answer: never a PASS. (A missing API key only skips the check.)"""
+    res.add(check, "warn", f"{service} did not answer ({type(err).__name__}), so this check could not be done; a maintainer will do it by hand")
 
 
 # ---------- Google Safe Browsing (Lookup API v4) ----------
@@ -580,7 +585,7 @@ def _host_reg(url):
 def apply_vt(res, rep, url):
     link = "https://www.virustotal.com/gui/url/" + hashlib.sha256(url.encode()).hexdigest()
     if rep is None:
-        res.add("virustotal", "info", f"scan still running; see {link}")
+        res.add("virustotal", "warn", f"the scan did not finish in time; a maintainer will check the result by hand ({link})")
         return
     stats, results = rep.get("stats", {}), rep.get("results") or {}
     flagged = {n: v.get("category") for n, v in results.items() if v.get("category") in ("malicious", "suspicious")}

@@ -139,7 +139,9 @@ def main():
             for r in results.values():
                 C.apply_gsb(r, matches)
         except Exception as e:
-            print(f"Safe Browsing lookup failed ({type(e).__name__}); skipped")
+            print(f"Safe Browsing lookup failed ({type(e).__name__})")
+            for r in results.values():
+                C.lookup_failed(r, "safe-browsing", "Google Safe Browsing", e)
     vt_done = set()
     if vkey and not a.no_vt:
         vt = C.VirusTotal(vkey, session)
@@ -152,6 +154,7 @@ def main():
                 vt_done.add(i)
             except Exception as e:
                 print(f"VirusTotal failed for {i} ({type(e).__name__}); stopping VT for this run")
+                C.lookup_failed(r, "virustotal", "VirusTotal", e)
                 break
 
     for i, r in results.items():

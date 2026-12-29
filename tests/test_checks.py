@@ -2,11 +2,13 @@ import sys as _sys, pathlib as _pl; _sys.path.insert(0, str(_pl.Path(__file__).r
 import json, os, ssl, subprocess, sys, tempfile, threading, unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 from pathlib import Path
+from unittest import mock
 
 os.environ["CHECK_ALLOW_PRIVATE"] = "1"
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 import requests
 import checklib as C
+import check_tool
 
 PAGES = {
     "/ok": ("text/html", "<html><title>Hello Tool</title><body>" + "word " * 100 + "</body></html>", {}),
@@ -124,6 +126,37 @@ class NotVerifiedByUs(unittest.TestCase):
         self.assertTrue(find(r, "unverified", "warn")); self.assertNotEqual(r.verdict, "pass")
 
 
+class LookupFailed(unittest.TestCase):
+    """A safety lookup that was tried but gave no answer must never come out as PASS."""
+    def setUp(self):
+        def fake(url, session=None):
+            r = C.Result(url=url, final_url=url, status=200)
+            r.add("reachable", "pass", "HTTP 200", "availability"); return r
+        for p in (mock.patch.object(C, "check_basic", fake), mock.patch.dict(os.environ)):
+            p.start(); self.addCleanup(p.stop)
+        os.environ.pop("GSB_API_KEY", None); os.environ.pop("VT_API_KEY", None)
+
+    def test_safe_browsing_error_means_review(self):
+        os.environ["GSB_API_KEY"] = "k"
+        with mock.patch.object(C, "gsb_lookup", side_effect=requests.ConnectionError("secret detail")):
+            r = check_tool.run("https://a.test/")
+        self.assertTrue(find(r, "safe-browsing", "warn")); self.assertEqual(r.verdict, "warn")
+        self.assertNotIn("secret detail", C.markdown(r))
+
+    def test_virustotal_error_means_review(self):
+        os.environ["VT_API_KEY"] = "k"
+        with mock.patch.object(C.VirusTotal, "report", side_effect=requests.HTTPError("500")):
+            r = check_tool.run("https://a.test/")
+        self.assertTrue(find(r, "virustotal", "warn")); self.assertEqual(r.verdict, "warn")
+
+    def test_unfinished_virustotal_scan_means_review(self):
+        r = C.Result(url="https://a.test/"); C.apply_vt(r, None, r.url)
+        self.assertTrue(find(r, "virustotal", "warn")); self.assertEqual(r.verdict, "warn")
+
+    def test_missing_keys_only_skip_the_check(self):
+        self.assertEqual(check_tool.run("https://a.test/").verdict, "pass")     # both keys are optional
+
+
 class Safety(unittest.TestCase):
     def setUp(self): C.ALLOW_PRIVATE = False
     def tearDown(self): C.ALLOW_PRIVATE = True
@@ -150,6 +183,17 @@ class Tls(unittest.TestCase):
         r = C.check_basic(f"https://localhost:{srv.server_port}/ok", requests.Session())
         self.assertTrue(find(r, "tls", "fail")); self.assertTrue(r.security_flag)
         self.assertIn("self-signed", find(r, "tls", "fail")[0].message)
+
+    def test_unreadable_certificate_expiry_means_review(self):
+        d = tempfile.mkdtemp()
+        subprocess.run(["openssl", "req", "-x509", "-newkey", "rsa:2048", "-nodes", "-keyout", f"{d}/k.pem",
+                        "-out", f"{d}/c.pem", "-days", "2", "-subj", "/CN=localhost"], check=True, capture_output=True)
+        srv = serve((f"{d}/c.pem", f"{d}/k.pem"))
+        s = requests.Session(); s.verify = False; s.trust_env = False
+        with mock.patch.object(C, "domain_age_days", lambda host, session: 4000), \
+             mock.patch.object(C, "cert_days_left", side_effect=OSError("timed out")):
+            r = C.check_basic(f"https://localhost:{srv.server_port}/ok", s)
+        self.assertTrue(find(r, "tls", "warn")); self.assertEqual(r.verdict, "warn")
 
 
 class Upgrade(unittest.TestCase):

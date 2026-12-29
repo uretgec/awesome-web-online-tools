@@ -8,7 +8,8 @@ parked_min_chars: 300         # a page with less text than this looks parked or 
 max_third_party_scripts: 10   # more third-party script hosts than this looks ad heavy
 vt_malicious_fail: 1          # this many VirusTotal engines saying "malicious" = fail
 block_suites: true            # refuse submissions that are a collection of tools (all-in-one sites)
-max_per_host: 3               # most entries allowed from one website (github.io, vercel.app etc. are exempt)
+max_per_host: 3               # most entries allowed from one website (on github.io, vercel.app etc. each project site counts as its own website)
+shared_host_requires_repo: true   # sites on shared hosting (github.io, vercel.app...) must link their source repository
 
 # A tool NAME containing one of these words is refused: it is a collection, not one specific tool.
 # The same words are refused in a suggested new category name (no "Toolbox" or "Misc" buckets).

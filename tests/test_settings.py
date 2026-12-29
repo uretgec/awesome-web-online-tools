@@ -3,6 +3,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import yaml
 import build as B
 import checklib as C
 import settings as ST
@@ -23,7 +24,8 @@ def write(text):
 class Settings(unittest.TestCase):
     def test_repository_file_is_valid_and_complete(self):
         self.assertEqual(ST.validate(), [])
-        raw = ST.load(); self.assertEqual(set(raw), set(ST.DEFAULTS))
+        raw = yaml.safe_load(ST.PATH.read_text(encoding="utf-8"))      # the file itself: load() would fill in missing keys
+        self.assertEqual(set(raw), set(ST.DEFAULTS))
 
     def test_missing_file_and_missing_keys_use_defaults(self):
         self.assertEqual(ST.load(Path("/nonexistent/settings.yml")), ST.DEFAULTS)
@@ -180,6 +182,14 @@ class Suites(unittest.TestCase):
             self.assertTrue(any("hosts other people's" in e for e in run(url=u)["errors"]), u)
         for u in ("https://kit.chcbz.net/tools/json-pointer/", "https://dns.google/", "https://someone.github.io/tool", "https://notmedium.com/x", "https://x.com.example.org/t"):
             self.assertFalse(any("hosts other people's" in e for e in run(url=u)["errors"]), u)
+
+    def test_the_rules_are_told_before_submitting(self):
+        intro = F.form(["Regexp"])["body"][0]["attributes"]["value"]
+        guide = (Path(__file__).resolve().parent.parent / "CONTRIBUTING.md").read_text(encoding="utf-8")
+        for place in (intro, guide):
+            for rule in ("developers and designers", "marketing", "social media", "crypto", "gambling", "in English", "fork", "github.io"):
+                self.assertIn(rule, place.replace("Marketing", "marketing").replace("Crypto", "crypto"), rule)
+        self.assertIn("developers and designers", S.TOPIC_MESSAGE)
 
     def test_off_topic_sites_are_refused(self):
         for kw in (dict(name="Crypto Dashboard Pro"), dict(description="Track bitcoin prices and your portfolio live in one place"),
