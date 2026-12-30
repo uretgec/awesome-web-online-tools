@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**149 tools in 31 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**154 tools in 32 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -16,7 +16,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Color Tools](#color-tools) (2)
   - [Converters](#converters) (12)
   - [Crontab](#crontab) (3)
-  - [CSS & HTML Tools](#css--html-tools) (1)
+  - [CSS & HTML Tools](#css--html-tools) (2)
   - [Diff Tools](#diff-tools) (6)
   - [Document Tools](#document-tools) (6)
   - [Education Tools](#education-tools) (2)
@@ -26,10 +26,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Git Download](#git-download) (3)
   - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
+  - [LLM Infrastructure Tools](#llm-infrastructure-tools) (1)
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (7)
-  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (4)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (5)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Clipboard Sharing](#clipboard-sharing) (2)
@@ -38,7 +39,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (2)
-  - [Image Tools](#image-tools) (16)
+  - [Image Tools](#image-tools) (18)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -81,6 +82,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### CSS & HTML Tools
 
 - [MinifyAssets CSS Minifier](https://minifyassets.com/css-minifier) - Removes whitespace and comments and shortens colors and zeros in your browser, without uploading your CSS or reordering its rules. 🆓
+- [WebUtilBox CSS Gradient Generator](https://webutilbox.com/css-gradient-generator/) - Generates linear and radial CSS gradients from three colour stops and an angle, with live preview and prefix-free code copy in your browser. 🆓
 
 ### Diff Tools
 
@@ -153,6 +155,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [JSON to Table](https://json-to-table.com/) - Convert JSON data to a table. 🆓
 - [Toolnest Zone JSON Formatter](https://www.toolnestzone.com/tools/json-formatter/) - Free JSON formatter and validator: pretty-print, minify and check syntax errors, entirely in your browser. 🆓
 
+### LLM Infrastructure Tools
+
+- [AnonArk Llama 3.3 70B Memory Calculator](https://anonark.com/article-media/llama-70b-memory) - Estimate how many parallel Ollama chats fit in a GPU memory budget and compare waiting counts across three Llama 3.3 70B model files. 🆓
+
 ### Network Tools
 
 - [CIDR Calculator](https://jhooq.com/tools/cidr-calculator/) - IPv4 and IPv6 CIDR calculator: usable hosts, IP range to CIDR, overlap check, merge and VLSM split, with AWS, Azure and Google Cloud reserved addresses. 🆓
@@ -181,6 +187,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### Sprite Sheet & Game Dev Tools
 
 - [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
+- [One Million Tools Image Grid Splitter](https://onemilliontools.com/image/image-grid-splitter) - Split an icon sheet, sprite sheet or photo grid into separate PNGs, with adjustable cut lines and a ZIP download. 🆓
 - [Piskel](https://www.piskelapp.com/) - Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet. 🆓 [🔓](https://github.com/piskelapp/piskel)
 - [Sprite Rest Pivot Preview](https://mikekhaytman.com/projects/sprite-pivot/) - Preview a PNG sprite sheet original vs bottom-aligned to spot animation jitter, with per-frame pivot shifts and stepping. Export needs the paid editor. 💰
 - [Sprite sheet maker and cutter](https://www.mihaiserban.dev/tools/sprite-sheet/) - Pack pictures into one sprite sheet with CSS and JSON coordinates, or cut a sheet back into single PNG frames. 🆓
@@ -249,7 +256,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
+- [One Million Tools Image Compressor](https://onemilliontools.com/image/image-compressor) - Compresses JPEG and WebP by quality, and PNG with OxiPNG: separate optimisation-level and palette sliders, where palette 0 means true lossless. No upload. 🆓
 - [Picslimly JPEG Compressor](https://picslimly.com/compress-jpeg) - Free browser-based JPEG compressor with live quality slider, 50/70/85/90 presets, clipboard paste, and zero server uploads. 🆓
+- [Screenmint Scrolling GIF Maker](https://screenmint.dev/website-video/scrolling-gif/) - Turn a full-page screenshot into a five-second scrolling GIF in your browser, with a choice of frame shape and start and end positions. 🆓
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [Squoosh](https://squoosh.app/) - Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded. 🆓 [🔓](https://github.com/GoogleChromeLabs/squoosh)
 - [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
