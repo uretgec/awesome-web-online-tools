@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**156 tools in 34 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**158 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -32,6 +32,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Network Tools](#network-tools) (3)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (7)
+  - [Security Tools](#security-tools) (2)
   - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (5)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
@@ -193,6 +194,11 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Online Ctrl+H](https://ctrlh.pages.dev/) - Find and replace text in bulk with plain text or regex, match case, whole word and per-line mode, privately in your browser. 🆓
 - [Regex Tester](https://codigoaoponto.com/en/tools/regex-tester) - Test JavaScript regular expressions with live match highlighting and capture groups. 🆓
 - [regex101](https://regex101.com/) - Regex tester and debugger for PHP, PCRE, Python, Go and JavaScript. 🆓
+
+### Security Tools
+
+- [CVSS 3.1 Calculator](https://blueteamkit.com/cvss-calculator/) - Calculates CVSS 3.1 base and temporal scores from metrics or a pasted vector string, and gives you the vector to copy. 🆓
+- [Email Header Analyzer](https://blueteamkit.com/email-header-analyzer/) - Reads pasted email headers and shows the delivery path, SPF, DKIM and DMARC results, and spoofing red flags. 🆓
 
 ### Sprite Sheet & Game Dev Tools
 
