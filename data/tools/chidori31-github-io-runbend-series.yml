@@ -1,0 +1,10 @@
+name: "Runbend"
+url: https://chidori31.github.io/runbend/series/
+category: ci-cd-tools
+description: "Compare GitHub Actions runs in your browser and estimate how much sooner CI would finish if a job or step took half as long."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/chidori31/runbend
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: chidori31
