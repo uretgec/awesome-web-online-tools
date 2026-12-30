@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**154 tools in 32 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**156 tools in 34 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -13,6 +13,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [Web Online Tools](#web-online-tools)
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
+  - [CI & CD Tools](#ci--cd-tools) (1)
   - [Color Tools](#color-tools) (2)
   - [Converters](#converters) (12)
   - [Crontab](#crontab) (3)
@@ -24,6 +25,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Formatters & Validators](#formatters--validators) (5)
   - [Generators](#generators) (6)
   - [Git Download](#git-download) (3)
+  - [Hash & Encryption](#hash--encryption) (1)
   - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
   - [LLM Infrastructure Tools](#llm-infrastructure-tools) (1)
@@ -52,6 +54,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [PlotBed Studio](https://plot.deepfundai.com/) - Convert SVGs and Hershey fonts into zero-heat pen-plotter G-code with 2D safety zone checks and Z+15mm dry-run for 3D printers. 🆓
 - [Silhouette3D](https://uretgec.github.io/silhouette3D/) - Transform any image into 3D-printable STL, OBJ, 3MF, or STEP files with AI-powered background removal and real-time 3D preview. 🆓 [🔓](https://github.com/uretgec/silhouette3D)
+
+### CI & CD Tools
+
+- [Runbend](https://chidori31.github.io/runbend/series/) - Compare GitHub Actions runs in your browser and estimate how much sooner CI would finish if a job or step took half as long. 🆓 [🔓](https://github.com/chidori31/runbend)
 
 ### Color Tools
 
@@ -134,6 +140,10 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [DownGit](https://minhaskamal.github.io/DownGit/#/home) - Download or create a download link for any public GitHub directory or file. 🆓 [🔓](https://github.com/MinhasKamal/DownGit)
 - [Git Download Manager](https://gitdownloadmanager.com) - Download selected files and folders from public GitHub, Bitbucket and GitLab repos as a zip. 🆓
 - [GitZip](https://kinolien.github.io/gitzip/) - Download a sub-folder of a GitHub repository as a zip. 🆓 [🔓](https://github.com/KinoLien/gitzip)
+
+### Hash & Encryption
+
+- [Brute-Force Time Estimator](https://blueteamkit.com/brute-force-time-estimator/) - Counts possible passwords for a length and character set, and compares estimated brute-force times under different guessing speeds. 🆓
 
 ### JSON Formatter
 
