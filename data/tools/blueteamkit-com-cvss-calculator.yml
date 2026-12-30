@@ -1,0 +1,9 @@
+name: "CVSS 3.1 Calculator"
+url: https://blueteamkit.com/cvss-calculator/
+category: security-tools
+description: "Calculates CVSS 3.1 base and temporal scores from metrics or a pasted vector string, and gives you the vector to copy."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: wortos
