@@ -1,0 +1,9 @@
+name: "AnonArk Llama 3.3 70B Memory Calculator"
+url: https://anonark.com/article-media/llama-70b-memory
+category: llm-infrastructure-tools
+description: "Estimate how many parallel Ollama chats fit in a GPU memory budget and compare waiting counts across three Llama 3.3 70B model files."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: mkhaytman87
