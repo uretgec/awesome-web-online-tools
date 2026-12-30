@@ -1,0 +1,9 @@
+name: "WebUtilBox CSS Gradient Generator"
+url: https://webutilbox.com/css-gradient-generator/
+category: css-html-tools
+description: "Generates linear and radial CSS gradients from three colour stops and an angle, with live preview and prefix-free code copy in your browser."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-29'
+submitted_by: innovativeio0522
