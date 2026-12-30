@@ -81,9 +81,26 @@ class Recent(unittest.TestCase):
         self.assertEqual(items[0].findtext("pubDate"), "Fri, 02 Jan 2026 00:00:00 GMT")
         self.assertEqual((items[0].findtext("guid"), items[0].find("guid").get("isPermaLink")), ("awesome-web-online-tools:t02", "false"))
 
+    def test_page_links_to_the_statistics(self):
+        self.assertIn('href="stats.html"', B.render_site(CATS, self.tools(1))[0])
+
     def test_page_and_readme_point_to_the_feed(self):
         self.assertIn('type="application/rss+xml"', B.render_site(CATS, self.tools(1))[0])
         self.assertIn("feed.xml", B.render_readme(CATS, self.tools(1)))
+
+
+class TextFields(unittest.TestCase):
+    def test_a_login_read_as_a_number_is_reported(self):
+        import tempfile
+        from unittest import mock
+        tmp = Path(tempfile.mkdtemp()); (tmp / "tools").mkdir()
+        (tmp / "categories.yml").write_text('- {id: regexp, name: "Regexp", group: tools}\n')
+        tool = "name: X tool\nurl: https://x.example.com/\ncategory: regexp\ndescription: A test tool.\npricing: free\nstatus: active\nadded_at: '2026-01-01'\nsubmitted_by: "
+        with mock.patch.object(B, "DATA", tmp):
+            (tmp / "tools" / "x.yml").write_text(tool + "5322071\n")
+            self.assertTrue(any("submitted_by" in e and "quotes" in e for e in B.load()[2]))
+            (tmp / "tools" / "x.yml").write_text(tool + '"5322071"\n')
+            self.assertEqual(B.load()[2], [])
 
 
 class Disclaimer(unittest.TestCase):

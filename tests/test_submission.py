@@ -56,6 +56,13 @@ class Submission(unittest.TestCase):
             B.DATA = old
         self.assertEqual(errors, []); self.assertEqual(len(tools), len(real_tools) + 1)
 
+    def test_values_that_look_like_numbers_or_booleans_stay_text(self):
+        for login in ("5322071", "0123", "null", "no", "1e5", "octocat"):
+            d = dict(run()["data"], submitted_by=login, category=login)
+            y = yaml.safe_load(S.tool_yaml(d))
+            self.assertEqual((y["submitted_by"], y["category"]), (login, login))
+        self.assertIn("submitted_by: octocat\n", S.tool_yaml(run()["data"]))       # ordinary names keep the plain style
+
     def test_rejections(self):
         bad = [dict(url="http://colorthing.example.com"), dict(url="https://user:pw@x.example.com"), dict(url="javascript:alert(1)"),
                dict(description="short"), dict(description="x" * 161), dict(description="Visit https://spam.test now please ok"),

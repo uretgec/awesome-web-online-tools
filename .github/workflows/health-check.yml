@@ -36,9 +36,13 @@ jobs:
 
       - name: Load previous results
         run: |
-          if git ls-remote --exit-code --heads origin health-data >/dev/null 2>&1; then
+          # Exit code 2 means "no such branch". Any other error stops here: saving later would erase the history.
+          code=0; git ls-remote --exit-code --heads origin health-data >/dev/null || code=$?
+          if [ "$code" != 0 ] && [ "$code" != 2 ]; then echo "could not reach the health-data branch"; exit 1; fi
+          if [ "$code" = 0 ]; then
             git fetch --depth=1 origin health-data
             git show FETCH_HEAD:health.json > health.json || rm -f health.json
+            if git cat-file -e FETCH_HEAD:history.json 2>/dev/null; then git show FETCH_HEAD:history.json > history.json; fi
           fi
 
       - name: List waiting submissions and open questions
@@ -60,21 +64,31 @@ jobs:
           VT_LIMIT: ${{ inputs.vt_limit || '60' }}
         run: python scripts/check_all.py --health health.json --report report.md --summary summary.md --status status.json --waiting waiting.json --questions questions.json --vt-limit "$VT_LIMIT"
 
+      - name: Count submissions
+        continue-on-error: true   # numbers only: a problem here must not stop the health report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          gh issue list --repo "$REPO" --state all --label submission --limit 5000 --json number,author,state,stateReason,createdAt,labels,body > issues.json
+          python scripts/stats.py --issues issues.json --health health.json --status status.json --history history.json --summary stats.md
+
       - name: Job summary
         if: always()
         run: |
-          for f in summary.md report.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
+          for f in stats.md report.md summary.md; do [ -f "$f" ] && cat "$f" >> "$GITHUB_STEP_SUMMARY"; done
           true
 
       - name: Save results for the next run
         run: |
-          cp health.json /tmp/health.json
+          [ -f history.json ] || echo "[]" > history.json
+          cp health.json history.json /tmp/
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan health-data-new
           git rm -rf -q .
-          cp /tmp/health.json health.json
-          git add health.json
+          cp /tmp/health.json /tmp/history.json .
+          git add health.json history.json
           git commit -q -m "Weekly health results"
           git push --force origin HEAD:health-data
 
@@ -121,6 +135,8 @@ jobs:
           name: health
           path: |
             health.json
+            history.json
+            stats.md
             summary.md
             report.md
             status.json

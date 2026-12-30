@@ -72,6 +72,8 @@ def load():
         for k in REQUIRED:
             if not t.get(k):
                 errors.append(f"{where}: missing '{k}'")
+            elif k != "added_at" and not isinstance(t[k], str):
+                errors.append(f"{where}: '{k}' is not read as text; put quotes around it")
         if errors and any(e.startswith(where) for e in errors):
             continue
         if t["category"] not in cat_ids:
@@ -205,6 +207,7 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--check", action="store_true")
     ap.add_argument("--check-data", action="store_true", help="validate data/ only (README and form may be stale)")
+    ap.add_argument("--history", help="history.json of the weekly check, for the statistics page (optional)")
     args = ap.parse_args()
     cats, tools, errors, warnings = load()
     for w in warnings:
@@ -237,6 +240,8 @@ def main():
     (site / "index.html").write_text(page, encoding="utf-8")
     (site / "tools.json").write_text(json.dumps(payload, ensure_ascii=False, indent=1), encoding="utf-8")
     (site / "feed.xml").write_text(render_feed(cats, tools), encoding="utf-8")
+    import stats   # here, because stats.py itself imports this file
+    (site / "stats.html").write_text(stats.render_page(cats, tools, stats.load_history(args.history), datetime.date.today().isoformat()), encoding="utf-8")
     (site / ".nojekyll").write_text("")
     (site / "robots.txt").write_text("User-agent: *\nAllow: /\n")
     print(f"built README.md and site/ ({len(payload['tools'])} tools, {len(payload['categories'])} categories)")

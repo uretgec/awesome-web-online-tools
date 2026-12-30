@@ -6,4 +6,4 @@ pricing: freemium        # free | freemium
 client_side: true
 status: active      # active | archived
 added_at: '2026-12-11'
-submitted_by: 2017303100
+submitted_by: "2017303100"

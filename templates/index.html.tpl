@@ -80,7 +80,7 @@ footer p{max-width:95ch;margin:0 0 10px}
 
 @media (max-width:800px){
   .wrap{padding:0 16px 48px}
-  .top{flex-wrap:wrap;padding-top:14px}
+  .top{flex-wrap:wrap;gap:4px 14px;padding-top:14px}
   .top h1{flex:1}
   .top p{order:3;flex-basis:100%}
   .search input{font-size:24px}
@@ -105,6 +105,7 @@ footer p{max-width:95ch;margin:0 0 10px}
   <header class="top">
     <h1>Awesome Web Online Tools</h1>
     <p>For developers and designers. Nothing to install, every tool reviewed by a human.</p>
+    <a href="stats.html">Stats</a>
     <a href="{{ISSUE_URL}}" rel="noopener noreferrer">Submit a tool</a>
   </header>
   <div class="finder">

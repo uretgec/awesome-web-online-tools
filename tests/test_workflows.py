@@ -68,6 +68,18 @@ class Workflows(unittest.TestCase):
         t = text("health-check.yml")
         self.assertIn("--label question", t); self.assertIn("--questions questions.json", t); self.assertIn("questions_new", t)
 
+    def test_weekly_history_is_kept_and_never_blocks_the_health_check(self):
+        steps = {s.get("name"): s for s in yaml.safe_load(text("health-check.yml"))["jobs"]["check"]["steps"]}
+        self.assertIs(steps["Count submissions"]["continue-on-error"], True)
+        self.assertIn("history.json", steps["Load previous results"]["run"])
+        self.assertIn('"$code" != 2', steps["Load previous results"]["run"])       # a network error must not look like "no history yet"
+        self.assertIn("git add health.json history.json", steps["Save results for the next run"]["run"])
+
+    def test_site_is_published_again_with_the_weekly_numbers(self):
+        w = yaml.safe_load(text("pages.yml")); on = w.get("on") or w.get(True)
+        self.assertEqual(on["workflow_run"]["workflows"], [yaml.safe_load(text("health-check.yml"))["name"]])
+        self.assertIn("scripts/stats.py", on["push"]["paths"]); self.assertIn("--history history.json", text("pages.yml"))
+
     def test_readme_is_regenerated_on_its_own_branch_after_merge(self):
         t = text("readme-sync.yml")
         self.assertIn("bot/readme-sync", t); self.assertIn("signed_commit.py", t)

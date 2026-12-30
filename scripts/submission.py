@@ -221,14 +221,23 @@ def interpret(fields, checked, cats, tools, author, today=None):
             "maker": relation == F.RELATION[0], "author": author, "url_ok": p.scheme == "https" and bool(p.hostname)}
 
 
+def scalar(text):
+    """Plain YAML when that reads back as the same text, quoted when it would not (a login such as 5322071, null or no)."""
+    try:
+        plain = yaml.safe_load(f"k: {text}") == {"k": text}
+    except yaml.YAMLError:
+        plain = False
+    return text if plain else json.dumps(text, ensure_ascii=False)
+
+
 def tool_yaml(d):
-    L = [f"name: {json.dumps(d['name'], ensure_ascii=False)}", f"url: {d['url']}", f"category: {d['category']}",
+    L = [f"name: {json.dumps(d['name'], ensure_ascii=False)}", f"url: {scalar(d['url'])}", f"category: {scalar(d['category'])}",
          f"description: {json.dumps(d['description'], ensure_ascii=False)}", f"pricing: {d['pricing']}        # free | freemium"]
     if "client_side" in d:
         L.append(f"client_side: {'true' if d['client_side'] else 'false'}")
     if d.get("repo"):
-        L.append(f"repo: {d['repo']}")
-    L += ["status: active      # active | archived", f"added_at: '{d['added_at']}'", f"submitted_by: {d['submitted_by']}"]
+        L.append(f"repo: {scalar(d['repo'])}")
+    L += ["status: active      # active | archived", f"added_at: '{d['added_at']}'", f"submitted_by: {scalar(d['submitted_by'])}"]
     return "\n".join(L) + "\n"
 
 
@@ -354,7 +363,7 @@ def cmd_build(a):
     nc = info["new_category"]
     if nc:
         with open(B.DATA / "categories.yml", "a", encoding="utf-8") as f:
-            f.write(f"\n- id: {nc['id']}\n  name: {json.dumps(nc['name'], ensure_ascii=False)}\n  group: tools\n")
+            f.write(f"\n- id: {scalar(nc['id'])}\n  name: {json.dumps(nc['name'], ensure_ascii=False)}\n  group: tools\n")
         todo.append(f"- [ ] New category `{nc['id']}`: confirm its group (`tools` or `services`) in `data/categories.yml`")
     pr = [f"Closes #{a.issue}", "", f"Tool: {code(d['name'])} ({code(d['url'])})", f"Submitted by @{info['author']}"
           + (" (says they own or built it)" if info["maker"] else ""), "", "Checklist for the maintainer:"] + todo

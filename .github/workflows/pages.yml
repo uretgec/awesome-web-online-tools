@@ -5,7 +5,11 @@ name: Publish site
 on:
   push:
     branches: [master]
-    paths: ["data/**", "templates/**", "scripts/build.py", "scripts/formspec.py", ".github/workflows/pages.yml"]
+    paths: ["data/**", "templates/**", "scripts/build.py", "scripts/formspec.py", "scripts/stats.py", ".github/workflows/pages.yml"]
+  workflow_run:                       # the statistics page shows the numbers of the weekly check
+    workflows: ["Tool health check"]
+    types: [completed]
+    branches: [master]
   workflow_dispatch:
 
 permissions:
@@ -19,6 +23,7 @@ concurrency:
 
 jobs:
   build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -28,7 +33,10 @@ jobs:
           python-version: "3.12"
       - run: pip install -r scripts/requirements.txt
       - name: Build the site
-        run: python scripts/build.py
+        run: |
+          # Totals of the weekly check. Without them the statistics page only leaves out those sections.
+          if git fetch --depth=1 origin health-data 2>/dev/null; then git show FETCH_HEAD:history.json > history.json || rm -f history.json; fi
+          python scripts/build.py --history history.json
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:
