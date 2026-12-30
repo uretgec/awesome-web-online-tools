@@ -146,3 +146,7 @@
 - id: llm-infrastructure-tools
   name: "LLM Infrastructure Tools"
   group: tools
+
+- id: ci-cd-tools
+  name: "CI & CD Tools"
+  group: tools
