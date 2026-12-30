@@ -1,0 +1,9 @@
+name: "One Million Tools Image Grid Splitter"
+url: https://onemilliontools.com/image/image-grid-splitter
+category: sprite-sheet-game-dev-tools
+description: "Split an icon sheet, sprite sheet or photo grid into separate PNGs, with adjustable cut lines and a ZIP download."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: lucas-project
