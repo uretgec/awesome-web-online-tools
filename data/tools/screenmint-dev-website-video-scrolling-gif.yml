@@ -1,0 +1,9 @@
+name: "Screenmint Scrolling GIF Maker"
+url: https://screenmint.dev/website-video/scrolling-gif/
+category: image-optimizer
+description: "Turn a full-page screenshot into a five-second scrolling GIF in your browser, with a choice of frame shape and start and end positions."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: dimaino
