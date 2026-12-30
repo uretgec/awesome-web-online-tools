@@ -1,0 +1,9 @@
+name: "One Million Tools Image Compressor"
+url: https://onemilliontools.com/image/image-compressor
+category: image-optimizer
+description: "Compresses JPEG and WebP by quality, and PNG with OxiPNG: separate optimisation-level and palette sliders, where palette 0 means true lossless. No upload."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: lucas-project
