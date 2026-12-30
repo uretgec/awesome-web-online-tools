@@ -150,3 +150,7 @@
 - id: ci-cd-tools
   name: "CI & CD Tools"
   group: tools
+
+- id: security-tools
+  name: "Security Tools"
+  group: tools
