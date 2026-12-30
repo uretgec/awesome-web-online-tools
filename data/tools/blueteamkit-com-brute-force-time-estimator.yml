@@ -1,0 +1,9 @@
+name: "Brute-Force Time Estimator"
+url: https://blueteamkit.com/brute-force-time-estimator/
+category: hash-encryption
+description: "Counts possible passwords for a length and character set, and compares estimated brute-force times under different guessing speeds."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-30'
+submitted_by: wortos
