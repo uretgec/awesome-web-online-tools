@@ -1,0 +1,9 @@
+name: "Domain Age Checker"
+url: https://scrapingrabbit.com/free-tools/domain-age-checker
+category: dns-check
+description: "See when a domain was registered and how old it is, from RDAP or WHOIS, for one domain or up to 10 at once with CSV copy."
+pricing: freemium        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: pushkarsingh32
