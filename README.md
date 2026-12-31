@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**158 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**168 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -18,31 +18,31 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Converters](#converters) (12)
   - [Crontab](#crontab) (3)
   - [CSS & HTML Tools](#css--html-tools) (2)
-  - [Diff Tools](#diff-tools) (6)
-  - [Document Tools](#document-tools) (6)
+  - [Diff Tools](#diff-tools) (7)
+  - [Document Tools](#document-tools) (7)
   - [Education Tools](#education-tools) (2)
   - [Encoders & Decoders](#encoders--decoders) (2)
-  - [Formatters & Validators](#formatters--validators) (5)
-  - [Generators](#generators) (6)
+  - [Formatters & Validators](#formatters--validators) (8)
+  - [Generators](#generators) (7)
   - [Git Download](#git-download) (3)
   - [Hash & Encryption](#hash--encryption) (1)
   - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
   - [LLM Infrastructure Tools](#llm-infrastructure-tools) (1)
-  - [Network Tools](#network-tools) (3)
+  - [Network Tools](#network-tools) (4)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (7)
   - [Security Tools](#security-tools) (2)
-  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (5)
+  - [Sprite Sheet & Game Dev Tools](#sprite-sheet--game-dev-tools) (6)
 - [Web Online Services](#web-online-services)
   - [Avatar Generator](#avatar-generator) (3)
   - [Clipboard Sharing](#clipboard-sharing) (2)
   - [Cron Jobs](#cron-jobs) (2)
-  - [Dns Check](#dns-check) (7)
+  - [Dns Check](#dns-check) (8)
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (2)
-  - [Image Tools](#image-tools) (18)
+  - [Image Tools](#image-tools) (19)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -99,6 +99,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [CSV Key Diff by Order Check](https://lz020316.github.io/order-check/csv-diff.html) - Compare CSVs by one or more key columns, trace changed values to their source lines and export a filtered report without uploading files. 🆓
 - [Prism translation JSON comparison](https://thamaraiselvans2005.github.io/prism/#catalog-demo) - Compare two translation JSON files locally to find missing keys, empty translations and changed placeholders. 🆓 [🔓](https://github.com/ThamaraiselvanS2005/prism)
 - [QuickSummit Redirect Map Checker](https://quicksummit.net/redirect-map-checker/) - Compare a current redirect CSV with a proposed import to find added, changed and retained paths and detect loops across both files. 🆓
+- [TwinPeek](https://madebynight.github.io/twinpeek/) - Compare local videos frame by frame or inspect screenshots in your browser and export a visual diff or offline report (source-available, MITNC-1.1). 🆓 [🔓](https://github.com/MadebyNight/twinpeek)
 
 ### Document Tools
 
@@ -108,6 +109,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Merge PPT Online](https://aippt.org/merge-ppt) - Combine several PowerPoint files into one presentation in your browser, keeping slides editable and without uploading files. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
 - [PDF tables to CSV and XLSX](https://www.mihaiserban.dev/tools/pdf-tables/) - Turn the tables in a PDF into CSV or XLSX, with column lines you can correct before saving. 🆓
 - [PPT Compressor](https://aippt.org/compress-ppt) - Reduce PPTX file size in your browser by recompressing slide images while keeping text, shapes and notes editable. 🆓 [🔓](https://github.com/dunwar/pptx-merge)
+- [ToolConv PDF Compressor](https://toolconv.com/tools/compress-pdf/) - Compresses PDFs locally by rebuilding pages as JPEG images, with three presets or a target size in MB. Text becomes unselectable; links and forms are lost. 🆓
 
 ### Education Tools
 
@@ -121,6 +123,9 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### Formatters & Validators
 
+- [AnonArk AI Evaluation CSV Checker](https://anonark.com/article-media/check-eval-csv) - Validate two scored AI test runs by case ID. Find missing cases, duplicate IDs and changed expected answers even when both CSVs have the same row count. 🆓
+- [AssetTrail](https://xming5432-collab.github.io/assettrail/) - Check a site build folder or ZIP for missing files, filename case mismatches and paths that break when deployed in a subdirectory. 🆓 [🔓](https://github.com/xming5432-collab/assettrail)
+- [CSV UTF-8 BOM Checker](https://pulpokits.com/csv-utf-8-bom-checker/) - Inspects a CSV's opening bytes for a UTF-8 BOM, shows the first header with and without the marker, and separates record endings from quoted ones. 🆓
 - [FreeToolWise MCP Config Validator](https://www.freetoolwise.com/tools/mcp-config-validator) - Validates mcp.json for Claude, Cursor and VS Code, flags wrong args/env types and hardcoded secrets, and masks keys before you share. Runs locally. 🆓
 - [NitroSERP JSON-LD Schema Markup Validator](https://www.nitroserp.com/tools/schema-markup-validator) - Extracts and validates JSON-LD structured data blocks from raw JSON or HTML, catching syntax errors, missing BreadcrumbList items, and schema issues. 🆓
 - [NitroSERP RFC 9309 Robots.txt Tester](https://www.nitroserp.com/tools/robots-txt-tester) - Tests robots.txt rules against URLs using RFC 9309 longest-match precedence and wildcard matching for Googlebot, Bingbot, and AI search crawlers. 🆓
@@ -131,6 +136,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [BizGoat Changelog Entry Writer](https://bizgoat.io/tools/changelog-writer) - Turn a few lines about a release into a Markdown changelog entry, a 280-character post and a thank-you note for users who asked. 🆓
 - [Design Pattern Generator](https://www.mihaiserban.dev/design-pattern-generator/) - Design perforated metal panels with adjustable cutouts and fades, then export DXF, SVG or PDF for laser cutting. 🆓
+- [Etoolio OpenAPI to MCP Server Generator](https://etoolio.com/tools/openapi-to-mcp) - Turns an OpenAPI or Swagger file into a TypeScript MCP server with one typed tool per endpoint, and lists anything it could not convert. 🆓
 - [PagalHo QR Code Generator](https://www.pagalho.co.uk/qr-code-generator) - Create static QR codes for links, text or WiFi logins in your browser, with custom colours and PNG download, no sign-up. 🆓
 - [Strong Password Generator](https://z-ax.com/passwordgen/) - Generates random passwords (8-64 chars) with crypto.getRandomValues, optional look-alike exclusion and an entropy estimate in bits. Nothing is sent. 🆓
 - [systemd Service File Generator](https://coldwa.st/systemd-service-generator.html) - Builds a systemd .service unit for Node.js, Python, Go or Java apps and flags relative paths, shell syntax and secrets in Environment= before you install it. 🆓
@@ -174,6 +180,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [CIDR Calculator](https://jhooq.com/tools/cidr-calculator/) - IPv4 and IPv6 CIDR calculator: usable hosts, IP range to CIDR, overlap check, merge and VLSM split, with AWS, Azure and Google Cloud reserved addresses. 🆓
 - [cv.cm Subnet Calculator](https://cv.cm/en/cidr/) - IPv4 subnet calculator: network, broadcast, netmask, wildcard, host range and counts from CIDR or a netmask, plus IP range to CIDR blocks. 🆓
+- [Godafe IPv6 Address Checker](https://www.godafe.com/ipv6-checker/) - Validate IPv6 syntax locally, expand compressed addresses to eight hexadecimal groups, and view the normalized form; does not test connectivity. 🆓
 - [WireGuard AllowedIPs Calculator](https://www.vpnsmith.com/en/tools/wireguard-allowedips-calculator) - Computes the WireGuard AllowedIPs line that routes everything except your LAN, private ranges or one IP, plus a ready peer block and route checks. 🆓
 
 ### Online Editor
@@ -204,6 +211,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [FrameSprite Free Sprite Sheet Tools](https://www.framesprite.com/tools/sprite-sheet) - Zero-install browser sprite sheet slicer, packer, animation previewer, and 2D tilemap builder with PNG/GIF/WebP export. 💰
 - [One Million Tools Image Grid Splitter](https://onemilliontools.com/image/image-grid-splitter) - Split an icon sheet, sprite sheet or photo grid into separate PNGs, with adjustable cut lines and a ZIP download. 🆓
+- [Palette Swapper](https://atelier10e.github.io/agents-web/agent-a/palette-swap/) - Recolor pixel-art sprites: remap colors, apply a Lospec palette (.hex/.gpl), lock colors and export every variant as PNG in one ZIP. 🆓 [🔓](https://github.com/Atelier10e/agents-web)
 - [Piskel](https://www.piskelapp.com/) - Draw pixel art and animated sprites in the browser, preview the animation and export as PNG, GIF or a sprite sheet. 🆓 [🔓](https://github.com/piskelapp/piskel)
 - [Sprite Rest Pivot Preview](https://mikekhaytman.com/projects/sprite-pivot/) - Preview a PNG sprite sheet original vs bottom-aligned to spot animation jitter, with per-frame pivot shifts and stepping. Export needs the paid editor. 💰
 - [Sprite sheet maker and cutter](https://www.mihaiserban.dev/tools/sprite-sheet/) - Pack pictures into one sprite sheet with CSS and JSON coordinates, or cut a sheet back into single PNG frames. 🆓
@@ -233,6 +241,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [12happy DNS propagation checker](https://www.12hpy.com/tools/dns-propagation-checker) - Compare your nameservers answer with Google, Cloudflare and Quad9 from New York, Amsterdam and Tel Aviv to see if a DNS change has propagated. 🆓
 - [DNS Leak Check](https://tools.thecitedbrand.com/dns-leak-check/) - Free browser-based DNS leak check that shows your visible IP and DNS information and links to full resolver tests, with no sign-up. 🆓
 - [DNSMap](https://dnsmap.io/) - Check the current IP of a domain from many DNS resolvers worldwide. 🆓
+- [Domain Age Checker](https://scrapingrabbit.com/free-tools/domain-age-checker) - See when a domain was registered and how old it is, from RDAP or WHOIS, for one domain or up to 10 at once with CSV copy. 💰
 - [Google Public DNS](https://dns.google/) - Google Public DNS lookup. 🆓
 - [ViewDNS.info](https://viewdns.info/) - Collection of DNS-related tools. 🆓
 
@@ -278,6 +287,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [SnapShrink](https://getsnapshrink.com/) - Compress and convert images in batches entirely in your browser — no uploads — with a mode that aims for under a target file size. 💰
 - [Squoosh](https://squoosh.app/) - Compresses and resizes images entirely in your browser with a before/after comparison and codec settings; open source, no signup, nothing uploaded. 🆓 [🔓](https://github.com/GoogleChromeLabs/squoosh)
 - [ThumbGlance Pixelate an Image](https://thumbglance.com/pixelate-image) - Pixelate a JPG or PNG locally, adjust the grid columns, and export a full-size PNG or a numbered color grid. 🆓
+- [ToolConv PNG to AVIF Converter](https://toolconv.com/convert/png-to-avif/) - Convert PNG images to AVIF locally in the browser using single-threaded jSquash WebAssembly while preserving alpha transparency, with zero uploads. 🆓
 - [UnblurImage.org Sharpener](https://unblurimage.org/sharpen-image) - Sharpen edges at the original image size with unlimited local processing or optional cloud AI, then compare fine details at 200% before saving. 🆓
 - [UnderKB](https://underkb.pages.dev/) - Compress images to an exact KB size in your browser, with batch ZIP download and EXIF removal, no upload or sign-up. 🆓
 
