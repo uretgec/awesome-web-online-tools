@@ -1,0 +1,9 @@
+name: "ToolConv PNG to AVIF Converter"
+url: https://toolconv.com/convert/png-to-avif/
+category: image-optimizer
+description: "Convert PNG images to AVIF locally in the browser using single-threaded jSquash WebAssembly while preserving alpha transparency, with zero uploads."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: Desge
