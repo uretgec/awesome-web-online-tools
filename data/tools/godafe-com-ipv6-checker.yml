@@ -1,0 +1,9 @@
+name: "Godafe IPv6 Address Checker"
+url: https://www.godafe.com/ipv6-checker/
+category: network-tools
+description: "Validate IPv6 syntax locally, expand compressed addresses to eight hexadecimal groups, and view the normalized form; does not test connectivity."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: best-digital-offer
