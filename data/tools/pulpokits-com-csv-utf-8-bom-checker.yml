@@ -1,0 +1,9 @@
+name: "CSV UTF-8 BOM Checker"
+url: https://pulpokits.com/csv-utf-8-bom-checker/
+category: formatters-validators
+description: "Inspects a CSV's opening bytes for a UTF-8 BOM, shows the first header with and without the marker, and separates record endings from quoted ones."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: parsa-p2p
