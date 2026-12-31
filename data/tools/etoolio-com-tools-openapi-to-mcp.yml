@@ -1,0 +1,9 @@
+name: "Etoolio OpenAPI to MCP Server Generator"
+url: https://etoolio.com/tools/openapi-to-mcp
+category: generators
+description: "Turns an OpenAPI or Swagger file into a TypeScript MCP server with one typed tool per endpoint, and lists anything it could not convert."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: nadeemfarooqi
