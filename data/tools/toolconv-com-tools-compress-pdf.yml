@@ -1,0 +1,9 @@
+name: "ToolConv PDF Compressor"
+url: https://toolconv.com/tools/compress-pdf/
+category: document-tools
+description: "Compresses PDFs locally by rebuilding pages as JPEG images, with three presets or a target size in MB. Text becomes unselectable; links and forms are lost."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: Desge
