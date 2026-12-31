@@ -1,0 +1,10 @@
+name: "AssetTrail"
+url: https://xming5432-collab.github.io/assettrail/
+category: formatters-validators
+description: "Check a site build folder or ZIP for missing files, filename case mismatches and paths that break when deployed in a subdirectory."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/xming5432-collab/assettrail
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: xming5432-collab
