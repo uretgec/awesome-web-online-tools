@@ -1,0 +1,10 @@
+name: "TwinPeek"
+url: https://madebynight.github.io/twinpeek/
+category: diff-optimizer
+description: "Compare local videos frame by frame or inspect screenshots in your browser and export a visual diff or offline report (source-available, MITNC-1.1)."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/MadebyNight/twinpeek
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: MadebyNight
