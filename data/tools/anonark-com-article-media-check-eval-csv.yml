@@ -1,0 +1,9 @@
+name: "AnonArk AI Evaluation CSV Checker"
+url: https://anonark.com/article-media/check-eval-csv
+category: formatters-validators
+description: "Validate two scored AI test runs by case ID. Find missing cases, duplicate IDs and changed expected answers even when both CSVs have the same row count."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: mkhaytman87
