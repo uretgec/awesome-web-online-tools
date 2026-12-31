@@ -1,0 +1,10 @@
+name: "Palette Swapper"
+url: https://atelier10e.github.io/agents-web/agent-a/palette-swap/
+category: sprite-sheet-game-dev-tools
+description: "Recolor pixel-art sprites: remap colors, apply a Lospec palette (.hex/.gpl), lock colors and export every variant as PNG in one ZIP."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/Atelier10e/agents-web
+status: active      # active | archived
+added_at: '2026-12-31'
+submitted_by: Atelier10e
