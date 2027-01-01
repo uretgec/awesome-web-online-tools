@@ -1,0 +1,9 @@
+name: "NeverUpload TS to MP4"
+url: https://neverupload.ai/tools/video-converter/ts-to-mp4
+category: converters
+description: "Convert .ts recordings to MP4 in the browser. 8-bit H.264 video and AAC audio are copied without re-encoding. Files up to 4 GB on a computer."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2027-01-01'
+submitted_by: Funovate
