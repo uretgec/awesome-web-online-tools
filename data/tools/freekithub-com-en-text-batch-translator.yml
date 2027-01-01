@@ -1,0 +1,9 @@
+name: "FreeKitHub Batch Translator"
+url: https://freekithub.com/en/text/batch-translator/
+category: converters
+description: "Translates nested JSON i18n files and SRT/VTT subtitles, shielding placeholders and timecodes. Local via the browser Translator API, or your own API key."
+pricing: free        # free | freemium
+client_side: false
+status: active      # active | archived
+added_at: '2027-01-01'
+submitted_by: richardor
