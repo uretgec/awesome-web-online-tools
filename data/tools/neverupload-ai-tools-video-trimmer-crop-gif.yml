@@ -1,0 +1,9 @@
+name: "NeverUpload GIF Cropper"
+url: https://neverupload.ai/tools/video-trimmer/crop-gif
+category: image-optimizer
+description: "Crop an animated GIF by dragging a box or typing exact pixels. Colors, frame timing and loop count stay the same, and nothing is uploaded."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2027-01-01'
+submitted_by: Funovate
