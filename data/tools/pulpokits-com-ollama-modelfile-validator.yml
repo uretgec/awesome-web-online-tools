@@ -1,0 +1,9 @@
+name: "Ollama Modelfile Validator"
+url: https://pulpokits.com/ollama-modelfile-validator/
+category: llm-infrastructure-tools
+description: "Validate Ollama Modelfile syntax, FROM, PARAMETER, SYSTEM, and TEMPLATE directives locally in your browser before running ollama create."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2027-01-01'
+submitted_by: parsa-p2p
