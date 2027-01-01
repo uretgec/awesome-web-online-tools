@@ -1,0 +1,9 @@
+name: "JSONL Batch API Validator"
+url: https://pulpokits.com/jsonl-batch-api-validator/
+category: llm-infrastructure-tools
+description: "Validate OpenAI Batch API JSONL files client-side for line-level JSON syntax errors, duplicate custom_id values, and endpoint mismatches."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2027-01-01'
+submitted_by: parsa-p2p
