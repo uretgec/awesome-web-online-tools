@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**168 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**172 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -15,7 +15,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [CI & CD Tools](#ci--cd-tools) (1)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (12)
+  - [Converters](#converters) (13)
   - [Crontab](#crontab) (3)
   - [CSS & HTML Tools](#css--html-tools) (2)
   - [Diff Tools](#diff-tools) (7)
@@ -28,7 +28,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Hash & Encryption](#hash--encryption) (1)
   - [JSON Formatter](#json-formatter) (7)
   - [Json Viewer](#json-viewer) (7)
-  - [LLM Infrastructure Tools](#llm-infrastructure-tools) (1)
+  - [LLM Infrastructure Tools](#llm-infrastructure-tools) (3)
   - [Network Tools](#network-tools) (4)
   - [Online Editor](#online-editor) (6)
   - [Regexp](#regexp) (7)
@@ -42,7 +42,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (2)
-  - [Image Tools](#image-tools) (19)
+  - [Image Tools](#image-tools) (20)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -74,6 +74,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [E-Labs Video to Frames](https://www.elabsai.com/tools/video-to-frames/) - Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded. 🆓
 - [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
 - [NavoKit Mermaid to PNG & SVG](https://www.navokit.com/en/tools/mermaid-to-image) - Renders Mermaid flowcharts, sequence, state, ER and Gantt diagrams locally to transparent PNG (up to 4x) or vector SVG, with four themes. 🆓 [🔓](https://github.com/Blackdcp/navokit)
+- [NeverUpload TS to MP4](https://neverupload.ai/tools/video-converter/ts-to-mp4) - Convert .ts recordings to MP4 in the browser. 8-bit H.264 video and AAC audio are copied without re-encoding. Files up to 4 GB on a computer. 🆓
 - [Paper Size Chart & Pixel Calculator](https://yizhiweb.top/paper-sizes/) - Convert paper sizes between A, B, C, US and envelope series and get exact pixel dimensions at 72 to 600 DPI. 🆓
 - [QuickSummit Shopify Redirect Map Builder](https://quicksummit.net/shopify-redirect-map-builder/) - Match old product paths to Shopify handles by SKU and export two CSVs, one for draft redirects and one for paths that need review. 🆓
 - [SharkFoto SVG Converter](https://sharkfoto.com/free-tools/image/svg-converter/) - Rasterize SVG files to PNG or JPG at a chosen resolution, with transparent PNG output and no account required. 🆓
@@ -175,6 +176,8 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 ### LLM Infrastructure Tools
 
 - [AnonArk Llama 3.3 70B Memory Calculator](https://anonark.com/article-media/llama-70b-memory) - Estimate how many parallel Ollama chats fit in a GPU memory budget and compare waiting counts across three Llama 3.3 70B model files. 🆓
+- [JSONL Batch API Validator](https://pulpokits.com/jsonl-batch-api-validator/) - Validate OpenAI Batch API JSONL files client-side for line-level JSON syntax errors, duplicate custom_id values, and endpoint mismatches. 🆓
+- [Ollama Modelfile Validator](https://pulpokits.com/ollama-modelfile-validator/) - Validate Ollama Modelfile syntax, FROM, PARAMETER, SYSTEM, and TEMPLATE directives locally in your browser before running ollama create. 🆓
 
 ### Network Tools
 
@@ -281,6 +284,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Listing Photo Set Check](https://aicarvideo.com/tools/listing-photo-set-check/) - Check 8 to 40 car listing photos in your browser and spot soft, dark, off-color, mismatched or duplicate shots. Nothing is uploaded. 🆓
 - [Magic Hour AI Image Editor](https://magichour.ai/products/ai-image-editor) - Edit, retouch, and transform photos online using natural-language prompts in your browser with no sign-up or watermark on free edits. 💰
 - [Mufeedo Image Compressor](https://mufeedo-site.github.io/en/image-compressor/) - Compress JPG, PNG and WebP images with a quality slider and a live before/after size comparison. Free, no account needed. 🆓
+- [NeverUpload GIF Cropper](https://neverupload.ai/tools/video-trimmer/crop-gif) - Crop an animated GIF by dragging a box or typing exact pixels. Colors, frame timing and loop count stay the same, and nothing is uploaded. 🆓
 - [One Million Tools Image Compressor](https://onemilliontools.com/image/image-compressor) - Compresses JPEG and WebP by quality, and PNG with OxiPNG: separate optimisation-level and palette sliders, where palette 0 means true lossless. No upload. 🆓
 - [Picslimly JPEG Compressor](https://picslimly.com/compress-jpeg) - Free browser-based JPEG compressor with live quality slider, 50/70/85/90 presets, clipboard paste, and zero server uploads. 🆓
 - [Screenmint Scrolling GIF Maker](https://screenmint.dev/website-video/scrolling-gif/) - Turn a full-page screenshot into a five-second scrolling GIF in your browser, with a choice of frame shape and start and end positions. 🆓
