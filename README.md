@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**172 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**173 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -15,7 +15,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [3D Printer File Generator](#3d-printer-file-generator) (2)
   - [CI & CD Tools](#ci--cd-tools) (1)
   - [Color Tools](#color-tools) (2)
-  - [Converters](#converters) (13)
+  - [Converters](#converters) (14)
   - [Crontab](#crontab) (3)
   - [CSS & HTML Tools](#css--html-tools) (2)
   - [Diff Tools](#diff-tools) (7)
@@ -72,6 +72,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 - [Anyshim URL to Markdown](https://anyshim.com/en/url-to-markdown) - Converts public web pages to Markdown with source links in your browser, using a cloud gateway when needed to fetch a page. 🆓
 - [cv.cm Chmod Calculator](https://cv.cm/en/chmod/) - Converts Unix permissions between checkboxes, octal (755) and rwx, covers setuid/setgid/sticky, and builds a correctly quoted chmod command. 🆓
 - [E-Labs Video to Frames](https://www.elabsai.com/tools/video-to-frames/) - Save every frame of a video, or one every few seconds, as PNG or JPG files in one ZIP. The video is not uploaded. 🆓
+- [FreeKitHub Batch Translator](https://freekithub.com/en/text/batch-translator/) - Translates nested JSON i18n files and SRT/VTT subtitles, shielding placeholders and timecodes. Local via the browser Translator API, or your own API key. 🆓
 - [Markdown to Clean HTML](https://runlumi.app/webapps/markdown-to-html) - Converts Markdown to HTML locally with live preview, GFM tables and task lists; escapes raw HTML and strips unsafe link schemes. Copy or download .html. 🆓
 - [NavoKit Mermaid to PNG & SVG](https://www.navokit.com/en/tools/mermaid-to-image) - Renders Mermaid flowcharts, sequence, state, ER and Gantt diagrams locally to transparent PNG (up to 4x) or vector SVG, with four themes. 🆓 [🔓](https://github.com/Blackdcp/navokit)
 - [NeverUpload TS to MP4](https://neverupload.ai/tools/video-converter/ts-to-mp4) - Convert .ts recordings to MP4 in the browser. 8-bit H.264 video and AAC audio are copied without re-encoding. Files up to 4 GB on a computer. 🆓
