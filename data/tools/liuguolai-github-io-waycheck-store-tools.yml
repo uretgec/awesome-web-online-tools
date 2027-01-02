@@ -1,0 +1,10 @@
+name: "Buy Button Check"
+url: https://liuguolai.github.io/waycheck-store-tools/
+category: css-html-tools
+description: "Find links with identical labels but different destinations in a saved HTML file for free, without uploading the file or visiting the links."
+pricing: free        # free | freemium
+client_side: true
+repo: https://github.com/liuguolai/waycheck-store-tools
+status: active      # active | archived
+added_at: '2027-01-02'
+submitted_by: liuguolai
