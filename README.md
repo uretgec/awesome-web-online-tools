@@ -5,7 +5,7 @@
 
 > **Want to add a tool?** Please use the [Add a tool form](https://github.com/uretgec/awesome-web-online-tools/issues/new?template=add-tool.yml), not a pull request.
 
-**173 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
+**175 tools in 35 categories.** Browse the searchable version: https://uretgec.github.io/awesome-web-online-tools/ or follow new tools by [RSS](https://uretgec.github.io/awesome-web-online-tools/feed.xml).
 
 Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ editor's pick · 🔓 source code available
 
@@ -17,7 +17,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Color Tools](#color-tools) (2)
   - [Converters](#converters) (14)
   - [Crontab](#crontab) (3)
-  - [CSS & HTML Tools](#css--html-tools) (2)
+  - [CSS & HTML Tools](#css--html-tools) (3)
   - [Diff Tools](#diff-tools) (7)
   - [Document Tools](#document-tools) (7)
   - [Education Tools](#education-tools) (2)
@@ -42,7 +42,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
   - [Fake Data Generators](#fake-data-generators) (7)
   - [Fake Email Service](#fake-email-service) (6)
   - [Font Generator](#font-generator) (2)
-  - [Image Tools](#image-tools) (20)
+  - [Image Tools](#image-tools) (21)
   - [Json Generators](#json-generators) (2)
   - [Localhost Tunneling](#localhost-tunneling) (2)
   - [Online Sketch&Photoshop Alternatives](#online-sketchphotoshop-alternatives) (11)
@@ -90,6 +90,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 ### CSS & HTML Tools
 
+- [Buy Button Check](https://liuguolai.github.io/waycheck-store-tools/) - Find links with identical labels but different destinations in a saved HTML file for free, without uploading the file or visiting the links. 🆓 [🔓](https://github.com/liuguolai/waycheck-store-tools)
 - [MinifyAssets CSS Minifier](https://minifyassets.com/css-minifier) - Removes whitespace and comments and shortens colors and zeros in your browser, without uploading your CSS or reordering its rules. 🆓
 - [WebUtilBox CSS Gradient Generator](https://webutilbox.com/css-gradient-generator/) - Generates linear and radial CSS gradients from three colour stops and an angle, with live preview and prefix-free code copy in your browser. 🆓
 
@@ -277,6 +278,7 @@ Legend: 🆓 free · 💰 freemium (core features free, extras paid) · ⭐ edit
 
 - [TinyPNG](https://tinypng.com/) - Compress PNG and JPEG images by 50-80% with transparency preserved. 💰 ⭐
 - [Base64 Image Converter](https://base64image.org/) - Convert images to Base64 and back, entirely in the browser – no upload. Outputs ready-to-paste HTML and CSS with code examples. 🆓
+- [BatchBG](https://batchbg.com/) - Removes backgrounds from a whole folder of images in one queue locally in the browser using WebAssembly and exports a ZIP without uploading. 🆓
 - [Compressor.io](https://compressor.io/compress) - Compress and optimize images with up to 90% size reduction. 🆓
 - [E-Labs Last Frame Extractor](https://www.elabsai.com/tools/last-frame-extractor/) - Save the last frame of a video as a full-size PNG in your browser, with no upload and no account. 🆓
 - [FLXCode Contact Sheet Maker](https://flxcode.com/contact-sheet/) - Put many photos on printable A4 or Letter pages as a PDF or PNG contact sheet, with nothing uploaded. 🆓
