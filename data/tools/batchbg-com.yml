@@ -1,0 +1,9 @@
+name: "BatchBG"
+url: https://batchbg.com/
+category: image-optimizer
+description: "Removes backgrounds from a whole folder of images in one queue locally in the browser using WebAssembly and exports a ZIP without uploading."
+pricing: free        # free | freemium
+client_side: true
+status: active      # active | archived
+added_at: '2027-01-02'
+submitted_by: ti-kiu
